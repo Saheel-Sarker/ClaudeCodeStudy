@@ -11,6 +11,12 @@ quality) and RQ3 (model-release windows).
   before touching new data.
 - Write down the RQ3 model-window cutoffs before looking at any results.
 
+## References
+- The paper being replicated is summarised in `references/he2026_claims.md` (verbatim numbers and
+  design facts, with section numbers). Read it before stating anything about what the paper says,
+  and quote from it instead of from memory. The PDF is `references/he2026_claims.pdf`; do not load
+  the whole paper into context unless a question needs it.
+
 ## Environment
 Windows, Docker available.
 
