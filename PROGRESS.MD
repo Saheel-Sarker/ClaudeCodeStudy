@@ -157,7 +157,13 @@ CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dro
   them natively with a portable Java 21 (check: same line counts as the Docker pilot); or use 26.11 (a different
   version, needs a stated deviation); or stay with Docker and run lean. Work-project Docker leftovers
   (aeternum containers removed 2026-11-19; adb-container, images, volumes, networks remain) await the author's okay.
-- Count job (S3 part 1): paused by the author until the setup question is settled; 2,210+ slices saved.
+- Count job (S3 part 1): restarted 2026-11-19 after the setup question was settled, running alongside the pilot
+  (it needs the network, not memory); 2,210+ slices were saved before.
+- Deadline, UPDATED 2026-11-19: the author's presentation is on the 14th (Dec 14, month assumed). The earlier
+  Dec 2 report date came from the proposal's schedule and is not confirmed as firm. With scans from about Nov 24
+  to Dec 5, S2 can aim higher than 66 adopters: about 150 is reachable if lookalikes are shared (about 155 hours)
+  or if two scanners run at once. Runner now has --workers N (parallel projects, 1 to 2 GB of memory each).
+  To confirm: is the written report also due on the 14th?
 - Control contamination: the paper kept controls with other AI tools and ran robustness subsets;
   the proposal excludes controls with agent config files or Claude commit trailers. DECIDED 2026-11-18:
   follow the paper and keep them (see "Repo selection rules"); the report must note the departure from

@@ -26,7 +26,9 @@ import shutil
 import statistics
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -44,6 +46,8 @@ TOOLS = r"C:\scan-data\tools"
 SCANNER_BAT = os.path.join(TOOLS, "sonar-scanner", "bin", "sonar-scanner.bat")
 NODE_EXE = os.path.join(TOOLS, "node22", "node.exe")
 NATIVE = False
+WORKERS = 1                  # projects scanned at the same time (--workers); each scan needs about 1-2 GB of memory
+CSV_LOCK = threading.Lock()  # one thread writes the timings file at a time
 TIME_LIMIT_S = 30 * 60
 MIN_FREE_GB = 50
 MIN_AVAILABLE_GB = 1.5       # before each scan, wait until at least this much memory is available
@@ -155,6 +159,8 @@ def auth():
 
 
 def wait_queue_idle(limit_s=900):
+    if WORKERS > 1:
+        return True   # parallel mode: scans overlap on purpose, so do not wait for an empty server queue
     t0 = time.time()
     while time.time() - t0 < limit_s:
         try:
@@ -278,14 +284,15 @@ def load_done():
 
 
 def append_row(row):
-    new = not os.path.exists(TIMINGS)
     os.makedirs(ca.INTERIM_DIR, exist_ok=True)
     row["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    with open(TIMINGS, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
-        if new:
-            w.writeheader()
-        w.writerow(row)
+    with CSV_LOCK:
+        new = not os.path.exists(TIMINGS)
+        with open(TIMINGS, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+            if new:
+                w.writeheader()
+            w.writerow(row)
 
 
 def run_repo(r, limit, done):
@@ -327,7 +334,7 @@ def run_repo(r, limit, done):
             row = scan_one(r, path, y, m, sha, cdate)
             append_row(row)
             done.add((r["full_name"], month))
-            print(f"    -> {row['status']} in {row.get('total_s', '?')}s, ncloc {row.get('ncloc', '')} {row.get('note', '')[:120]}",
+            print(f"    -> {r['full_name']} {month}: {row['status']} in {row.get('total_s', '?')}s, ncloc {row.get('ncloc', '')} {row.get('note', '')[:120]}",
                   flush=True)
 
 
@@ -382,14 +389,17 @@ def summarize():
 
 
 def main():
-    global NATIVE, TIMINGS
+    global NATIVE, TIMINGS, WORKERS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--workers", type=int, default=1,
+                    help="how many projects to scan at once (default 1). Each needs about 1-2 GB of memory")
     ap.add_argument("--only", help="owner/name of one project")
     ap.add_argument("--limit", type=int, default=0, help="scan only this many snapshots per project (smoke test)")
     ap.add_argument("--summarize", action="store_true")
     ap.add_argument("--native", action="store_true",
                     help="use the portable Windows tools (no Docker); timings go to pilot_timings_native.csv")
     a = ap.parse_args()
+    WORKERS = max(1, a.workers)
     if a.native:
         NATIVE = True
         TIMINGS = os.path.join(ca.INTERIM_DIR, "pilot_timings_native.csv")
@@ -400,15 +410,24 @@ def main():
         sys.exit("SONAR_TOKEN missing from .env")
     done = load_done()
     kill_leftover_scanners()
-    for r in read_repos():
-        if a.only and r["full_name"] != a.only:
-            continue
+    repos = [r for r in read_repos() if not a.only or r["full_name"] == a.only]
+
+    def work(r):
         print(f"{r['slot']} {r['language']} {r['full_name']}", flush=True)
         try:
             run_repo(r, a.limit, done)
         except Exception as e:
             print(f"  ERROR on {r['full_name']}: {e}")
             append_if_new(done, r, "error", "failed", str(e)[:250])
+
+    t_start = time.time()
+    if WORKERS > 1:
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:   # one project per thread; its snapshots stay in order
+            list(ex.map(work, repos))
+    else:
+        for r in repos:
+            work(r)
+    print(f"\nwall-clock time for this run: {(time.time() - t_start) / 60:.1f} min with {WORKERS} worker(s)")
     summarize()
 
 
