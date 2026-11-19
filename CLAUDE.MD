@@ -46,3 +46,6 @@ I keep needing to ask what terms mean. Write so I don't have to.
 - Say what a number means in practice ("about 1% off") before giving the technical measure.
 - If I ask "what do you mean by X?", that is a sign the earlier explanation was too technical.
   Re-explain simply, and use the simpler wording from then on.
+- Say "ruleset" (not "pre-registration"): the written rules for one question, in prereg/. A ruleset is
+  "locked" once committed, and must be locked before any result is looked at. Say "dated note" for an
+  addendum and "added after seeing results" for post hoc. Use the formal word once, in the final report.
