@@ -14,7 +14,8 @@ Status: DONE / NEXT / TODO / DECIDE (a research decision is still missing).
 | S3 | Enumerate Claude Code adopters; match 1:3 controls | TODO | counts logged at every filter; cached, resumable |
 | S4 | Monthly scans, build the outcome panel | TODO | one panel table, row counts reconciled |
 
-Pre-registration gate: R2.1, R3.2 and R3.3 must be committed before the first outcome is computed.
+Pre-registration gate: R2.1, R3.2 and R3.3 must be committed before the first outcome is computed,
+and so must the list of agent-use signs for R1.5.
 Data folders data/raw and data/interim are still empty.
 
 ## RQ1: does the Cursor pattern hold for Claude Code?
@@ -24,6 +25,7 @@ Data folders data/raw and data/interim are still empty.
 | R1.2 | DiD (Borusyak) on the full Claude Code panel | TODO (needs S4) | static + monthly effects for 5 outcomes |
 | R1.3 | Choose how to compare with the Cursor estimates | DECIDE | method written down before R1.2 results |
 | R1.4 | Inspect adopters whose results diverge | TODO (needs R1.2) | cases examined and explained |
+| R1.5 | Re-check: rerun R1.2 without lookalikes showing agent-use signs | TODO (needs R1.2) | result compared with main; sign list committed beforehand |
 
 ## RQ2: do repos with better agent config files degrade less?
 | ID | Step | Status | Done when |
@@ -59,9 +61,17 @@ Everything else follows the paper:
   (proposal.tex line 70) says controls with agent config files or Claude commit trailers are excluded,
   but no reason for limiting it to controls could be given, so we follow the paper instead.
   The report must say we depart from that sentence, and why.
-- Contamination is handled as the paper did (Section 4.3): later, as a side check, split the Claude Code
-  projects into "other AI tools too" vs "Claude Code only" (signs from repo files) and rerun each with its
-  own matched lookalikes. Not yet a numbered step; add under RQ1 when the plan is firmed up.
+- Contamination is handled in two layers (DECIDED 2026-11-18), main result first, re-check after:
+  1. MAIN result follows the paper: no lookalike is removed for other AI tools.
+  2. RE-CHECK (step R1.5), only after the main result exists: rerun without lookalikes that show signs of
+     agent use. Why: a lookalike with an AGENTS.md may have a contributor using Claude Code through an
+     uncommitted personal CLAUDE.md that imports it, which we cannot see. (My reading of the proposal's
+     Threats sentence; the sentence itself gives only the general reason that AI use is widespread. The
+     personal-file mechanism is not yet checked against Claude Code's current docs.)
+  Also, as in the paper (Section 4.3), split the Claude Code projects into "other AI tools too" vs
+  "Claude Code only" and rerun each. Optional; not yet committed to.
+  While selecting, RECORD the signs for each lookalike (agent files, Claude trailers) so the re-check
+  needs no extra scans. The list of signs must be fixed and committed before any outcome is computed.
 - ONE shared sample of adopters serves RQ1, RQ2 and RQ3, drawn at random from all eligible adopters.
 - No equal numbers per window and no RQ2 oversampling at the start. Only if a window falls below 50
   treated repos, top up that window alone; otherwise the RQ3 merge rule applies.
