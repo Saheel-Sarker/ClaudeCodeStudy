@@ -35,6 +35,19 @@ Data folders data/raw and data/interim are still empty.
 | R2.3 | Hand-code about 50 files to validate the features | TODO | agreement with automatic features reported |
 | R2.4 | DiD per group | TODO (needs S4, R2.1) | effect on warnings and complexity per group |
 
+R2.1 starting draft (agreed 2026-11-18; NOT yet committed in prereg/, so still changeable):
+- Many CLAUDE.md files only point to AGENTS.md (for example the 10-byte text "@AGENTS.md"). Scoring the
+  file by its own length would call those projects "no instructions" even when AGENTS.md is long.
+- So score the COMBINED text: CLAUDE.md plus any file it imports with "@", ONE level deep only.
+- Read both files as they were on the adoption date, not as they are today.
+- Flag pointer-only files separately, so we can say how many there are.
+- Include some pointer-only cases in the 50 files checked by hand (R2.3).
+- Limits to state in the report: only one level of imports is followed; plain-text pointers ("see
+  AGENTS.md") and symlinks are not followed (symlinks not yet checked); AGENTS.md is also read by other
+  AI tools, so the instructions may not have shaped Claude Code alone.
+- Related: the counting pass can only reach 1,000 files per exact file size, so pointer files are
+  probably under-represented in it. The report must say how many files were out of reach.
+
 ## RQ3: do later model-release windows degrade less?
 | ID | Step | Status | Done when |
 |---|---|---|---|
