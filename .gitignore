@@ -27,3 +27,4 @@ replication/*
 *.bib
 *.tex
 *.csv
+data/test/

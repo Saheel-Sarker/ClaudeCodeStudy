@@ -92,6 +92,10 @@ for (y in c("quality_warnings", "cognitive_complexity")) {
   say("- ", LABELS[y], " persists: **", verdict, "**. Rule: overall effect above zero, and monthly effect above zero at horizons 2 and 3.")
 }
 say("- Commits and duplicated lines density: description only, no verdict (ruleset section 5).")
+pre <- dy1[!is.na(term) & term <= -2]
+if (nrow(pre)) say("- Pre-adoption check (months -6 to -2, as in the authors' notebook; the paper's Wald test is not in their code): ",
+                   sum(excl0(pre$estimate, pre$std.error)), " of ", nrow(pre), " coefficients have a 95% CI excluding zero. ",
+                   "Zero or few means adopters and lookalikes moved alike before adoption (description only).")
 
 # comparison with Cursor (section 6): Cursor side = Table 2 printed numbers only
 cursor <- data.table(outcome = OUTCOMES, c_est = c(0.0260, 0.2514, 0.2644, 0.0679, 0.3481), c_se = c(0.0429, 0.1063, 0.0511, 0.0448, 0.0538))
