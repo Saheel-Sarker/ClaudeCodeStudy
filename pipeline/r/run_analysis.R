@@ -38,8 +38,10 @@ say("- Panel rows: ", n0, "; with scan metrics: ", nrow(raw), " (rows without me
 prep <- function(d) {
   d <- copy(d)
   d[, repo_id := as.numeric(factor(repo_name))]
-  d[, time_n := as.numeric(gsub("-", "", time))]
-  d[, event_n := ifelse(event == "" | is.na(event), 0, as.numeric(gsub("-", "", event)))]
+  # true month counter (dated note 2026-11-20_month_counter.md): YYYYMM numbers break event time across New Year
+  mc <- function(s) as.numeric(substr(s, 1, 4)) * 12 + as.numeric(substr(s, 6, 7))
+  d[, time_n := mc(time)]
+  d[, event_n := ifelse(event == "" | is.na(event), 0, mc(event))]
   d[, quality_warnings := code_smells + vulnerabilities + bugs]
   for (v in c("commits", "lines_added", "quality_warnings", "cognitive_complexity", "duplicated_lines_density",
               "comment_lines_density", "age", "contributors", "stars", "issues")) d[[v]] <- log(d[[v]] + 1)
@@ -183,7 +185,6 @@ if (all(c("W1", "W3") %in% res3$window)) {
 
 # trend check (dated note 2026-11-20, section 4)
 tr_ads <- unique(all3[event > 0, .(repo_name_str, event)])[order(event)]
-cut1 <- 202509; cut2 <- 202602   # month-level: Sep 29 and Feb 5 fall inside these months; the window label decides
 tr_ads <- merge(tr_ads, unique(all3[event > 0, .(repo_name_str, window)]), by = "repo_name_str")
 groups <- list(); for (w in c("W1", "W2", "W3")) {
   wa <- tr_ads[window == w][order(event)]; cur <- character(); grp <- list()
@@ -192,7 +193,7 @@ groups <- list(); for (w in c("W1", "W2", "W3")) {
   groups <- c(groups, grp) }
 trend <- rbindlist(lapply(seq_along(groups), function(i) { ads <- groups[[i]]
   ctrl <- unique(na.omit(unlist(mt[adopter %in% ads, .(control_1, control_2, control_3)]))); d <- all3[repo_name_str %in% c(ads, ctrl)]
-  ev <- tr_ads[repo_name_str %in% ads, event]; mid <- median((ev %/% 100 - 2025) * 12 + ev %% 100 - 3)
+  ev <- tr_ads[repo_name_str %in% ads, event]; mid <- median(ev - (2025 * 12 + 3))
   st <- rbindlist(lapply(c("quality_warnings", "cognitive_complexity", "lines_added"), function(y) static_fx(d, y)))
   st[, `:=`(group = i, n_treated = length(ads), mid_month = mid)]; st }))
 fwrite(trend, file.path(out_dir, "rq3_trend_groups.csv"))
@@ -202,7 +203,7 @@ for (y in c("quality_warnings", "cognitive_complexity", "lines_added")) {
   if (nrow(t) >= 3) { f <- lm(estimate ~ mid_month, data = t, weights = 1 / std.error^2)
     b <- coef(f)[2]; seb <- sqrt(1 / sum((1 / t$std.error^2) * (t$mid_month - weighted.mean(t$mid_month, 1 / t$std.error^2))^2))
     say("- ", LABELS[y], ": slope ", sprintf("%+.3f", 12 * b), " log points per year [", sprintf("%+.3f", 12 * (b - 1.96 * seb)), ", ",
-        sprintf("%+.3f", 12 * (b + 1.96 * seb)), "]", if (b - 1.96 * seb < 0 && b + 1.96 * seb > 0) ": no clear trend" else "", " (description only)") }
+        sprintf("%+.3f", 12 * (b + 1.96 * seb)), "]", if (b - 1.96 * seb < 0 && b + 1.96 * seb > 0) ": no clear trend" else ": interval excludes zero", " (description only)") }
 }
 if (nrow(trend)) {
   rel <- data.table(m = c(14 / 30 + 2, 5 + 5 / 31, 6 + 28 / 30, 8 + 28 / 30, 11 + 4 / 31, 13 + 15 / 30, 14 + 27 / 31),
