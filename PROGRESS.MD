@@ -11,8 +11,8 @@ pre-registration). "Locked" = committed before any result is looked at. "Dated n
 ## Shared steps (all three RQs wait on these)
 | ID | Step | Status | Done when |
 |---|---|---|---|
-| S1 | SonarQube pilot on 5 repos, time one scan | PILOT RUN DONE 2026-11-19: 35 scans all ok, results in pipeline/s1_pilot_protocol.md; 12 snapshots of two projects still to rerun after a skip bug fix. Older note: stopped 3 times by low memory, each time during the first scan (SonarQube server 3.0 GB + scanner 1.65 GB inside Docker). To resume: free memory first (reboot, nothing else open), then `docker start sonarqube`, then `python pipeline/s1_pilot_runner.py` (resumable). Projects: results/pilot_repos.txt. Count job also paused, 1,990 slices saved, resume with `python pipeline/count_adopters.py --stage count`. Plan in pipeline/s1_pilot_protocol.md | scan time per repo-month known |
-| S2 | Fix sample size and scan budget from the pilot | DECIDE (pilot rule gives about 66 adopters at 100 h, below 150, so the fallback applies; see protocol) | numbers written down; fallback (smaller sample, RQ3 descriptive) decided |
+| S1 | SonarQube pilot on 5 repos, time one scan | PILOT DONE 2026-11-19: 35 Docker scans and 47 native scans (the skipped snapshots were rerun natively), all ok; results in pipeline/s1_pilot_protocol.md. Two scanners at once were about 1.4 times faster than one. Older note: stopped 3 times by low memory, each time during the first scan (SonarQube server 3.0 GB + scanner 1.65 GB inside Docker). To resume: free memory first (reboot, nothing else open), then `docker start sonarqube`, then `python pipeline/s1_pilot_runner.py` (resumable). Projects: results/pilot_repos.txt. Count job also paused, 1,990 slices saved, resume with `python pipeline/count_adopters.py --stage count`. Plan in pipeline/s1_pilot_protocol.md | scan time per repo-month known |
+| S2 | Fix sample size and scan budget from the pilot | DECIDED 2026-11-19 by the author: about 150 adopters in W1-W3, each scanned from 6 months before to 4 months after its adoption month (11 monthly scans), lookalikes shared as in the paper; about 170 hours, run with 2 scanners at once. This replaces the earlier 100 h / 66 adopters figure (that assumed only 10 scans per project and no scanner overlap). The paper scanned every month of a fixed 20-month window for every project; ours is a stated deviation forced by the budget, and it means the overall effect averages only the first months after adoption. UPDATED 2026-11-20 (option A, chosen by the author before any scan): the count came out at 134 W1-W3 adopters with 700 pages, so the draw was extended to 800 pages (same seed) and gave 151. Matching found almost no shared lookalikes (443 distinct for 446 slots; the paper reused them), so W1-W3 is 594 projects, at most 6,534 scans, about 250 hours (unchanged months are skipped, so less). Kept all 151 adopters and 3 lookalikes each, as in the paper; W4 is then expected to be "not scanned: not enough time" under the W4 rule. Matching notes for the report: model AUC 0.59 (paper 0.83-0.91); balance mean difference 0.06 before and 0.11 after matching, none of 57 over 0.25, lookalikes slightly quieter (total events about 0.2) | numbers written down; fallback (smaller sample, RQ3 descriptive) decided |
 | S3 | Enumerate Claude Code adopters; match 1:3 controls | TODO | counts logged at every filter; cached, resumable |
 | S4 | Monthly scans, build the outcome panel | TODO | one panel table, row counts reconciled |
 
@@ -55,7 +55,7 @@ R2.1 starting draft (agreed 2026-11-18; now SUPERSEDED by prereg/rq2_config_size
 |---|---|---|---|
 | R3.1 | Write the ruleset for windows; Addendum 1 (dated note) sign-off | DONE | committed (585d618, a994ba1) |
 | R3.2 | Addendum 2: continuous-trend regression spec | PARKED 2026-11-18 (optional bonus; not in the proposal) | if done after outcomes, label it as added after seeing results and report it whatever it shows |
-| R3.3 | Addendum 3: W4 scan budget | TODO (needs S2) | committed before any outcome exists |
+| R3.3 | Addendum 3: W4 scan budget | DRAFTED and confirmed 2026-11-19 (prereg/addenda/2026-11-19_w4_budget.md); WAITING FOR THE AUTHOR'S COMMIT | committed before any outcome exists (the scan runner refuses to start until it is) |
 | R3.4 | Merge-rule check: at least 50 treated repos per window | TODO (needs S4) | window assignment fixed before per-window estimates |
 | R3.5 | DiD per window | TODO (needs R3.4) | prereg decision rules applied as written |
 
@@ -157,6 +157,37 @@ CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dro
   them natively with a portable Java 21 (check: same line counts as the Docker pilot); or use 26.11 (a different
   version, needs a stated deviation); or stay with Docker and run lean. Work-project Docker leftovers
   (aeternum containers removed 2026-11-19; adb-container, images, volumes, networks remain) await the author's okay.
+- Lookalike matching data source (S3), OPEN 2026-11-19: the author wants the paper's method (propensity score on
+  lagged GHArchive activity covariates), not a simpler one. The free ClickHouse public playground (github_events,
+  play.clickhouse.com) was tested and is NOT usable: it has no events from 2024-07 to 2025-08 and only part of
+  2025-09, and is complete only from 2025-10 to 2026-06. The route is the free BigQuery sandbox (no card, 1 TiB of
+  queries a month). It depends on a dry-run size check of `githubarchive.month.202501` in the BigQuery console
+  (only the author can do it: it needs a Google sign-in). RESULT 2026-11-19: 8.2 GB per month for 4 columns, so about
+  180-260 GB for 22-30 months, which fits the free 1 TiB a month with room for 3-4 passes. DECIDED: follow the paper's
+  matching with the free BigQuery sandbox. The authors' method (scripts/matching_complex.py): for each adoption
+  month, up to 10,000 sampled candidate repos (at least 10 stars, active that month); covariates = for each of the 6
+  months before adoption plus one bucket for everything earlier: distinct users, stars, forks, releases, pull
+  requests, issues, comments, total events, and age; logistic regression on standardized covariates gives the
+  propensity score; for each adopter take the 3 candidates with the closest score that have the SAME primary
+  language. A candidate can be reused by different adopters (that is why the paper has 1,380 controls for 806
+  adopters), so shared lookalikes are part of the paper's method. Planned approximations, to state in the report:
+  "at least 10 stars ever" is computed from the archive window, and "everything earlier" covers only events since
+  the start of our window, not all history back to 2011.
+- Study scan runner, BUILT 2026-11-19: pipeline/make_study_list.py (adopters + lookalikes -> data/interim/study_projects.csv,
+  each with its scan window: 6 months before to 4 after the adoption month) and pipeline/scan_study.py (native SonarQube,
+  2 scanners, resumable, records the authors' 8 metrics, deletes each clone when done). It REFUSES to run unless the
+  prereg/ rulesets are committed and unchanged (the lock check; tested: it flagged the uncommitted W4 note). One trial
+  scan reproduced the known line count (28,026) and returned all 8 metrics. The count job was restarted with --pages 700
+  (about 7,000 files) so the sample yields about 150 adopters in W1-W3. NEXT: commit prereg/addenda/2026-11-19_w4_budget.md
+  (R3.3) and the new scripts; when the count job finishes: adopters-bq, candidates, score, match, make_study_list, scan_study.
+- Lookalike matching, BUILT 2026-11-19 (not yet run on real adopters): pipeline/match_extract_bq.py (done: table
+  match.repo_month in the author's BigQuery sandbox, 14.6M repo-month rows, read 239 GB) and
+  pipeline/match_lookalikes.py (stages adopters-bq, candidates, score, match, report; selftest passes on made-up data).
+  Needs data/interim/count_sample_files.csv (the count job's report stage). Free-allowance use so far this month:
+  239 GB of 1,100; the rest of the pipeline needs about 270 GB more. CHANGES FROM THE PAPER, to state in the report:
+  one scoring model fitted on all adoption months together (about 9 adopters a month is too few for 60 inputs per
+  month); a lookalike must never have had a CLAUDE.md (instead of never adopting Cursor); stars, "everything
+  earlier" and age use archive events since Jan 2024 only. Run it with C:/scan-data/venv-matching/Scripts/python.exe.
 - Count job (S3 part 1): restarted 2026-11-19 after the setup question was settled, running alongside the pilot
   (it needs the network, not memory); 2,210+ slices were saved before.
 - Deadline, UPDATED 2026-11-19: the author's presentation is on the 14th (Dec 14, month assumed). The earlier
