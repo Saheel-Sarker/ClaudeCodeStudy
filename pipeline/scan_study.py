@@ -50,6 +50,24 @@ REQUIRED_LOCKED = ["prereg/rq1_comparison.md", "prereg/rq2_config_size.md", "pre
 LOCK = threading.Lock()
 STATE = {"test": False, "out": OUT, "prefix": "study_"}
 SAMPLED = {}   # adopter -> path of its sampled CLAUDE.md (from the count pass)
+DEFER_FILE = os.path.join(ca.INTERIM_DIR, "study_deferred.txt")
+DEFERRED_LIMIT_S = 90 * 60     # time limit per scan when deferred projects are scanned at the end
+
+
+def load_deferred():
+    if not os.path.exists(DEFER_FILE):
+        return set()
+    with open(DEFER_FILE, encoding="utf-8") as f:
+        return {l.strip() for l in f if l.strip()}
+
+
+def defer(full):
+    """A project whose scan timed out is set aside and scanned at the end with a longer limit (scheduling, not
+    exclusion: added 2026-11-20 after umbraco/Umbraco-CMS blocked the server queue for 30 minutes)."""
+    with LOCK:
+        if full not in load_deferred():
+            with open(DEFER_FILE, "a", encoding="utf-8") as f:
+                f.write(full + "\n")
 
 
 def check_locked():
@@ -83,6 +101,13 @@ def append(row):
             if new:
                 w.writeheader()
             w.writerow(row)
+
+
+def _timed_out(repo, month):
+    if not os.path.exists(STATE["out"]):
+        return False
+    with open(STATE["out"], newline="", encoding="utf-8") as f:
+        return any(r["repo"] == repo and r["month"] == month and r["status"] == "timeout" for r in csv.DictReader(f))
 
 
 def load_done():
@@ -268,6 +293,9 @@ def rmtree_force(path):
 
 def run_project(p, done, limit, keep_clones):
     full, role = p["full_name"], p["role"]
+    if not STATE.get("deferred_pass") and full in load_deferred():
+        print(f"  {full}: deferred to the end (an earlier scan timed out)", flush=True)
+        return
     r = {"full_name": full, "url": f"https://github.com/{full}.git", "slot": role, "language": ""}
     try:
         path = pr.ensure_clone(r)
@@ -314,6 +342,10 @@ def run_project(p, done, limit, keep_clones):
         scanned += 1
         print(f"    {full} {ym}: {row['status']} in {row.get('total_s', '?')}s, ncloc {row.get('ncloc', '')} {row.get('note', '')[:100]}",
               flush=True)
+        if row["status"] == "timeout" and not STATE.get("deferred_pass"):
+            defer(full)
+            print(f"  {full}: deferred to the end after a timeout", flush=True)
+            break
     if not keep_clones and not STATE["test"]:
         try:
             rmtree_force(path)
@@ -353,6 +385,15 @@ def main():
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=pr.WORKERS) as ex:
         list(ex.map(lambda p: run_project(p, done, a.limit, a.keep_clones), projects))
+    deferred = [p for p in projects if p["full_name"] in load_deferred()]
+    if deferred and not a.only:
+        print(f"\nDeferred pass: {len(deferred)} project(s), {DEFERRED_LIMIT_S // 60} min per scan", flush=True)
+        STATE["deferred_pass"] = True
+        pr.TIME_LIMIT_S = DEFERRED_LIMIT_S
+        names = {p["full_name"] for p in deferred}
+        done = {k for k in done if k[0] not in names} | {(r, m) for r, m in done if r in names and not _timed_out(r, m)}
+        for p in deferred:
+            run_project(p, done, a.limit, a.keep_clones)
     print(f"\nfinished in {(time.time() - t0) / 60:.1f} min")
 
 
