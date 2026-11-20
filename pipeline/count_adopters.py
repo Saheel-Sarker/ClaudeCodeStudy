@@ -135,6 +135,13 @@ def get(url, **params):
                 print(f"  rate limited, sleeping {min(wait, 120)}s", file=sys.stderr)
                 time.sleep(min(wait, 120))
                 continue
+        if r.status_code in (408, 500, 502, 503, 504):
+            errors += 1
+            if errors > 8:
+                r.raise_for_status()
+            print(f"  GitHub server error {r.status_code}, retrying", file=sys.stderr)
+            time.sleep(10 * errors)
+            continue
         if r.status_code in (404, 409, 422, 451):
             return None
         r.raise_for_status()
