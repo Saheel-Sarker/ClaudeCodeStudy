@@ -116,3 +116,16 @@ smaller sample, and RQ3 reported as a description only (each time group needs at
   devcontainers/cli and 3 of convoy). Fixed in the runner (it now uses origin/HEAD). The 12 wrong rows were removed
   (backup: data/interim/pilot_timings_before_skip_fix.csv). Those 12 snapshots still need scanning. The timing
   statistics above use only the 35 scans that ran.
+
+## Native results (no Docker, no WSL), 2026-11-19 (written by Claude from data/interim/pilot_timings_native.csv)
+- 47 scans, all successful, no failures or timeouts. Same SonarQube 25.4.0.105899 files, scanner 8.4.0.16527, Java 21.
+- Line counts match the Docker pilot on every snapshot checked (28,026 / 28,099 / 28,144 / 28,144 for markdown).
+- Seconds per scan (median, native): markdown 60, devcontainers/cli 65, tach 53, convoy 341, Jailer 347 (Docker one
+  scanner at a time: 41, 71, 39, 258, 157). Small projects are about the same or a little slower natively; the two big
+  projects were slower mainly because they ran two at a time.
+- Two scanners at once (`--workers 2`): 29 scans (convoy, tach, Jailer) took 66.7 minutes of wall-clock time, about
+  2.3 minutes per scan overall. Running the same scans one at a time in Docker would have taken about 75 minutes
+  (sum of the Docker medians), and about 95 natively, so two scanners were roughly 1.4 times faster than one, not
+  twice as fast. This baseline is an estimate, not a measured rerun.
+- Native memory: SonarQube's Java processes held about 2.5 to 2.7 GB between scans.
+- Effect on the sample-size rule: about 2.3 minutes of wall-clock time per scan, as before.
