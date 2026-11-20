@@ -132,6 +132,12 @@ if (file.exists(sizes_path)) {
       "shorter ", sum(sz$group == "shorter"), " (range ", min(sz[group == "shorter", lines]), " to ", max(sz[group == "shorter", lines]), "), ",
       "longer ", sum(sz$group == "longer"), " (range ", suppressWarnings(min(sz[group == "longer", lines])), " to ", suppressWarnings(max(sz[group == "longer", lines])), ").")
   say("- Pointer-only files: ", sum(sz$pointer_only), "; files with a missing import: ", sum(sz$missing_import > 0))
+  # extra 2 (ruleset section 7): does instruction size track project size? Observation only, not used in the analysis.
+  at_adopt <- raw[role == "adopter" & time == event, .(repo = repo_name, ncloc_adopt = ncloc)]
+  zz <- merge(sz, at_adopt, by = "repo")
+  if (nrow(zz) >= 10) say("- Instruction size vs project size at adoption (rank correlation, observation only): ",
+                          sprintf("%.2f", cor(zz$lines, zz$ncloc_adopt, method = "spearman")), " over ", nrow(zz), " adopters ",
+                          "(0 = unrelated, 1 = longer files always come from bigger projects).")
   ctrl_of <- function(ads) { m <- fread(matches_path)[adopter %in% ads]; unique(na.omit(unlist(m[, .(control_1, control_2, control_3)]))) }
   res2 <- rbindlist(lapply(c("shorter", "longer"), function(g) {
     ads <- sz[group == g, repo]; d <- rq1[repo_name_str %in% c(ads, ctrl_of(ads))]
