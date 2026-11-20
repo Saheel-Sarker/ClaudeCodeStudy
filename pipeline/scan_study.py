@@ -22,6 +22,7 @@ USAGE: python pipeline/scan_study.py --workers 2          (the real run)
 """
 import argparse
 import csv
+import json
 import os
 import re
 import shutil
@@ -48,6 +49,7 @@ REQUIRED_LOCKED = ["prereg/rq1_comparison.md", "prereg/rq2_config_size.md", "pre
                    "prereg/addenda/2026-11-05_review_confirmations.md", "prereg/addenda/2026-11-19_w4_budget.md"]
 LOCK = threading.Lock()
 STATE = {"test": False, "out": OUT, "prefix": "study_"}
+SAMPLED = {}   # adopter -> path of its sampled CLAUDE.md (from the count pass)
 
 
 def check_locked():
@@ -154,6 +156,109 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
     return row
 
 
+GIT_OUT = os.path.join(ca.INTERIM_DIR, "study_git_monthly.csv")
+
+
+def git_monthly(path, full):
+    """Monthly commits, lines added and contributors (distinct "name <email>" authors, as the authors count them) over the whole default-branch history, as the authors' scripts/analyze_repos.py
+    counts them: every commit reachable from the branch tip (merges included), bucketed by COMMIT date; lines added =
+    `git diff --numstat` against the first parent; a root commit counts as a commit but adds no lines. Months use UTC
+    (the authors used the machine's local time; a commit near midnight on a month boundary can differ)."""
+    p = subprocess.run(["git", "-C", path, "-c", "log.showRoot=false", "log", "origin/HEAD", "--diff-merges=first-parent",
+                        "--numstat", "--format=@%H %ct %an <%ae>"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if p.returncode != 0:
+        raise RuntimeError("git log failed: " + p.stderr[-200:])
+    stats, month = {}, None
+    for line in p.stdout.splitlines():
+        if line.startswith("@"):
+            parts = line.split(" ", 2)
+            month = datetime.fromtimestamp(int(parts[1]), timezone.utc).strftime("%Y%m")
+            s = stats.setdefault(month, [0, 0, set()])
+            s[0] += 1
+            s[2].add(parts[2] if len(parts) > 2 else "")
+        elif line.strip() and month:
+            parts = line.split("\t")
+            if len(parts) >= 3 and parts[0] != "-":
+                try:
+                    stats[month][1] += int(parts[0])
+                except ValueError:
+                    pass
+    return stats
+
+
+def save_git_monthly(path, full):
+    with LOCK:
+        if os.path.exists(GIT_OUT):
+            with open(GIT_OUT, newline="", encoding="utf-8") as f:
+                if any(r["repo"] == full for r in csv.DictReader(f)):
+                    return
+    stats = git_monthly(path, full)
+    with LOCK:
+        new = not os.path.exists(GIT_OUT)
+        with open(GIT_OUT, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(["repo", "month", "commits", "lines_added", "contributors"])
+            for m in sorted(stats):
+                w.writerow([full, m, stats[m][0], stats[m][1], len(stats[m][2])])
+            if not stats:
+                w.writerow([full, "", 0, 0, 0])
+
+
+CLAUDE_DIR = os.path.join(ca.INTERIM_DIR, "study_claude_files")
+IMPORT_RE = re.compile(r"(?<![\w`/])@([A-Za-z0-9_./~-]+[A-Za-z0-9_/-])")
+
+
+def git_text(path, sha, fpath):
+    p = subprocess.run(["git", "-C", path, "show", f"{sha}:{fpath}"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return p.stdout if p.returncode == 0 else None
+
+
+def save_adopter_files(path, full, sampled_path):
+    """For RQ2 and RQ3 (rulesets prereg/rq2_config_size.md s4 and prereg/rq3_windows.md s8.2), saved before the clone is
+    deleted: the adoption commit (first commit touching the sampled CLAUDE.md), the text of the repository's SHALLOWEST
+    CLAUDE.md at that commit, the files it imports with @ (one level deep), and the Co-Authored-By trailers of commits in
+    the first 4 calendar months from adoption. Raw material only; sizes, groups and counts are computed later."""
+    out = os.path.join(CLAUDE_DIR, full.replace("/", "__") + ".json")
+    if os.path.exists(out):
+        return
+    log = subprocess.run(["git", "-C", path, "log", "origin/HEAD", "--format=%H %aI", "--", sampled_path],
+                         capture_output=True, text=True).stdout.split("\n")
+    log = [l for l in log if l.strip()]
+    rec = {"repo": full, "sampled_path": sampled_path}
+    if log:
+        sha, adate = log[-1].split(" ", 1)                    # oldest commit touching the file
+        tree = subprocess.run(["git", "-C", path, "ls-tree", "-r", "--name-only", sha], capture_output=True, text=True).stdout.split("\n")
+        cands = sorted([t for t in tree if t.split("/")[-1] == "CLAUDE.md"], key=lambda t: (t.count("/"), t))
+        main = cands[0] if cands else sampled_path
+        text = git_text(path, sha, main) or ""
+        base = os.path.dirname(main)
+        imports = []
+        for ref in dict.fromkeys(IMPORT_RE.findall(text)):
+            rel = ref[2:] if ref.startswith("~/") else ref
+            target = os.path.normpath(os.path.join(base, rel)).replace("\\", "/") if not ref.startswith("~") else None
+            t = git_text(path, sha, target) if target and not target.startswith("..") else None
+            imports.append({"ref": ref, "path": target, "exists": t is not None, "text": t})
+        y, m = int(adate[:4]), int(adate[5:7])
+        end_y, end_m = (y + (m + 3) // 12, (m + 3) % 12 + 1)
+        body = subprocess.run(["git", "-C", path, "log", "origin/HEAD", f"--since={adate[:7]}-01T00:00:00Z",
+                               f"--until={end_y:04d}-{end_m:02d}-01T00:00:00Z", "--format=%H%x1f%cI%x1f%B%x1e"],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+        trailers = []
+        for c in body.split("\x1e"):
+            parts = c.strip("\n").split("\x1f")
+            if len(parts) == 3:
+                co = [l.strip() for l in parts[2].splitlines() if l.lower().startswith("co-authored-by:")]
+                trailers.append({"sha": parts[0][:10], "date": parts[1], "co_authored_by": co})
+        rec.update({"adoption_commit": sha, "adoption_date": adate, "claude_md_paths": cands, "main_path": main,
+                    "text": text, "imports": imports, "commits_first_4_months": trailers})
+    else:
+        rec["error"] = "sampled CLAUDE.md not found on the default branch"
+    os.makedirs(CLAUDE_DIR, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(rec, f)
+
+
 def rmtree_force(path):
     def onerror(func, p, exc):
         os.chmod(p, stat.S_IWRITE)
@@ -172,6 +277,15 @@ def run_project(p, done, limit, keep_clones):
             done.add((full, "clone"))
         print(f"  {full}: could not clone ({str(e)[:80]})", flush=True)
         return
+    try:
+        save_git_monthly(path, full)
+    except Exception as e:
+        print(f"  {full}: git stats failed ({str(e)[:80]})", flush=True)
+    if role == "adopter" and SAMPLED.get(full):
+        try:
+            save_adopter_files(path, full, SAMPLED[full])
+        except Exception as e:
+            print(f"  {full}: adopter files failed ({str(e)[:80]})", flush=True)
     last_sha, scanned = None, 0
     for ym in months(p["start_month"], p["end_month"]):
         sha, cdate = pr.commit_for(path, int(ym[:4]), int(ym[4:]))
@@ -230,6 +344,10 @@ def main():
                      "\nCommit them (and do not edit them afterwards), then rerun.")
     with open(a.projects, newline="", encoding="utf-8") as f:
         projects = [p for p in csv.DictReader(f) if not a.only or p["full_name"] == a.only]
+    with open(os.path.join(ca.INTERIM_DIR, "count_sample_files.csv"), newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("eligible") == "1" and r["full_name"] not in SAMPLED:
+                SAMPLED[r["full_name"]] = r["path"]
     done = load_done()
     print(f"{len(projects)} projects; {len(done)} snapshots already recorded; {pr.WORKERS} scanner(s)", flush=True)
     t0 = time.time()
