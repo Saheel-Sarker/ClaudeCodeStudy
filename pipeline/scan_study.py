@@ -312,7 +312,7 @@ def save_adopter_files(path, full, sampled_path):
         json.dump(rec, f)
 
 
-WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*"]   # no "?" rule: in these patterns ? is a wildcard
+WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*./", "!*.", "!* /"]   # also names ending in a dot or space; no "?" rule: ? is a wildcard here
 
 
 def clone_skipping_bad_names(path):
