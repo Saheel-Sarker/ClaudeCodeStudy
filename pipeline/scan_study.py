@@ -442,17 +442,39 @@ def main():
     done = load_done()
     print(f"{len(projects)} projects; {len(done)} snapshots already recorded; {pr.WORKERS} scanner(s)", flush=True)
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=pr.WORKERS) as ex:
-        list(ex.map(lambda p: run_project(p, done, a.limit, a.keep_clones), projects))
-    deferred = [p for p in projects if p["full_name"] in load_deferred()]
-    if deferred and not a.only:
-        print(f"\nDeferred pass: {len(deferred)} project(s), {DEFERRED_LIMIT_S // 60} min per scan", flush=True)
+    # Order (dated note 4): main sample and top-up first, then their deferred (slow) projects, then the optional W3
+    # extras, then the extras' deferred projects. Deferred main projects come before any extra, so that if time runs
+    # out it is the optional extras that are cut, never the largest main-sample projects (fixed 2026-11-20).
+    with open(os.path.join(ca.INTERIM_DIR, "count_sample_files_800pages.csv"), newline="", encoding="utf-8") as f:
+        main_set = {r["full_name"] for r in csv.DictReader(f) if r.get("eligible") == "1"}
+    cut = next((i for i, p in enumerate(projects) if p["role"] == "adopter" and p.get("window") == "W3"
+                and p["full_name"] not in main_set), len(projects))
+
+    def normal_pass(part):
+        STATE["deferred_pass"] = False
+        pr.TIME_LIMIT_S = 30 * 60
+        with ThreadPoolExecutor(max_workers=pr.WORKERS) as ex:
+            list(ex.map(lambda p: run_project(p, done, a.limit, a.keep_clones), part))
+
+    def deferred_pass(part):
+        nonlocal done
+        names = {p["full_name"] for p in part} & load_deferred()
+        if not names or a.only:
+            return
+        print(f"\nDeferred pass: {len(names)} project(s), {DEFERRED_LIMIT_S // 60} min per scan", flush=True)
         STATE["deferred_pass"] = True
         pr.TIME_LIMIT_S = DEFERRED_LIMIT_S
-        names = {p["full_name"] for p in deferred}
         done = {k for k in done if k[0] not in names} | {(r, m) for r, m in done if r in names and not _timed_out(r, m)}
-        for p in deferred:
-            run_project(p, done, a.limit, a.keep_clones)
+        for p in part:
+            if p["full_name"] in names:
+                run_project(p, done, a.limit, a.keep_clones)
+
+    normal_pass(projects[:cut])
+    deferred_pass(projects[:cut])
+    if cut < len(projects):
+        print(f"\nW3 extras: {len(projects) - cut} project(s)", flush=True)
+        normal_pass(projects[cut:])
+        deferred_pass(projects[cut:])
     print(f"\nfinished in {(time.time() - t0) / 60:.1f} min")
 
 
