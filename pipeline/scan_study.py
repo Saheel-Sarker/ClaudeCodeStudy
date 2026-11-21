@@ -394,8 +394,8 @@ def run_project(p, done, limit, keep_clones):
             continue
         if limit and scanned >= limit:
             break
-        if shutil.disk_usage("C:\\").free / 1e9 < pr.MIN_FREE_GB:
-            sys.exit(f"STOP: under {pr.MIN_FREE_GB} GB free on C:")
+        if shutil.disk_usage("C:\\" if pr.IS_WIN else "/").free / 1e9 < pr.MIN_FREE_GB:
+            sys.exit(f"STOP: under {pr.MIN_FREE_GB} GB free on the scan disk")
         pr.wait_for_memory()
         row = scan_snapshot(full, role, path, ym, sha, cdate)
         append(row)

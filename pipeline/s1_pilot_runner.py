@@ -35,21 +35,23 @@ import requests
 
 import count_adopters as ca   # token loading from .env
 
-SCAN_DIR = r"C:\scan-data"
+IS_WIN = os.name == "nt"
+# Windows (the laptop) keeps its paths; on Linux (the cloud helper) tools live under ~/scan-data (added 2026-11-21)
+SCAN_DIR = r"C:\scan-data" if IS_WIN else os.path.expanduser("~/scan-data")
 CLONES = os.path.join(SCAN_DIR, "clones")
 SONAR = "http://127.0.0.1:9000"
 NETWORK = "scan-net"
 SCANNER_IMAGE = "sonarsource/sonar-scanner-cli@sha256:6e6eca4d552695a98fb7dab84f0c1bd0885ebbfe272654d1552e24bd7f452d51"
 # Native mode (--native): portable tools on Windows, no Docker and no WSL. Same SonarQube 25.4.0.105899 files,
 # copied out of the Docker image, with the same scanner version (8.4.0.16527).
-TOOLS = r"C:\scan-data\tools"
-SCANNER_BAT = os.path.join(TOOLS, "sonar-scanner", "bin", "sonar-scanner.bat")
-NODE_EXE = os.path.join(TOOLS, "node22", "node.exe")
+TOOLS = os.path.join(SCAN_DIR, "tools")
+SCANNER_BAT = os.path.join(TOOLS, "sonar-scanner", "bin", "sonar-scanner.bat" if IS_WIN else "sonar-scanner")
+NODE_EXE = os.path.join(TOOLS, "node22", "node.exe") if IS_WIN else os.path.join(TOOLS, "node22", "bin", "node")
 NATIVE = False
 WORKERS = 1                  # projects scanned at the same time (--workers); each scan needs about 1-2 GB of memory
 CSV_LOCK = threading.Lock()  # one thread writes the timings file at a time
 TIME_LIMIT_S = 30 * 60
-MIN_FREE_GB = 50
+MIN_FREE_GB = 50 if IS_WIN else 6   # the cloud helper has a 30 GB disk; clones are deleted after each project
 MIN_AVAILABLE_GB = 1.5       # before each scan, wait until at least this much memory is available
 BUDGET_HOURS = 100            # set before any timing was read (protocol, 2026-11-19)
 MONTHS = [(2026, m) for m in range(1, 11)]
@@ -69,7 +71,13 @@ class _MemStatus(ctypes.Structure):
 
 
 def available_gb():
-    """Physical memory Windows can hand out right now (free plus cache), in GB."""
+    """Physical memory the system can hand out right now (free plus cache), in GB."""
+    if not IS_WIN:
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) / 1e6
+        return 99.0
     m = _MemStatus()
     m.dwLength = ctypes.sizeof(_MemStatus)
     ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
@@ -174,6 +182,9 @@ def wait_queue_idle(limit_s=900):
 
 
 def sonar_mem():
+    if NATIVE and not IS_WIN:
+        p = run(["docker", "stats", "--no-stream", "--format", "{{.MemUsage}}", "sonarqube"], timeout=60)
+        return p.stdout.strip()
     if NATIVE:
         ps = ("(Get-Process java -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '" + TOOLS +
               "\\jre21\\*' } | Measure-Object WorkingSet64 -Sum).Sum/1GB")
@@ -188,11 +199,16 @@ def sonar_mem():
 
 def run_native(cmd, cwd, timeout, env):
     """Run the scanner on Windows. On timeout kill the whole process tree (the .bat starts Java beneath it)."""
-    proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+    proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                            start_new_session=not IS_WIN)
     try:
         out, err = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
-        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+        if IS_WIN:
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+        else:
+            import signal
+            os.killpg(proc.pid, signal.SIGKILL)
         proc.communicate()
         raise
     return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
