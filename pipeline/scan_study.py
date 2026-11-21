@@ -135,6 +135,11 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
     pr.git(path, "reset", "--hard", "--quiet")
     pr.git(path, "clean", "-fdxq")
     p = pr.git(path, "checkout", "-f", "--quiet", sha)
+    if p.returncode != 0 and "invalid path" in p.stderr:
+        # an older commit has a file name Windows does not allow: leave such files out and retry (2026-11-21)
+        if clone_skipping_bad_names(path):
+            p = pr.git(path, "checkout", "-f", "--quiet", sha)
+            row["note"] = "checked out without files whose names Windows does not allow"
     row["checkout_s"] = round(time.time() - t0, 1)
     if p.returncode != 0:
         row.update(status="failed", note="checkout: " + p.stderr[-200:])
@@ -312,7 +317,8 @@ def save_adopter_files(path, full, sampled_path):
         json.dump(rec, f)
 
 
-WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*./", "!*.", "!* /"]   # also names ending in a dot or space; no "?" rule: ? is a wildcard here
+WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*\\?*", "!*\\**", "!*./", "!*.", "!* /"]
+# also names ending in a dot or space; "?" and "*" are escaped because unescaped they are wildcards in these patterns
 
 
 def clone_skipping_bad_names(path):
