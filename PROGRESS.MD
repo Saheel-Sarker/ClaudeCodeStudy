@@ -1,4 +1,4 @@
-# Progress (last updated 2026-11-20)
+# Progress (last updated 2026-11-21)
 
 Steps are grouped by research question. The SHARED block produces the data that all three RQs need.
 Old labels: "Phase 1" in commits and results/ = step R1.1 (Cursor replication). "Phase 3 enumeration"
@@ -14,7 +14,8 @@ pre-registration). "Locked" = committed before any result is looked at. "Dated n
 | S1 | SonarQube pilot on 5 repos, time one scan | PILOT DONE 2026-11-19: 35 Docker scans and 47 native scans (the skipped snapshots were rerun natively), all ok; results in pipeline/s1_pilot_protocol.md. Two scanners at once were about 1.4 times faster than one. Older note: stopped 3 times by low memory, each time during the first scan (SonarQube server 3.0 GB + scanner 1.65 GB inside Docker). To resume: free memory first (reboot, nothing else open), then `docker start sonarqube`, then `python pipeline/s1_pilot_runner.py` (resumable). Projects: results/pilot_repos.txt. Count job also paused, 1,990 slices saved, resume with `python pipeline/count_adopters.py --stage count`. Plan in pipeline/s1_pilot_protocol.md | scan time per repo-month known |
 | S2 | Fix sample size and scan budget from the pilot | DECIDED 2026-11-19 by the author: about 150 adopters in W1-W3, each scanned from 6 months before to 4 months after its adoption month (11 monthly scans), lookalikes shared as in the paper; about 170 hours, run with 2 scanners at once. This replaces the earlier 100 h / 66 adopters figure (that assumed only 10 scans per project and no scanner overlap). The paper scanned every month of a fixed 20-month window for every project; ours is a stated deviation forced by the budget, and it means the overall effect averages only the first months after adoption. UPDATED 2026-11-20 (option A, chosen by the author before any scan): the count came out at 134 W1-W3 adopters with 700 pages, so the draw was extended to 800 pages (same seed) and gave 151. Matching found almost no shared lookalikes (443 distinct for 446 slots; the paper reused them), so W1-W3 is 594 projects, at most 6,534 scans, about 250 hours (unchanged months are skipped, so less). Kept all 151 adopters and 3 lookalikes each, as in the paper; W4 is then expected to be "not scanned: not enough time" under the W4 rule. Matching notes for the report: model AUC 0.59 (paper 0.83-0.91); balance mean difference 0.06 before and 0.11 after matching, none of 57 over 0.25, lookalikes slightly quieter (total events about 0.2) | numbers written down; fallback (smaller sample, RQ3 descriptive) decided |
 | S3 | Enumerate Claude Code adopters; match 1:3 controls | DONE 2026-11-20 for the main sample (151 W1-W3 adopters, 800 pages; results/count_pass_summary_800pages.txt, results/match_summary.txt). TOP-UP RUNNING (dated note prereg/addenda/2026-11-20_sample_topup_and_trend.md): pages extended to 1,500 (detached job, log C:\scan-data\count_topup.log) so W1 and W2 reach 50; then match the new adopters and append them to the scan list (top-up first, W3 extras last, only if time allows) | counts logged at every filter; cached, resumable |
-| S4 | Monthly scans, build the outcome panel | RUNNING since 2026-11-20 (pipeline/scan_study.py, detached, supervisor C:\scan-dataun_scans.ps1 restarts it; memory watchdog C:\scan-data\memory_watchdog.ps1). Real speed about 1.1 min per scan, about 5 projects an hour; main sample expected done about Nov 25-26, top-up about Nov 27-28; stop date Dec 5. The runner also saves git stats (commits, lines added, contributors), each adopter's CLAUDE.md at the adoption commit, and Co-Authored-By trailers. Panel: pipeline/build_panel.py (tested) | one panel table, row counts reconciled |
+| S4 | Monthly scans, build the outcome panel | RUNNING since 2026-11-20 (pipeline/scan_study.py, detached, supervisor C:\scan-data
+un_scans.ps1 restarts it; memory watchdog C:\scan-data\memory_watchdog.ps1). Real speed about 1.1 min per scan, about 5 projects an hour; main sample expected done about Nov 25-26, top-up about Nov 27-28; stop date Dec 5. The runner also saves git stats (commits, lines added, contributors), each adopter's CLAUDE.md at the adoption commit, and Co-Authored-By trailers. Panel: pipeline/build_panel.py (tested) | one panel table, row counts reconciled |
 
 Rulesets: all LOCKED and pushed (rq1, rq2, rq3, dated notes 1 to 5 in prereg/addenda/). R1.5 and R3.2 parked.
 No outcome has been computed yet. Do NOT run the analysis on real data until (a) the trend grouping is confirmed on the
@@ -105,21 +106,40 @@ Everything else follows the paper:
 Still to settle when the counting script is written: what counts as an adopter beyond "has a
 CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dropouts.
 
-## Where to start (2026-11-20)
-1. Scans run on their own; a /loop session checks them every 30 minutes. Keep that session open.
-2. When the top-up count finishes: match the new adopters (pipeline/match_lookalikes.py stages), append them with
-   pipeline/make_study_list.py (W1/W2 top-up, then W3 extras last), restart the runner; chart adoption months (no outcomes)
-   and confirm the trend grouping rule (dated note 4, section 4).
-3. RQ2 hand check: round 1 done (50 files); round 2 on the same page (https://claude.ai/artifact/XEzcHaNC3vpigjgasQ3mw1)
-   on 2026-11-21 or later; round 2 is the official rating, round 1 vs 2 is the consistency check. Optional blind AI rating.
-4. Writing: start the report sections that do not depend on results (intro, background, data, method, replication,
-   threats) in a separate session; outline in report/outline.md.
-5. Author's to-dos: send the professor the changes-from-proposal email; check the course AI-use policy; maybe email the
-   paper's authors about the YYYYMM month-encoding flaw after asking the professor.
-6. Analysis, when scans finish: `C:/scan-data/venv-matching/Scripts/python.exe pipeline/run_all_analysis.py`
-   (test mode: add --test). Results in results/analysis/summary.md.
+## Where to start (2026-11-21)
+State: scans running (laptop only, 2 scanners: a 3-scanner trial gave no gain). Main sample about 25% done, expected
+about Nov 25; then the W1/W2 top-ups, then 5 deferred giant adopters (90-min limit), then the W3 extras, until the Dec 1
+cutoff. ONE analysis after Dec 1 on the shared sample (dated notes 6, 7, 8). No outcome computed yet.
+Background jobs (independent Windows processes, survive Claude Code restarts): C:\scan-dataun_scans.ps1 (supervisor,
+restarts pipeline/scan_study.py), C:\scan-data\memory_watchdog.ps1 (closes background apps), native SonarQube on
+127.0.0.1:9000. After a reboot, start SonarQube, then both .ps1 scripts (see PowerShell Start-Process lines in this file's
+history or ask Claude). Logs: C:\scan-data\scan_study.log, run_scans.log, memory_watchdog.log.
+Monitoring: a /loop 30m check-in in the active Claude session (session-only; re-type /loop after moving sessions).
+1. IN PROGRESS: second top-up (dated note 8). Count done (2,800 pages: W1 94, W2 126 eligible). Matching chain running
+   (C:\scan-dataun_matching.ps1, log match_topup2.log). When done: run pipeline/make_study_list_topup.py (main kept as
+   is, W1/W2 top-ups, then original W3 extras only), check counts, restart the runner.
+2. Before Dec 1 (no outcomes): chart adoption months and confirm the trend grouping (dated note 4); add to the R analysis
+   the RQ1 weights (note 7), the original-sample checks, the RQ2 window mix; the "draw more pages if the queue empties"
+   step; a check that recomputes warnings without the two React rules and dot-folder files (see Record, VM pilot).
+3. RQ2 hand check: round 1 done (50 files). Round 2 on the same page (https://claude.ai/artifact/XEzcHaNC3vpigjgasQ3mw1,
+   saves to ratings_r2) is the official rating; round 1 vs 2 = consistency. Optional blind AI rating.
+4. Writing in a separate session: notes in writing/proposal_to_report_notes.md (what carries over from the proposal and
+   11 changes to explain). Course template: report_template/assignment report/assignment.tex (6 sections).
+5. Author's to-dos: professor email (changes from proposal; most is in the notes file); course AI-use policy (not in any
+   local file, check onQ); delete the Azure resource group; maybe email the authors about the month-encoding flaw.
+6. Analysis after Dec 1: `C:/scan-data/venv-matching/Scripts/python.exe pipeline/run_all_analysis.py` (--test for
+   planted data). Results in results/analysis/summary.md.
 
 ## Record
+- 2026-11-21, Azure VM pilot (Linux, same SonarQube 25.4 and scanner 8.4): 10 finished projects rescanned, 5 identical,
+  5 differ. Causes found: Windows (the laptop) analyses files in dot-folders (.github, .run) that Linux skips; two React
+  rules (typescript:S6747, S6766) fire on Windows but not on Linux. The paper used Linux, so the laptop differs from the
+  paper's setup for some TS/JS and dot-folder files. VM not used for study scans; laptop kept as the single environment.
+  Report as a threat; optional check recomputing warnings without those rules/files.
+- 2026-11-21, Windows-specific scanner fixes (all committed): defer projects that time out (scanned later, 90 min);
+  clone/checkout leaving out files whose names Windows rejects (':' '?' '*' trailing dots); UTF-8 reading of tool output;
+  skip finished projects without re-cloning; failed months retried once. Projects with no analysable code (e.g. shell
+  only) give empty metrics and drop out of the analysis.
 - 2026-11-20, native R: R 4.3.3 with the 23 pinned packages runs natively (pipeline/r/setup_r_windows.R); it reproduces
   the Docker R1.1 static estimates exactly (results/native_check_cursor.csv). Docker is no longer needed.
 - 2026-11-20, FINDING about the paper's code: the authors' notebook passes months as YYYYMM numbers to did_imputation, so
