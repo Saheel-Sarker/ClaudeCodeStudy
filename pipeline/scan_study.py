@@ -226,6 +226,19 @@ def git_monthly(path, full):
     return stats
 
 
+_GIT_REPOS = None
+
+
+def has_git_stats(full):
+    global _GIT_REPOS
+    if _GIT_REPOS is None:
+        _GIT_REPOS = set()
+        if os.path.exists(GIT_OUT):
+            with open(GIT_OUT, newline="", encoding="utf-8") as f:
+                _GIT_REPOS = {r["repo"] for r in csv.DictReader(f)}
+    return full in _GIT_REPOS
+
+
 def save_git_monthly(path, full):
     with LOCK:
         if os.path.exists(GIT_OUT):
@@ -329,6 +342,12 @@ def run_project(p, done, limit, keep_clones):
         print(f"  {full}: deferred to the end (an earlier scan timed out)", flush=True)
         return
     r = {"full_name": full, "url": f"https://github.com/{full}.git", "slot": role, "language": ""}
+    # finished already (every month recorded, git stats and, for adopters, the CLAUDE.md files saved): skip without
+    # cloning, so a restart does not re-download every finished project (added 2026-11-20)
+    if all((full, ym) in done for ym in months(p["start_month"], p["end_month"])) and has_git_stats(full) and \
+            (role != "adopter" or not SAMPLED.get(full) or
+             os.path.exists(os.path.join(CLAUDE_DIR, full.replace("/", "__") + ".json"))):
+        return
     clone_error = None
     try:
         path = pr.ensure_clone(r)
