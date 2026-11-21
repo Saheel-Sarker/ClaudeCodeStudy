@@ -40,7 +40,10 @@ def main():
         if r.get("eligible") == "1" and r["full_name"] not in adopters:
             adopters[r["full_name"]] = {"adoption_month": r["adopted"][:7].replace("-", ""), "window": r.get("window", "")}
     topup = sorted(a for a, v in adopters.items() if a not in main_set and v["window"] in ("W1", "W2"))
-    w3extra = sorted(a for a, v in adopters.items() if a not in main_set and v["window"] == "W3")
+    # W3 extras come only from pages 801-1900 (dated note 8: W3 adopters from the second top-up are not added)
+    p1900 = os.path.join(I, "count_sample_files_1900pages.csv")
+    w3_pool = {r["full_name"] for r in read("count_sample_files_1900pages.csv") if r.get("eligible") == "1"} if os.path.exists(p1900) else set(adopters)
+    w3extra = sorted(a for a, v in adopters.items() if a not in main_set and v["window"] == "W3" and a in w3_pool)
     random.Random(834).shuffle(w3extra)
     print(f"main projects kept: {len(main_rows)}; new adopters: top-up {len(topup)}, W3 extras {len(w3extra)}")
 
