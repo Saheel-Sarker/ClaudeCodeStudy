@@ -299,6 +299,23 @@ def save_adopter_files(path, full, sampled_path):
         json.dump(rec, f)
 
 
+WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*"]   # no "?" rule: in these patterns ? is a wildcard
+
+
+def clone_skipping_bad_names(path):
+    """git clone fails on Windows when the repository has file names Windows does not allow (for example ':'). The
+    clone's history is complete, only the checkout failed; a sparse checkout leaves out just those files (added
+    2026-11-20 after 100mslive/100ms-docs failed). Returns True if the working tree is usable."""
+    if not os.path.isdir(os.path.join(path, ".git")):
+        return False
+    pr.git(path, "config", "core.sparseCheckout", "true")
+    pr.git(path, "config", "core.protectNTFS", "false")   # let git read the tree; the sparse rules keep bad names off disk
+    pr.git(path, "config", "core.longpaths", "true")
+    with open(os.path.join(path, ".git", "info", "sparse-checkout"), "w", encoding="utf-8") as f:
+        f.write("\n".join(WIN_BAD_NAMES) + "\n")
+    return pr.git(path, "checkout", "-f", "--quiet", "origin/HEAD").returncode == 0
+
+
 def rmtree_force(path):
     def onerror(func, p, exc):
         os.chmod(p, stat.S_IWRITE)
@@ -312,9 +329,17 @@ def run_project(p, done, limit, keep_clones):
         print(f"  {full}: deferred to the end (an earlier scan timed out)", flush=True)
         return
     r = {"full_name": full, "url": f"https://github.com/{full}.git", "slot": role, "language": ""}
+    clone_error = None
     try:
         path = pr.ensure_clone(r)
     except Exception as e:
+        path = os.path.join(pr.CLONES, full.replace("/", "__"))
+        if "unable to checkout" in str(e) and clone_skipping_bad_names(path):
+            print(f"  {full}: cloned without files whose names Windows does not allow", flush=True)
+        else:
+            clone_error = e
+    if clone_error is not None:
+        e = clone_error
         if (full, "clone") not in done:
             append({"repo": full, "role": role, "month": "clone", "status": "failed", "note": str(e)[:250]})
             done.add((full, "clone"))

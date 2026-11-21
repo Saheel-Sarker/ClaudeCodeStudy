@@ -134,7 +134,7 @@ def ensure_clone(r):
         t0 = time.time()
         os.makedirs(CLONES, exist_ok=True)
         # core.autocrlf=false keeps files exactly as committed (LF), as on the authors' Linux machine
-        p = run(["git", "-c", "core.longpaths=true", "clone", "--quiet", "--config", "core.autocrlf=false",
+        p = run(["git", "-c", "core.longpaths=true", "clone", "--quiet", "--config", "core.autocrlf=false", "--config", "core.longpaths=true",
                  r["url"], path], timeout=3600)
         if p.returncode != 0:
             raise RuntimeError("clone failed: " + p.stderr[-300:])
