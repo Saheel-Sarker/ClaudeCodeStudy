@@ -129,7 +129,9 @@ def read_repos():
 
 
 def run(cmd, cwd=None, timeout=None, env=None):
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
+    # UTF-8 with replacement: the Windows default code page crashed on a byte in one project's output (2026-11-21)
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                          timeout=timeout, env=env)
 
 
 def git(path, *args, timeout=1800):
@@ -200,6 +202,7 @@ def sonar_mem():
 def run_native(cmd, cwd, timeout, env):
     """Run the scanner on Windows. On timeout kill the whole process tree (the .bat starts Java beneath it)."""
     proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                            encoding="utf-8", errors="replace",
                             start_new_session=not IS_WIN)
     try:
         out, err = proc.communicate(timeout=timeout)

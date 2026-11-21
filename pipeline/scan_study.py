@@ -74,7 +74,7 @@ def check_locked():
     bad = []
     for f in REQUIRED_LOCKED:
         tracked = subprocess.run(["git", "ls-files", "--error-unmatch", f], cwd=ca.ROOT, capture_output=True).returncode == 0
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", f], cwd=ca.ROOT, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", f], cwd=ca.ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
         if not tracked:
             bad.append(f"{f}: not committed yet")
         elif dirty:
@@ -276,12 +276,12 @@ def save_adopter_files(path, full, sampled_path):
     if os.path.exists(out):
         return
     log = subprocess.run(["git", "-C", path, "log", "origin/HEAD", "--format=%H %aI", "--", sampled_path],
-                         capture_output=True, text=True).stdout.split("\n")
+                         capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split("\n")
     log = [l for l in log if l.strip()]
     rec = {"repo": full, "sampled_path": sampled_path}
     if log:
         sha, adate = log[-1].split(" ", 1)                    # oldest commit touching the file
-        tree = subprocess.run(["git", "-C", path, "ls-tree", "-r", "--name-only", sha], capture_output=True, text=True).stdout.split("\n")
+        tree = subprocess.run(["git", "-C", path, "ls-tree", "-r", "--name-only", sha], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.split("\n")
         cands = sorted([t for t in tree if t.split("/")[-1] == "CLAUDE.md"], key=lambda t: (t.count("/"), t))
         main = cands[0] if cands else sampled_path
         text = git_text(path, sha, main) or ""
