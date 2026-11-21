@@ -338,6 +338,8 @@ def rmtree_force(path):
 
 def run_project(p, done, limit, keep_clones):
     full, role = p["full_name"], p["role"]
+    if STATE.get("extras_deadline") and datetime.now() >= STATE["extras_deadline"]:
+        return   # past the W3 extras cutoff (dated note 6)
     if not STATE.get("deferred_pass") and full in load_deferred():
         print(f"  {full}: deferred to the end (an earlier scan timed out)", flush=True)
         return
@@ -472,7 +474,9 @@ def main():
     normal_pass(projects[:cut])
     deferred_pass(projects[:cut])
     if cut < len(projects):
-        print(f"\nW3 extras: {len(projects) - cut} project(s)", flush=True)
+        # W3 extras stop at 2026-12-01 23:59 local time (dated note 6): projects not started by then are left unscanned
+        STATE["extras_deadline"] = datetime(2026, 12, 2, 0, 0)
+        print(f"\nW3 extras: {len(projects) - cut} project(s), until {STATE['extras_deadline']:%Y-%m-%d %H:%M}", flush=True)
         normal_pass(projects[cut:])
         deferred_pass(projects[cut:])
     print(f"\nfinished in {(time.time() - t0) / 60:.1f} min")
