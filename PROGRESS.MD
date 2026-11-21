@@ -115,7 +115,7 @@ restarts pipeline/scan_study.py), C:\scan-data\memory_watchdog.ps1 (closes backg
 history or ask Claude). Logs: C:\scan-data\scan_study.log, run_scans.log, memory_watchdog.log.
 Monitoring: a /loop 30m check-in in the active Claude session (session-only; re-type /loop after moving sessions).
 1. IN PROGRESS: second top-up (dated note 8). Count done (2,800 pages: W1 94, W2 126 eligible). Matching chain running
-   (C:\scan-dataun_matching.ps1, log match_topup2.log). When done: run pipeline/make_study_list_topup.py (main kept as
+   (C:\scan-data\run_matching.ps1, log match_topup2.log). When done: run pipeline/make_study_list_topup.py (main kept as
    is, W1/W2 top-ups, then original W3 extras only), check counts, restart the runner.
 2. Before Dec 1 (no outcomes): chart adoption months and confirm the trend grouping (dated note 4); add to the R analysis
    the RQ1 weights (note 7), the original-sample checks, the RQ2 window mix; the "draw more pages if the queue empties"
