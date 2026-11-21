@@ -114,8 +114,16 @@ def load_done():
     done = set()
     if os.path.exists(STATE["out"]):
         with open(STATE["out"], newline="", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
+            rows = list(csv.DictReader(f))
+        failed = {}
+        for r in rows:
+            failed[(r["repo"], r["month"])] = failed.get((r["repo"], r["month"]), 0) + (r["status"] == "failed")
+            if r["status"] != "failed":
                 done.add((r["repo"], r["month"]))
+        # a failed month is retried once on the next start; after a second failure it is left as failed
+        for k, n in failed.items():
+            if n >= 2:
+                done.add(k)
     return done
 
 
@@ -143,6 +151,13 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
                    note=f"scanner exceeded {pr.TIME_LIMIT_S // 60} min")
         return row
     row["scanner_s"] = round(time.time() - t1, 1)
+    if p.returncode != 0 and "can't be indexed twice" in (p.stdout + p.stderr):
+        # The repository's own sonar-project.properties declares test folders, which overlap with our sonar.sources=.
+        # (the authors' setting). Clear the project's test setting so everything is treated as code, as for every other
+        # project (added 2026-11-20 after imboy-pub/imboy-flutter failed this way).
+        p = pr.run_native(cmd + ["-Dsonar.tests=", "-Dsonar.test.inclusions="], path, pr.TIME_LIMIT_S, {**os.environ})
+        row["scanner_s"] = round(time.time() - t1, 1)
+        row["note"] = "retried with the project's own test setting cleared"
     if p.returncode != 0:
         tail = (p.stdout + p.stderr).strip().splitlines()[-4:]
         row.update(total_s=row["scanner_s"], status="failed", note="scanner: " + " | ".join(tail)[-300:])
