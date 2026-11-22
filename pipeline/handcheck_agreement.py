@@ -19,6 +19,7 @@ import argparse
 import csv
 import glob
 import json
+import math
 import os
 import random
 import statistics
@@ -169,7 +170,18 @@ def main():
         small = [i for i in ids if lines[i] <= median_lines]
         put(f"size vs {r}", "Yes rate, files above median size", sum(rate[r][i] == "yes" for i in big) / len(big), f"{len(big)} files")
         put(f"size vs {r}", "Yes rate, files at or below median size", sum(rate[r][i] == "yes" for i in small) / len(small), f"{len(small)} files")
+        # thirds, as in the RQ2 main test (dated note 10); a file on a cut goes to the lower group
+        by_size = sorted(ids, key=lambda i: lines[i])
+        # same cut as run_analysis.R: R's quantile(type = 1), the smallest size with at least 1/3 (2/3) of files at or below it
+        c1, c2 = lines[by_size[math.ceil(len(ids) / 3) - 1]], lines[by_size[math.ceil(2 * len(ids) / 3) - 1]]
+        thirds = {"small": [i for i in ids if lines[i] <= c1],
+                  "medium": [i for i in ids if c1 < lines[i] <= c2],
+                  "large": [i for i in ids if lines[i] > c2]}
+        for g, members in thirds.items():
+            put(f"size vs {r}", f"Yes rate, {g} third", sum(rate[r][i] == "yes" for i in members) / len(members),
+                f"{len(members)} files")
     put("size", "median lines", median_lines)
+    put("size", "thirds cuts (lines)", f"{c1} and {c2}")
 
     with open(os.path.join(OUT, "handcheck_metrics.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["group", "metric", "value", "note"])
