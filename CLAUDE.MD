@@ -10,6 +10,11 @@ quality) and RQ3 (model-release windows).
 - Reproduce the paper's numbers on the original Cursor data (in replication/)
   before touching new data.
 - Write down the RQ3 model-window cutoffs before looking at any results.
+- Two sessions: the design session owns `prereg/`, `pipeline/`, `results/`, `data/`; the report session owns `report/`.
+  Neither edits the other's files. When the design session commits a SETTLED change that affects the report (a locked
+  dated note, a finished script or result that changes an output, a finding for the limits, the analysis run), it adds
+  a numbered entry to `writing/changes_for_report.md` in the same commit. Never for drafts, scan progress or internal
+  fixes. The report session polls with `writing/check_sync.py` and updates only the outline unless the author asks.
 
 ## References
 - The paper being replicated is summarised in `references/he2026_claims.md` (verbatim numbers and
