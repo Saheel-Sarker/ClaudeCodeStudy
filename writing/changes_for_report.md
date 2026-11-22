@@ -61,3 +61,22 @@ On Windows, files whose names Windows does not allow (for example with ":") are 
 5 projects; in all but one fewer than 1% of files. The exception, `100mslive/100ms-docs`, lost 4,140 of 10,280 files,
 all generated documentation (HTML, JSON), and mostly timed out anyway.
 Affects: limits (single-laptop, Windows-only environment; same point as the VM pilot).
+
+## C-007 · 2026-11-22 · report layout decisions the author made in the design session
+Decided by the author in conversation (not dated notes; layout only, so they do not change what must be reported under
+dated note 14). Values for each come from the CSVs in `results/README.md`.
+1. Figure 1 (RQ1): five small graphs, one per outcome, in two rows (speed on top: commits, lines added; quality below:
+   warnings, complexity, duplicated lines). Each graph: Claude Code and Cursor (re-estimated, `study = cursor_reestimated`)
+   as two lines over months 0 to 3, with shaded 95% bands; months -6 to -1 shown faintly on the left (pre-trend view).
+   The paper's printed points (`cursor_printed`) may be marked. The author said: "plan for 5, trim later if necessary"
+   (commits and duplicated lines can move to an appendix if space is tight).
+2. Table 1 (RQ1): five outcome rows; columns Cursor (paper), Claude Code (ours), gap ("differs" / "cannot be told
+   apart"), pattern holds? (verdict for lines added, warnings, complexity only). A note under it: the two studies
+   average different follow-up lengths; Figure 1 is the like-for-like view.
+3. Figure 2 (RQ2): three small dot-and-whisker graphs (warnings, complexity, golf total), each with small, medium and
+   large as dots with 95% bars, same y-axis across graphs; lower is better.
+4. RQ2 setup: an optional box plot of instruction-file sizes per size group.
+5. Wording for a mixed result: say "mixed" (not "a tie"), and use the golf total to say which way it leans
+   (e.g. "mixed: warnings much lower, complexity slightly higher; golf total lower for large files").
+6. RQ3 figure: the same style as Figure 2, with W1, W2, W3 in place of small, medium, large.
+Affects: the outline's table and figure plan for RQ1, RQ2 and RQ3.
