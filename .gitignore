@@ -28,3 +28,7 @@ replication/*
 *.tex
 *.csv
 data/test/
+
+# The report source is tracked (repo is private); only LaTeX build output above stays ignored
+!report/*.tex
+!report/*.bib
