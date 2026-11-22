@@ -1,0 +1,402 @@
+[
+ {
+  "at": "2026-11-21T19:09:21.167Z",
+  "context": true,
+  "id": "F01",
+  "note": "",
+  "rating": "yes",
+  "repo": "storacha/w3infra"
+ },
+ {
+  "at": "2026-11-21T19:01:00.059Z",
+  "context": false,
+  "id": "F02",
+  "note": "",
+  "rating": "no",
+  "repo": "kyopark2014/mcp"
+ },
+ {
+  "at": "2026-11-21T18:59:56.081Z",
+  "context": false,
+  "id": "F03",
+  "note": "",
+  "rating": "no",
+  "repo": "kud/mcp-jenkins"
+ },
+ {
+  "at": "2026-11-21T19:05:53.609Z",
+  "context": true,
+  "id": "F04",
+  "note": "",
+  "rating": "partly",
+  "repo": "singuerinc/artstagram"
+ },
+ {
+  "at": "2026-11-21T19:04:01.005Z",
+  "context": true,
+  "id": "F05",
+  "note": "",
+  "rating": "partly",
+  "repo": "iYism/docker-tengine"
+ },
+ {
+  "at": "2026-11-21T18:17:25.663Z",
+  "context": true,
+  "id": "F06",
+  "note": "",
+  "rating": "partly",
+  "repo": "Moonsong-Labs/storage-hub"
+ },
+ {
+  "at": "2026-11-21T18:27:29.985Z",
+  "context": true,
+  "id": "F07",
+  "note": "",
+  "rating": "yes",
+  "repo": "BasedHardware/omi"
+ },
+ {
+  "at": "2026-11-21T18:39:55.126Z",
+  "context": true,
+  "id": "F08",
+  "note": "",
+  "rating": "partly",
+  "repo": "odoo/o-spreadsheet"
+ },
+ {
+  "at": "2026-11-21T18:38:32.107Z",
+  "context": true,
+  "id": "F09",
+  "note": "",
+  "rating": "yes",
+  "repo": "Shamrock-code/Shamrock"
+ },
+ {
+  "at": "2026-11-21T18:36:08.924Z",
+  "context": true,
+  "id": "F10",
+  "note": "",
+  "rating": "no",
+  "repo": "beyhanmeyrali/sap-all"
+ },
+ {
+  "at": "2026-11-21T18:52:27.706Z",
+  "context": true,
+  "id": "F11",
+  "note": "I'm considering 'test' as quality control that the agent can use and I see instances if the md file pointing out ways to test things. So I'm putting it in partly. ",
+  "rating": "partly",
+  "repo": "rubrikinc/rubrik-sizing-scripts"
+ },
+ {
+  "at": "2026-11-21T18:57:44.614Z",
+  "context": false,
+  "id": "F12",
+  "note": "",
+  "rating": "no",
+  "repo": "taka512/misc"
+ },
+ {
+  "at": "2026-11-21T19:08:47.156Z",
+  "context": false,
+  "id": "F13",
+  "note": "",
+  "rating": "no",
+  "repo": "CodeWithSally/CodeWithSally-Apex-English"
+ },
+ {
+  "at": "2026-11-21T18:23:19.808Z",
+  "context": true,
+  "id": "F14",
+  "note": "",
+  "rating": "yes",
+  "repo": "rocky-linux/rockylinux.org"
+ },
+ {
+  "at": "2026-11-21T18:14:34.397Z",
+  "context": true,
+  "id": "F15",
+  "note": "",
+  "rating": "partly",
+  "repo": "rpetit3/fastq-dl"
+ },
+ {
+  "at": "2026-11-21T19:03:23.709Z",
+  "context": true,
+  "id": "F16",
+  "note": "",
+  "rating": "yes",
+  "repo": "dynatrace-oss/dynatrace-github-action"
+ },
+ {
+  "at": "2026-11-21T18:37:56.001Z",
+  "context": true,
+  "id": "F17",
+  "note": "",
+  "rating": "yes",
+  "repo": "JetBrains/kotlin-compiler-devkit"
+ },
+ {
+  "at": "2026-11-21T18:29:36.298Z",
+  "context": true,
+  "id": "F18",
+  "note": "",
+  "rating": "partly",
+  "repo": "prestodb/pbench"
+ },
+ {
+  "at": "2026-11-21T18:43:19.662Z",
+  "context": false,
+  "id": "F19",
+  "note": "",
+  "rating": "no",
+  "repo": "tldr-pages/tldr"
+ },
+ {
+  "at": "2026-11-21T19:05:40.610Z",
+  "context": true,
+  "id": "F20",
+  "note": "",
+  "rating": "no",
+  "repo": "nodetec/nostr.nvim"
+ },
+ {
+  "at": "2026-11-21T18:26:23.121Z",
+  "context": true,
+  "id": "F21",
+  "note": "",
+  "rating": "yes",
+  "repo": "imboy-pub/imboy-flutter"
+ },
+ {
+  "at": "2026-11-21T18:34:33.316Z",
+  "context": true,
+  "id": "F22",
+  "note": "",
+  "rating": "yes",
+  "repo": "danimoreira90/Residential-Energy-Efficiency-Application"
+ },
+ {
+  "at": "2026-11-21T18:33:02.600Z",
+  "context": true,
+  "id": "F23",
+  "note": "",
+  "rating": "no",
+  "repo": "intercom/Intercom-OpenAPI"
+ },
+ {
+  "at": "2026-11-21T18:50:17.823Z",
+  "context": true,
+  "id": "F24",
+  "note": "idk how r works but there was a section was called important development patterns so I'm assuming it controls quality to a significant extent to put it in the 'yes' category.",
+  "rating": "yes",
+  "repo": "vincentarelbundock/tinytable"
+ },
+ {
+  "at": "2026-11-21T19:08:38.212Z",
+  "context": true,
+  "id": "F25",
+  "note": "",
+  "rating": "yes",
+  "repo": "BradLarson/max-cv"
+ },
+ {
+  "at": "2026-11-21T19:00:21.373Z",
+  "context": true,
+  "id": "F26",
+  "note": "",
+  "rating": "partly",
+  "repo": "nasjonalarkivet/arkade5"
+ },
+ {
+  "at": "2026-11-21T18:25:25.363Z",
+  "context": true,
+  "id": "F27",
+  "note": "",
+  "rating": "no",
+  "repo": "burdiuz/react-native-codeditor"
+ },
+ {
+  "at": "2026-11-21T18:41:03.521Z",
+  "context": true,
+  "id": "F28",
+  "note": "",
+  "rating": "partly",
+  "repo": "saehm/DruidJS"
+ },
+ {
+  "at": "2026-11-21T18:23:41.810Z",
+  "context": true,
+  "id": "F29",
+  "note": "",
+  "rating": "partly",
+  "repo": "higlass/clodius"
+ },
+ {
+  "at": "2026-11-21T18:39:34.382Z",
+  "context": true,
+  "id": "F30",
+  "note": "",
+  "rating": "yes",
+  "repo": "prodivix/prodivix"
+ },
+ {
+  "at": "2026-11-21T19:01:30.583Z",
+  "context": true,
+  "id": "F31",
+  "note": "",
+  "rating": "yes",
+  "repo": "daohainam/microservice-patterns"
+ },
+ {
+  "at": "2026-11-21T18:33:37.263Z",
+  "context": true,
+  "id": "F32",
+  "note": "",
+  "rating": "yes",
+  "repo": "vitorfdl/narratrix"
+ },
+ {
+  "at": "2026-11-21T18:21:53.134Z",
+  "context": true,
+  "id": "F33",
+  "note": "",
+  "rating": "yes",
+  "repo": "weDevsOfficial/wp-user-frontend"
+ },
+ {
+  "at": "2026-11-21T18:26:43.757Z",
+  "context": true,
+  "id": "F34",
+  "note": "",
+  "rating": "partly",
+  "repo": "cvxgrp/dccp"
+ },
+ {
+  "at": "2026-11-21T18:20:20.815Z",
+  "context": true,
+  "id": "F35",
+  "note": "",
+  "rating": "no",
+  "repo": "jeecgboot/MiniDao"
+ },
+ {
+  "at": "2026-11-21T19:02:39.742Z",
+  "context": true,
+  "id": "F36",
+  "note": "",
+  "rating": "yes",
+  "repo": "kohunglee/openworld-js"
+ },
+ {
+  "at": "2026-11-21T18:58:23.811Z",
+  "context": true,
+  "id": "F37",
+  "note": "",
+  "rating": "yes",
+  "repo": "meshmakers/octo-asset-repo-services"
+ },
+ {
+  "at": "2026-11-21T18:52:34.070Z",
+  "context": false,
+  "id": "F38",
+  "note": "",
+  "rating": "no",
+  "repo": "adobe/da-live"
+ },
+ {
+  "at": "2026-11-21T18:42:10.890Z",
+  "context": true,
+  "id": "F39",
+  "note": "",
+  "rating": "yes",
+  "repo": "runpod/docs"
+ },
+ {
+  "at": "2026-11-21T18:50:27.111Z",
+  "context": true,
+  "id": "F40",
+  "note": "",
+  "rating": "yes",
+  "repo": "x-wp/di"
+ },
+ {
+  "at": "2026-11-21T18:29:09.264Z",
+  "context": true,
+  "id": "F41",
+  "note": "",
+  "rating": "yes",
+  "repo": "xiongchenyu6/dotfiles"
+ },
+ {
+  "at": "2026-11-21T18:22:23.545Z",
+  "context": true,
+  "id": "F42",
+  "note": "",
+  "rating": "partly",
+  "repo": "nickolaj-jepsen/fnug"
+ },
+ {
+  "at": "2026-11-21T19:03:10.236Z",
+  "context": true,
+  "id": "F43",
+  "note": "",
+  "rating": "yes",
+  "repo": "bstee615/tree-climber"
+ },
+ {
+  "at": "2026-11-21T19:07:15.854Z",
+  "context": true,
+  "id": "F44",
+  "note": "",
+  "rating": "partly",
+  "repo": "PVE-Tools/PVE-Tools-9"
+ },
+ {
+  "at": "2026-11-21T18:22:02.071Z",
+  "context": false,
+  "id": "F45",
+  "note": "",
+  "rating": "no",
+  "repo": "MarsBased/handbook"
+ },
+ {
+  "at": "2026-11-21T18:59:14.095Z",
+  "context": true,
+  "id": "F46",
+  "note": "",
+  "rating": "yes",
+  "repo": "databasus/databasus"
+ },
+ {
+  "at": "2026-11-21T18:53:02.502Z",
+  "context": true,
+  "id": "F47",
+  "note": "",
+  "rating": "partly",
+  "repo": "zuplo/zuplo"
+ },
+ {
+  "at": "2026-11-21T18:55:18.879Z",
+  "context": false,
+  "id": "F48",
+  "note": "",
+  "rating": "partly",
+  "repo": "EnzymeAD/Enzyme.jl"
+ },
+ {
+  "at": "2026-11-21T18:18:22.251Z",
+  "context": true,
+  "id": "F49",
+  "note": "",
+  "rating": "partly",
+  "repo": "lollipopkit/flutter_server_box"
+ },
+ {
+  "at": "2026-11-21T18:55:28.278Z",
+  "context": true,
+  "id": "F50",
+  "note": "",
+  "rating": "partly",
+  "repo": "engboris/stellogen"
+ }
+]

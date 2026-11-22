@@ -1,0 +1,402 @@
+[
+ {
+  "at": "2026-11-22T06:35:45.194Z",
+  "context": true,
+  "id": "F01",
+  "note": "",
+  "rating": "yes",
+  "repo": "storacha/w3infra"
+ },
+ {
+  "at": "2026-11-22T06:33:03.839Z",
+  "context": false,
+  "id": "F02",
+  "note": "",
+  "rating": "no",
+  "repo": "kyopark2014/mcp"
+ },
+ {
+  "at": "2026-11-22T05:53:01.820Z",
+  "context": false,
+  "id": "F03",
+  "note": "",
+  "rating": "no",
+  "repo": "kud/mcp-jenkins"
+ },
+ {
+  "at": "2026-11-22T06:28:21.476Z",
+  "context": true,
+  "id": "F04",
+  "note": "",
+  "rating": "partly",
+  "repo": "singuerinc/artstagram"
+ },
+ {
+  "at": "2026-11-22T06:13:34.633Z",
+  "context": true,
+  "id": "F05",
+  "note": "",
+  "rating": "partly",
+  "repo": "iYism/docker-tengine"
+ },
+ {
+  "at": "2026-11-22T06:27:52.621Z",
+  "context": false,
+  "id": "F06",
+  "note": "",
+  "rating": "yes",
+  "repo": "Moonsong-Labs/storage-hub"
+ },
+ {
+  "at": "2026-11-22T06:33:22.859Z",
+  "context": false,
+  "id": "F07",
+  "note": "",
+  "rating": "yes",
+  "repo": "BasedHardware/omi"
+ },
+ {
+  "at": "2026-11-22T06:10:53.294Z",
+  "context": true,
+  "id": "F08",
+  "note": "",
+  "rating": "partly",
+  "repo": "odoo/o-spreadsheet"
+ },
+ {
+  "at": "2026-11-22T04:50:27.561Z",
+  "context": true,
+  "id": "F09",
+  "note": "",
+  "rating": "yes",
+  "repo": "Shamrock-code/Shamrock"
+ },
+ {
+  "at": "2026-11-22T04:42:26.630Z",
+  "context": true,
+  "id": "F10",
+  "note": "",
+  "rating": "no",
+  "repo": "beyhanmeyrali/sap-all"
+ },
+ {
+  "at": "2026-11-22T04:45:34.239Z",
+  "context": true,
+  "id": "F11",
+  "note": "",
+  "rating": "partly",
+  "repo": "rubrikinc/rubrik-sizing-scripts"
+ },
+ {
+  "at": "2026-11-22T04:59:28.379Z",
+  "context": false,
+  "id": "F12",
+  "note": "",
+  "rating": "no",
+  "repo": "taka512/misc"
+ },
+ {
+  "at": "2026-11-22T06:35:05.819Z",
+  "context": false,
+  "id": "F13",
+  "note": "",
+  "rating": "no",
+  "repo": "CodeWithSally/CodeWithSally-Apex-English"
+ },
+ {
+  "at": "2026-11-22T04:25:17.629Z",
+  "context": true,
+  "id": "F14",
+  "note": "",
+  "rating": "yes",
+  "repo": "rocky-linux/rockylinux.org"
+ },
+ {
+  "at": "2026-11-22T06:07:45.797Z",
+  "context": true,
+  "id": "F15",
+  "note": "",
+  "rating": "yes",
+  "repo": "rpetit3/fastq-dl"
+ },
+ {
+  "at": "2026-11-22T05:00:32.932Z",
+  "context": true,
+  "id": "F16",
+  "note": "",
+  "rating": "yes",
+  "repo": "dynatrace-oss/dynatrace-github-action"
+ },
+ {
+  "at": "2026-11-22T04:20:33.126Z",
+  "context": true,
+  "id": "F17",
+  "note": "",
+  "rating": "yes",
+  "repo": "JetBrains/kotlin-compiler-devkit"
+ },
+ {
+  "at": "2026-11-22T06:34:58.446Z",
+  "context": true,
+  "id": "F18",
+  "note": "",
+  "rating": "partly",
+  "repo": "prestodb/pbench"
+ },
+ {
+  "at": "2026-11-22T06:30:32.050Z",
+  "context": false,
+  "id": "F19",
+  "note": "",
+  "rating": "no",
+  "repo": "tldr-pages/tldr"
+ },
+ {
+  "at": "2026-11-22T06:35:32.240Z",
+  "context": true,
+  "id": "F20",
+  "note": "",
+  "rating": "yes",
+  "repo": "nodetec/nostr.nvim"
+ },
+ {
+  "at": "2026-11-22T06:27:33.322Z",
+  "context": true,
+  "id": "F21",
+  "note": "",
+  "rating": "yes",
+  "repo": "imboy-pub/imboy-flutter"
+ },
+ {
+  "at": "2026-11-22T06:30:44.408Z",
+  "context": true,
+  "id": "F22",
+  "note": "",
+  "rating": "yes",
+  "repo": "danimoreira90/Residential-Energy-Efficiency-Application"
+ },
+ {
+  "at": "2026-11-22T06:02:09.142Z",
+  "context": true,
+  "id": "F23",
+  "note": "",
+  "rating": "yes",
+  "repo": "intercom/Intercom-OpenAPI"
+ },
+ {
+  "at": "2026-11-22T04:25:39.422Z",
+  "context": true,
+  "id": "F24",
+  "note": "",
+  "rating": "yes",
+  "repo": "vincentarelbundock/tinytable"
+ },
+ {
+  "at": "2026-11-22T05:52:55.189Z",
+  "context": true,
+  "id": "F25",
+  "note": "",
+  "rating": "partly",
+  "repo": "BradLarson/max-cv"
+ },
+ {
+  "at": "2026-11-22T06:06:00.278Z",
+  "context": true,
+  "id": "F26",
+  "note": "",
+  "rating": "partly",
+  "repo": "nasjonalarkivet/arkade5"
+ },
+ {
+  "at": "2026-11-22T05:41:56.025Z",
+  "context": true,
+  "id": "F27",
+  "note": "",
+  "rating": "partly",
+  "repo": "burdiuz/react-native-codeditor"
+ },
+ {
+  "at": "2026-11-22T06:34:08.816Z",
+  "context": true,
+  "id": "F28",
+  "note": "",
+  "rating": "partly",
+  "repo": "saehm/DruidJS"
+ },
+ {
+  "at": "2026-11-22T04:57:23.258Z",
+  "context": true,
+  "id": "F29",
+  "note": "",
+  "rating": "yes",
+  "repo": "higlass/clodius"
+ },
+ {
+  "at": "2026-11-22T06:33:41.249Z",
+  "context": true,
+  "id": "F30",
+  "note": "",
+  "rating": "yes",
+  "repo": "prodivix/prodivix"
+ },
+ {
+  "at": "2026-11-22T06:05:17.668Z",
+  "context": true,
+  "id": "F31",
+  "note": "",
+  "rating": "yes",
+  "repo": "daohainam/microservice-patterns"
+ },
+ {
+  "at": "2026-11-22T04:20:40.437Z",
+  "context": true,
+  "id": "F32",
+  "note": "",
+  "rating": "yes",
+  "repo": "vitorfdl/narratrix"
+ },
+ {
+  "at": "2026-11-22T06:32:40.015Z",
+  "context": true,
+  "id": "F33",
+  "note": "",
+  "rating": "yes",
+  "repo": "weDevsOfficial/wp-user-frontend"
+ },
+ {
+  "at": "2026-11-22T06:14:18.755Z",
+  "context": false,
+  "id": "F34",
+  "note": "",
+  "rating": "yes",
+  "repo": "cvxgrp/dccp"
+ },
+ {
+  "at": "2026-11-22T05:34:34.560Z",
+  "context": true,
+  "id": "F35",
+  "note": "",
+  "rating": "yes",
+  "repo": "jeecgboot/MiniDao"
+ },
+ {
+  "at": "2026-11-22T06:00:49.995Z",
+  "context": true,
+  "id": "F36",
+  "note": "",
+  "rating": "yes",
+  "repo": "kohunglee/openworld-js"
+ },
+ {
+  "at": "2026-11-22T05:07:25.824Z",
+  "context": true,
+  "id": "F37",
+  "note": "",
+  "rating": "yes",
+  "repo": "meshmakers/octo-asset-repo-services"
+ },
+ {
+  "at": "2026-11-22T04:33:43.304Z",
+  "context": false,
+  "id": "F38",
+  "note": "",
+  "rating": "no",
+  "repo": "adobe/da-live"
+ },
+ {
+  "at": "2026-11-22T06:08:39.151Z",
+  "context": true,
+  "id": "F39",
+  "note": "",
+  "rating": "yes",
+  "repo": "runpod/docs"
+ },
+ {
+  "at": "2026-11-22T06:11:37.351Z",
+  "context": true,
+  "id": "F40",
+  "note": "",
+  "rating": "yes",
+  "repo": "x-wp/di"
+ },
+ {
+  "at": "2026-11-22T03:53:30.069Z",
+  "context": true,
+  "id": "F41",
+  "note": "",
+  "rating": "yes",
+  "repo": "xiongchenyu6/dotfiles"
+ },
+ {
+  "at": "2026-11-22T06:10:29.965Z",
+  "context": true,
+  "id": "F42",
+  "note": "",
+  "rating": "yes",
+  "repo": "nickolaj-jepsen/fnug"
+ },
+ {
+  "at": "2026-11-22T06:33:00.731Z",
+  "context": true,
+  "id": "F43",
+  "note": "",
+  "rating": "yes",
+  "repo": "bstee615/tree-climber"
+ },
+ {
+  "at": "2026-11-22T06:32:16.305Z",
+  "context": true,
+  "id": "F44",
+  "note": "",
+  "rating": "yes",
+  "repo": "PVE-Tools/PVE-Tools-9"
+ },
+ {
+  "at": "2026-11-22T04:50:49.677Z",
+  "context": false,
+  "id": "F45",
+  "note": "",
+  "rating": "no",
+  "repo": "MarsBased/handbook"
+ },
+ {
+  "at": "2026-11-22T06:08:05.694Z",
+  "context": true,
+  "id": "F46",
+  "note": "",
+  "rating": "yes",
+  "repo": "databasus/databasus"
+ },
+ {
+  "at": "2026-11-22T05:07:07.996Z",
+  "context": true,
+  "id": "F47",
+  "note": "",
+  "rating": "partly",
+  "repo": "zuplo/zuplo"
+ },
+ {
+  "at": "2026-11-22T05:01:58.406Z",
+  "context": false,
+  "id": "F48",
+  "note": "",
+  "rating": "yes",
+  "repo": "EnzymeAD/Enzyme.jl"
+ },
+ {
+  "at": "2026-11-22T05:34:56.211Z",
+  "context": true,
+  "id": "F49",
+  "note": "",
+  "rating": "yes",
+  "repo": "lollipopkit/flutter_server_box"
+ },
+ {
+  "at": "2026-11-22T06:25:04.001Z",
+  "context": true,
+  "id": "F50",
+  "note": "",
+  "rating": "yes",
+  "repo": "engboris/stellogen"
+ }
+]

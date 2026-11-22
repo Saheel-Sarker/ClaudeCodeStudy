@@ -1,0 +1,352 @@
+[
+  {
+    "id": "F01",
+    "repo": "storacha/w3infra",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Tells the AI to write tests, follow existing patterns, use store abstractions, keep handlers idempotent, and states Prettier/ESLint style. Context: package map, layered architecture, stores to reuse."
+  },
+  {
+    "id": "F02",
+    "repo": "kyopark2014/mcp",
+    "rating": "Partly",
+    "useful_context": false,
+    "reason": "Only rule is 'make a plan before solving the problem'. A process rule, thin, no code-quality content."
+  },
+  {
+    "id": "F03",
+    "repo": "kud/mcp-jenkins",
+    "rating": "No",
+    "useful_context": false,
+    "reason": "Only a link to the Jenkins API docs. No quality guidance and no architecture."
+  },
+  {
+    "id": "F04",
+    "repo": "singuerinc/artstagram",
+    "rating": "Partly",
+    "useful_context": true,
+    "reason": "Lists the test command and says where tests live and how they are named, but never says to run them. Commands/tool names only. Context: architecture and file layout."
+  },
+  {
+    "id": "F05",
+    "repo": "iYism/docker-tengine",
+    "rating": "No",
+    "useful_context": true,
+    "reason": "Docker build/run commands, directory layout and CI notes only. No quality rules. Context: build architecture and OS-variant layout."
+  },
+  {
+    "id": "F06",
+    "repo": "Moonsong-Labs/storage-hub",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "'Before Committing' list: run cargo fmt, clippy, relevant tests, regenerate types. Context: pallets, client services, directory map."
+  },
+  {
+    "id": "F07",
+    "repo": "BasedHardware/omi",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Clear coding rules: no imports inside functions, and a module hierarchy for imports. Context: module hierarchy (database/utils/routers/main)."
+  },
+  {
+    "id": "F08",
+    "repo": "odoo/o-spreadsheet",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Convention rules: never store coordinates as raw strings, use the range plugin; commit message format. Context: detailed Model/plugin/UI architecture."
+  },
+  {
+    "id": "F09",
+    "repo": "Shamrock-code/Shamrock",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "AGENTS.md says run pre-commit before committing, names formatter/linter, gives a naming-case table, lists files not to touch. Context: src/ module map."
+  },
+  {
+    "id": "F10",
+    "repo": "beyhanmeyrali/sap-all",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Content repo, but has clear editing conventions (keep Mermaid style, update links when moving files, keep voice, keep TOC anchors in sync). One clear rule is enough. Context: describes the four bodies of content and their layout."
+  },
+  {
+    "id": "F11",
+    "repo": "rubrikinc/rubrik-sizing-scripts",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Has rules like 'do not hardcode either CloudWatch variant' and 'keep README in sync with this file', and describes the test pattern with stubs. Context: code map and key functions."
+  },
+  {
+    "id": "F12",
+    "repo": "taka512/misc",
+    "rating": "No",
+    "useful_context": false,
+    "reason": "A prompt for restructuring documentation (Diataxis). No code-quality guidance. No useful architecture for the AI."
+  },
+  {
+    "id": "F13",
+    "repo": "CodeWithSally/CodeWithSally-Apex-English",
+    "rating": "No",
+    "useful_context": false,
+    "reason": "A demo file that only asks the AI to print tags in its reply. No quality guidance and no context."
+  },
+  {
+    "id": "F14",
+    "repo": "rocky-linux/rockylinux.org",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "'Code Quality Standards' section: run lint before committing, follow existing style, keep components small, document complex logic; plus TypeScript-first, i18n, tests required. Context: docs links, architecture, how to add pages/components."
+  },
+  {
+    "id": "F15",
+    "repo": "rpetit3/fastq-dl",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Ruff settings, type hints, docstring style, 70% coverage minimum, test-writing rules, list-form subprocess pattern. Context: module map and key functions."
+  },
+  {
+    "id": "F16",
+    "repo": "dynatrace-oss/dynatrace-github-action",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Strict TypeScript, no any, input validation, test coverage rules, 'run npm test before committing', PR quality gate with lint/format/tests. Context: where logic lives (dynatrace.ts, main.ts)."
+  },
+  {
+    "id": "F17",
+    "repo": "JetBrains/kotlin-compiler-devkit",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Mandatory step: check files for problems with get_file_problems after writing code and fix warnings; lint commands. Context: core components and key packages."
+  },
+  {
+    "id": "F18",
+    "repo": "prestodb/pbench",
+    "rating": "Partly",
+    "useful_context": true,
+    "reason": "Lists build and test commands but never tells the AI to run them, no style rules. Commands only. Context: package structure and key concepts."
+  },
+  {
+    "id": "F19",
+    "repo": "tldr-pages/tldr",
+    "rating": "No",
+    "useful_context": false,
+    "reason": "A tldr man page for the claude CLI. Not instructions for an AI. No context."
+  },
+  {
+    "id": "F20",
+    "repo": "nodetec/nostr.nvim",
+    "rating": "No",
+    "useful_context": true,
+    "reason": "Project description and a planned workflow only. No quality rules. Context: Lua/TypeScript architecture."
+  },
+  {
+    "id": "F21",
+    "repo": "imboy-pub/imboy-flutter",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Mandatory DateTimeHelper rule (never DateTime.now), file naming rules, GetX four-layer structure, flutter_lints. Context: module map, key files, typical dev flow."
+  },
+  {
+    "id": "F22",
+    "repo": "danimoreira90/Residential-Energy-Efficiency-Application",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Many hard rules: TDD, test files need approval to edit, evals before shipping, LGPD, cost limits, migrations immutable. Context: stack and project layout. (I read the first part only; the rest was cut off.)"
+  },
+  {
+    "id": "F23",
+    "repo": "intercom/Intercom-OpenAPI",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "OpenAPI conventions (every property needs an example, nullable explicit, edit all affected versions) and 'validate with fern check'. Context: repo structure and key files."
+  },
+  {
+    "id": "F24",
+    "repo": "vincentarelbundock/tinytable",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Always run pkgload::load_all() before testing, run tests per file, run make check before committing. Context: architecture and file organisation."
+  },
+  {
+    "id": "F25",
+    "repo": "BradLarson/max-cv",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Mostly commands, architecture and migration notes. The deciding point is the 'modern pattern' rule (use output not out; dtype not type), which counts as a coding convention. Borderline Yes/Partly. Context: components and pipeline architecture."
+  },
+  {
+    "id": "F26",
+    "repo": "nasjonalarkivet/arkade5",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Rules like: register new services in BOTH DI containers, add strings to both resx files, load XSDs via ResourceUtil not file paths. Context: detailed architecture."
+  },
+  {
+    "id": "F27",
+    "repo": "burdiuz/react-native-codeditor",
+    "rating": "No",
+    "useful_context": true,
+    "reason": "Pure architecture and API reference for the component. No instructions on tests, lint or style (I searched the cut-off part for those words and found none). Context: layout, init sequence, bridge design."
+  },
+  {
+    "id": "F28",
+    "repo": "saehm/DruidJS",
+    "rating": "Partly",
+    "useful_context": true,
+    "reason": "Lists test, type-check, lint and format commands but does not say to use them. Commands only. Context: module breakdown and type setup."
+  },
+  {
+    "id": "F29",
+    "repo": "higlass/clodius",
+    "rating": "Partly",
+    "useful_context": true,
+    "reason": "Names flake8 and pytest and gives the commands, but only as 'conventions' without telling the AI to run them. Thin. Context: project structure."
+  },
+  {
+    "id": "F30",
+    "repo": "prodivix/prodivix",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "'Coding Conventions' list: @/ imports, class naming, Tailwind syntax, run pnpm format before committing, commit message format. Context: monorepo and MIR pipeline architecture."
+  },
+  {
+    "id": "F31",
+    "repo": "daohainam/microservice-patterns",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "'C# coding style' section: file-scoped namespaces, pattern matching, nameof, nullable handling, XML docs, test style. Context: solution structure and patterns."
+  },
+  {
+    "id": "F32",
+    "repo": "vitorfdl/narratrix",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "'Run biome check --fix before committing', strict TypeScript no any, Zod validation, naming, React rules. Context: it points to where logic belongs (services/, hooks/, schema/). (Part of the file was cut off when I read it.)"
+  },
+  {
+    "id": "F33",
+    "repo": "weDevsOfficial/wp-user-frontend",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Coding standards (WPCS via PHPCS, namespaces), key patterns, and pointers to dev skills; phpcs/phpcbf commands. Context: detailed directory map and service container."
+  },
+  {
+    "id": "F34",
+    "repo": "cvxgrp/dccp",
+    "rating": "Yes",
+    "useful_context": false,
+    "reason": "A modernization changelog, not instructions. Yes only because it states the project's type-checking setup (strict pyright), ruff config and pre-commit hooks, which the rubric counts as conventions even when worded as description. Little reusable context."
+  },
+  {
+    "id": "F35",
+    "repo": "jeecgboot/MiniDao",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Mostly build commands and architecture. The SQL file conventions (location, naming, Freemarker syntax) count as conventions. Borderline. Context: module and package map."
+  },
+  {
+    "id": "F36",
+    "repo": "kohunglee/openworld-js",
+    "rating": "No",
+    "useful_context": true,
+    "reason": "Project progress notes and next steps for a plugin. No quality guidance. Context: file structure and existing hooks to reuse."
+  },
+  {
+    "id": "F37",
+    "repo": "meshmakers/octo-asset-repo-services",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "'When Adding New Operations' rules (use OperationResult, validate, handle exceptions), thread-safety rule, naming conventions. Context: detailed architecture."
+  },
+  {
+    "id": "F38",
+    "repo": "adobe/da-live",
+    "rating": "Partly",
+    "useful_context": false,
+    "reason": "Only rule is a branch-name restriction (max 8 lowercase alphanumeric). A restriction, not code quality. No context."
+  },
+  {
+    "id": "F39",
+    "repo": "runpod/docs",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Style guidelines for docs (sentence case, voice, tutorial structure), vale linting, blacken-docs formatting. Context: doc architecture and navigation rules."
+  },
+  {
+    "id": "F40",
+    "repo": "x-wp/di",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Style rules (follow nearby code, WP rules, typed props), avoid broad refactors, run focused tests/phpstan/phpcs. Context: source map."
+  },
+  {
+    "id": "F41",
+    "repo": "xiongchenyu6/dotfiles",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Quality Control section: pre-commit hooks and steps to run checks and build before applying. Context: repo and module structure."
+  },
+  {
+    "id": "F42",
+    "repo": "nickolaj-jepsen/fnug",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Code Style: rustfmt and clippy pedantic, plus fmt/clippy/test commands. Counts as stated conventions. Context: module overview and key patterns."
+  },
+  {
+    "id": "F43",
+    "repo": "bstee615/tree-climber",
+    "rating": "Yes",
+    "useful_context": false,
+    "reason": "Explicit rules: must run lint and typecheck before finishing, follow existing conventions, reuse existing libraries, no unnecessary comments. No project architecture, so context is false."
+  },
+  {
+    "id": "F44",
+    "repo": "PVE-Tools/PVE-Tools-9",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Bash coding rules (naming, logging functions, confirm_high_risk_action, backup_file, idempotency) and CI checks (shellcheck). Context: architecture and where to look in the big script."
+  },
+  {
+    "id": "F45",
+    "repo": "MarsBased/handbook",
+    "rating": "Yes",
+    "useful_context": false,
+    "reason": "Content repo with a clear rule: keep SUMMARY.md and README.md in sync, plus writing conventions. Only content structure, so context false."
+  },
+  {
+    "id": "F46",
+    "repo": "databasus/databasus",
+    "rating": "Yes",
+    "useful_context": false,
+    "reason": "Naming rules, run lint/format after each change, English only, engineering philosophy. Mostly process, with pointers to other files; no architecture itself, so context false."
+  },
+  {
+    "id": "F47",
+    "repo": "zuplo/zuplo",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Handler and policy patterns to follow (exact function signatures), config structure. Counts as 'follow pattern X'. Context: project structure and key imports."
+  },
+  {
+    "id": "F48",
+    "repo": "EnzymeAD/Enzyme.jl",
+    "rating": "Yes",
+    "useful_context": false,
+    "reason": "Says CI enforces Runic formatting and how to run it on changed files. Short but a clear check rule. No architecture, so context false."
+  },
+  {
+    "id": "F49",
+    "repo": "lollipopkit/flutter_server_box",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Always run code generation after model changes, never run formatters, do not edit generated files, use GetIt for DI. Context: architecture and project structure."
+  },
+  {
+    "id": "F50",
+    "repo": "engboris/stellogen",
+    "rating": "Yes",
+    "useful_context": true,
+    "reason": "Under 'When modifying': test with existing examples after changes, AST changes need parser/evaluator/printer updates. One clear rule is enough. Context: project structure and key files."
+  }
+]
