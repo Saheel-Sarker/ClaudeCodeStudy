@@ -115,11 +115,20 @@ One short table. Update rows as the design settles.
 ## 5. Results  (WAITING; empty shells until the one analysis runs after 2026-12-01)
 Minimum items from dated note 14, all in the main text:
 - 5.1 Sample: counts per window (this also gives the RQ3 merge-rule numbers), failed or skipped scans.
-- 5.2 RQ1: three verdicts; Table 1 (Claude Code vs Cursor, five outcomes); pre-trend result per outcome; Figure 1
-  (months 0 to 3, ours vs Cursor re-estimated); short look at diverging adopters (promised in the proposal).
-- 5.3 RQ2: label and tag for large vs small on warnings, complexity, golf total; the confounder check (how closely
+- 5.2 RQ1: three verdicts; pre-trend result per outcome; short look at diverging adopters (promised in the proposal).
+  - Table 1 (C-007): five outcome rows; columns Cursor (paper), Claude Code (ours), gap ("differs" / "cannot be told
+    apart"), pattern holds? (verdict for lines added, warnings, complexity only). Note: the studies average different
+    follow-up lengths; Figure 1 is the like-for-like view.
+  - Figure 1 (C-007): five small graphs, two rows (speed: commits, lines added; quality: warnings, complexity,
+    duplicated lines). Each: Claude Code and Cursor (re-estimated) as two lines over months 0 to 3 with shaded 95%
+    bands; months -6 to -1 faint on the left. Paper's printed points may be marked. Plan for 5; commits and
+    duplicated lines can move to an appendix if space is tight.
+- 5.3 RQ2: label and tag for large vs small on warnings, complexity, golf total; Figure 2 (C-007): three dot-and-whisker
+  graphs (warnings, complexity, golf total), small/medium/large as dots with 95% bars, same y-axis, lower is better;
+  optional box plot of instruction-file sizes per group in the setup; for a mixed result write "mixed" (not "a tie")
+  and say which way the golf total leans; the confounder check (how closely
   instruction size tracks project size); hand-check agreement, kappa and Yes rate above vs below median.
-- 5.4 RQ3: W3 vs W1 labels; per-window velocity (lines added still up at months 2 and 3); adopters per window; the
+- 5.4 RQ3: figure in Figure 2's style with W1, W2, W3 (C-007); W3 vs W1 labels; per-window velocity (lines added still up at months 2 and 3); adopters per window; the
   limit that windows show which models existed, not which were used.
 - 5.5 **Shared checks table** (one row per check, one column per RQ, a short result in each cell): readable languages
   only (RQ1, RQ2, RQ3); original sample only and window weighting (all three); median split (RQ2); LLM label (RQ2);
