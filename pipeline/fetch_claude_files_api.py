@@ -7,6 +7,7 @@ Used to start the RQ2 hand check (step R2.3) before the scanner reaches every ad
 exist yet in data/interim/study_claude_files/ (the scanner's own copies are kept), without the trailer list (scanner only).
 """
 import csv
+import glob
 import json
 import os
 import re
@@ -45,8 +46,21 @@ def file_at(full, sha, path):
 
 def main():
     ca.init_session()
-    main_set = [r for r in csv.DictReader(open(os.path.join(ca.INTERIM_DIR, "count_sample_files_800pages.csv"), encoding="utf-8"))
-                if r.get("eligible") == "1" and r.get("window") in ("W1", "W2", "W3")]
+    if "--all" in sys.argv:
+        # every adopter in the study list (main, top-up, W3 extras), with its sampled path from any count pass file
+        paths = {}
+        for f in sorted(glob.glob(os.path.join(ca.INTERIM_DIR, "count_sample_files*.csv"))):
+            for r in csv.DictReader(open(f, encoding="utf-8")):
+                paths.setdefault(r["full_name"], r["path"])
+        ads = [r["full_name"] for r in csv.DictReader(open(os.path.join(ca.INTERIM_DIR, "study_projects.csv"), encoding="utf-8"))
+               if r["role"] == "adopter"]
+        missing = [a for a in ads if a not in paths]
+        if missing:
+            print(f"no sampled path for {len(missing)} adopters (left out): {missing[:5]}")
+        main_set = [{"full_name": a, "path": paths[a]} for a in ads if a in paths]
+    else:
+        main_set = [r for r in csv.DictReader(open(os.path.join(ca.INTERIM_DIR, "count_sample_files_800pages.csv"), encoding="utf-8"))
+                    if r.get("eligible") == "1" and r.get("window") in ("W1", "W2", "W3")]
     seen, todo = set(), []
     for r in main_set:
         if r["full_name"] not in seen:
@@ -89,7 +103,8 @@ def main():
         with open(out, "w", encoding="utf-8") as f:
             json.dump(rec, f)
         time.sleep(ca.SLEEP_CORE)
-    print(f"main-sample adopters: {len(todo)}; fetched {made}; already saved by the scanner {skipped}; failed {failed}")
+    who = "all study adopters" if "--all" in sys.argv else "main-sample adopters"
+    print(f"{who}: {len(todo)}; fetched {made}; already saved {skipped}; failed {failed}")
 
 
 if __name__ == "__main__":

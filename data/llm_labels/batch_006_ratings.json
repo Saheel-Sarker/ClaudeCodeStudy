@@ -1,0 +1,352 @@
+[
+ {
+  "id": "B006-01",
+  "repo": "Scaffold-Stark/scaffold-stark-2",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only a pointer to AGENTS.md with no guidance of its own."
+ },
+ {
+  "id": "B006-02",
+  "repo": "SeismicSystems/seismic-reth",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires nightly rustfmt, clippy with warnings denied and passing tests before PRs, plus architecture overview."
+ },
+ {
+  "id": "B006-03",
+  "repo": "Serial-Studio/Serial-Studio",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Detailed code style, naming, nesting limits, function size targets and clang-format rules, with architecture invariants."
+ },
+ {
+  "id": "B006-04",
+  "repo": "SetuHQ/docs",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists build/test commands and design constraints but never tells the AI to run checks or follow a coding style."
+ },
+ {
+  "id": "B006-05",
+  "repo": "Shengwang-Community/Conversational-AI-Demo",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Imported AGENTS.md mandates quality review of each todo, lint/test checks and module boundary rules."
+ },
+ {
+  "id": "B006-06",
+  "repo": "ShotGeek/ShotGeek",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists pytest commands without telling the AI to run them; mostly architecture and setup."
+ },
+ {
+  "id": "B006-07",
+  "repo": "SocketDotTech/socket-DL",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States Solidity code style conventions (prefixes, postfixes, private state, event rules)."
+ },
+ {
+  "id": "B006-08",
+  "repo": "Spikerko/spicy-lyrics",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint/format commands without saying to use them; mostly architecture."
+ },
+ {
+  "id": "B006-09",
+  "repo": "Synerise/synerise-design",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Code quality rules: ESLint/Prettier settings, no any, strict TS, tests co-located with 80% coverage."
+ },
+ {
+  "id": "B006-10",
+  "repo": "Technologicat/unpythonic",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Clear conventions on import style, signatures, module size, line width and dependencies."
+ },
+ {
+  "id": "B006-11",
+  "repo": "TerryHowe/ansible-modules-hashivault",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Mostly a pointer to AGENTS.md plus a quick list of tox test/lint commands."
+ },
+ {
+  "id": "B006-12",
+  "repo": "Vallista/vallista-land",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Tells the AI to run pnpm build:blog after edits to check for build errors and to self-review diffs."
+ },
+ {
+  "id": "B006-13",
+  "repo": "VinayMatta63/threejs-portfolio",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint commands without saying to run them; no test suite; mainly architecture."
+ },
+ {
+  "id": "B006-14",
+  "repo": "XiaomingX/awesome-llm",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Only vague maintenance guidance (keep projects self-contained, follow structure) over a repo overview."
+ },
+ {
+  "id": "B006-15",
+  "repo": "XuhuiZhou/social-world-model",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists pre-commit, mypy strict and pytest commands but does not say to run them."
+ },
+ {
+  "id": "B006-16",
+  "repo": "Zenobia000/OpenCV-tools-image-process",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Development standards require type hints in utilities and Google-style docstrings, with utils architecture."
+ },
+ {
+  "id": "B006-17",
+  "repo": "actonlang/acton",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives code style per language and says ensure make test passes and add tests for new features."
+ },
+ {
+  "id": "B006-18",
+  "repo": "adaptyteam/AdaptySDK-iOS",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Notes Swift 6 strict concurrency and lists swift test, but no instruction to run checks or follow style."
+ },
+ {
+  "id": "B006-19",
+  "repo": "afonsocrg/Uni-Feedback",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Code patterns: strict TypeScript, follow existing component patterns, Drizzle for queries, Zod for validation."
+ },
+ {
+  "id": "B006-20",
+  "repo": "aims-umich/pyMAISE",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States Black 88-char style, flake8 rules and do-not-remove patches, plus architecture."
+ },
+ {
+  "id": "B006-21",
+  "repo": "akitaonrails/akitaonrails.github.io",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Only restrictions such as never editing the generated _index.md and required frontmatter; no code quality rules."
+ },
+ {
+  "id": "B006-22",
+  "repo": "alas-poor-ophelia/windrose-md",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Table of when unit/E2E tests are required, including both before committing."
+ },
+ {
+  "id": "B006-23",
+  "repo": "alexeykrol/claude-code-starter",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Template workflow mentions tests in /finish and a reviewer agent but gives no concrete quality rules."
+ },
+ {
+  "id": "B006-24",
+  "repo": "aliyun/alibabacloud-hologres-mcp-server",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Only lists pytest commands without telling the AI to run them; rest is architecture."
+ },
+ {
+  "id": "B006-25",
+  "repo": "allisoneer/agentic_auxilary",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Code style rule on tagging TODO annotations with severity levels; check commands listed."
+ },
+ {
+  "id": "B006-26",
+  "repo": "andre-salvati/databricks-template",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Conventions like never hand-editing jobs.yml, putting transformation logic in testable methods, and the job-adding pattern."
+ },
+ {
+  "id": "B006-27",
+  "repo": "andreadellaporta01/weatherapp",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Detailed conventions, test rules (fakes not mocks) and run commonTest and detekt before declaring done."
+ },
+ {
+  "id": "B006-28",
+  "repo": "andrew-scorchsoft/scorchsoft-quick-whisper",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Only setup/run commands and architecture description."
+ },
+ {
+  "id": "B006-29",
+  "repo": "anigmetov/oineus",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Printable-types convention, docstring/comment style, test registration rules and parallelism conventions."
+ },
+ {
+  "id": "B006-30",
+  "repo": "ansari-project/ansari-backend",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Requires ruff check/format before committing, test-first development, type hints and small methods."
+ },
+ {
+  "id": "B006-31",
+  "repo": "antonioterpin/goggles",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Requires running all quality gates before finishing, TDD, Google docstrings and import rules."
+ },
+ {
+  "id": "B006-32",
+  "repo": "anyproto/anytype-raycast",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint, type-check and test commands without instructions to run them; mostly architecture."
+ },
+ {
+  "id": "B006-33",
+  "repo": "apache/dolphinscheduler",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Project-wide conventions: Spotless formatting enforced by CI, compatibility rules, tight PR scope."
+ },
+ {
+  "id": "B006-34",
+  "repo": "apache/struts-site",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Content front matter and styling class guidelines for a Jekyll site, no code quality rules."
+ },
+ {
+  "id": "B006-35",
+  "repo": "ashugaev/GooseInvestAlertBot",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Run build after every change, lint conventions (no semicolons, alias imports), and magic-number comment rule."
+ },
+ {
+  "id": "B006-36",
+  "repo": "atomdeniz/server",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Role structure convention, mandatory integration checklist and lint commands for the Ansible repo."
+ },
+ {
+  "id": "B006-37",
+  "repo": "baronfel/mcp-binlog-tool",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Extensive coding standards, performance patterns, anti-patterns and validation requirements."
+ },
+ {
+  "id": "B006-38",
+  "repo": "beginor/net-core-app",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Only commands and brief architecture facts."
+ },
+ {
+  "id": "B006-39",
+  "repo": "ben-manes/caffeine",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Fix ErrorProne/NullAway warnings rather than suppress, Google Java Style, never edit generated code, no skipped tests."
+ },
+ {
+  "id": "B006-40",
+  "repo": "bernardladenthin/BitcoinAddressFinder",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Null-safety annotation rules, naming, custom exceptions, no raw threads and new code needs tests."
+ },
+ {
+  "id": "B006-41",
+  "repo": "bhutch29/sclipi",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists test commands without saying to run them; otherwise architecture."
+ },
+ {
+  "id": "B006-42",
+  "repo": "bnb-chain/revm",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "When adding features: ensure no_std compatibility, add feature flags and include tests."
+ },
+ {
+  "id": "B006-43",
+  "repo": "borombo-git/lazx",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists test/analyze commands and commit style but gives no code quality rules."
+ },
+ {
+  "id": "B006-44",
+  "repo": "buefy/buefy",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Required build/lint/test order before committing, component conventions and regression-test rule."
+ },
+ {
+  "id": "B006-45",
+  "repo": "cakevm/huff-neo",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Says to run make pre-release checks before PRs and run mdbook test when updating docs."
+ },
+ {
+  "id": "B006-46",
+  "repo": "candidtim/f2-commander",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Before committing run ./check and pytest; code style with type hints everywhere and follow existing patterns."
+ },
+ {
+  "id": "B006-47",
+  "repo": "chanzuckerberg/sci-components",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires stories and unit/snapshot tests for all components and following existing patterns."
+ },
+ {
+  "id": "B006-48",
+  "repo": "choicespecs/TypescriptDesignPatterns",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Conventions to follow the interfaces/models structure and expose HTML functions via window assignments."
+ },
+ {
+  "id": "B006-49",
+  "repo": "cleaniquecoders/kickoff",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Names Pint and PHPStan as code style tools without telling the AI to run them; mostly architecture."
+ },
+ {
+  "id": "B006-50",
+  "repo": "cloudposse/docs",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Prefer existing generic components and !terraform.state over remote-state files."
+ }
+]

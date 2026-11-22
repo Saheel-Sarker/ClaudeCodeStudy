@@ -1,0 +1,352 @@
+[
+ {
+  "id": "B009-01",
+  "repo": "owid/owid-grapher",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires running yarn typecheck after changes and states code style rules (double quotes, typed params, avoid any)."
+ },
+ {
+  "id": "B009-02",
+  "repo": "oxcaml/oxcaml",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires make boot-compiler and make test before declaring success, make fmt, and lists coding rules."
+ },
+ {
+  "id": "B009-03",
+  "repo": "p1xel8ted/Game-Mods",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Sets clear coding rules: never use reflection, prefer transpilers, read game code before assuming behavior."
+ },
+ {
+  "id": "B009-04",
+  "repo": "palewire/django-postgres-copy",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Mostly library description; only mentions the pytest command in a contributing setup list."
+ },
+ {
+  "id": "B009-05",
+  "repo": "paninski-lab/beast",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Detailed style, typing, docstring and testing conventions plus run tests before committing."
+ },
+ {
+  "id": "B009-06",
+  "repo": "panterch/future_kids",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists rspec and rubocop commands without saying to use them; rest is architecture."
+ },
+ {
+  "id": "B009-07",
+  "repo": "pantheon-systems/wp_launch_check",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists build and Behat test commands without instructing their use; mostly architecture."
+ },
+ {
+  "id": "B009-08",
+  "repo": "patonlab/DBSTEP",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States code conventions (tabs indentation, 1-based indexing, version source of truth)."
+ },
+ {
+  "id": "B009-09",
+  "repo": "phax/phase2",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States coding conventions: follow a named styleguide, use @Nonnull/@Nullable annotations, SLF4J."
+ },
+ {
+  "id": "B009-10",
+  "repo": "plasma-umass/bigO",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Only lists the test command; otherwise architecture description."
+ },
+ {
+  "id": "B009-11",
+  "repo": "ploi/ploi-core",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Workflow says format with composer format before commits and test; states common patterns to follow."
+ },
+ {
+  "id": "B009-12",
+  "repo": "pokt-network/poktroll",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Code style section with import order, naming, error handling and gofmt rules."
+ },
+ {
+  "id": "B009-13",
+  "repo": "potpie-ai/potpie-ui",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Code style guidelines for TypeScript strict mode, naming, imports and component patterns."
+ },
+ {
+  "id": "B009-14",
+  "repo": "progovoy/vmn",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Only describes how to run tests; no quality rules, mostly architecture."
+ },
+ {
+  "id": "B009-15",
+  "repo": "puri-adityakumar/astraa",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Explicit formatting, TypeScript, naming and import-order rules plus patterns to follow."
+ },
+ {
+  "id": "B009-16",
+  "repo": "puzzmo-com/xd-crossword-tools",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Tips to update types with parser changes and review snapshots carefully; lists test and type-check commands."
+ },
+ {
+  "id": "B009-17",
+  "repo": "r-lib/rig",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists cargo test/fmt/clippy commands without telling the AI to run them."
+ },
+ {
+  "id": "B009-18",
+  "repo": "radix-ng/primitives",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Naming conventions, signals and headless patterns to follow, and reuse of core utilities."
+ },
+ {
+  "id": "B009-19",
+  "repo": "rails-on-services/apartment",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Mostly design rationale but gives clear rules like always prefer switch with a block and use has_many :through."
+ },
+ {
+  "id": "B009-20",
+  "repo": "rawsyntax/emacs.d",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Mostly config documentation, but anti-patterns give clear rules (spaces only, don't edit custom.el)."
+ },
+ {
+  "id": "B009-21",
+  "repo": "readmeio/markdown",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Only describes the two processors and points to other files."
+ },
+ {
+  "id": "B009-22",
+  "repo": "recallnet/js-recall",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Agent workflow says verify with pnpm lint && pnpm build and write failing tests first."
+ },
+ {
+  "id": "B009-23",
+  "repo": "reearth/reearth-cms",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Layer dependency rules, testing best practices (table-driven, t.Parallel), import path rules."
+ },
+ {
+  "id": "B009-24",
+  "repo": "rh-aiservices-bu/odh-tec",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Mainly architecture and doc pointers; lists npm test without quality rules."
+ },
+ {
+  "id": "B009-25",
+  "repo": "rili-live/therr-app",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Code patterns to follow (functional components, Knex raw SQL) and rules on when to abstract utilities."
+ },
+ {
+  "id": "B009-26",
+  "repo": "robinovitch61/kl",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Says run make (tests, linting) to validate any change."
+ },
+ {
+  "id": "B009-27",
+  "repo": "rsalesc/rbx",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Code style rules (single quotes, absolute imports), testing conventions and always run written tests."
+ },
+ {
+  "id": "B009-28",
+  "repo": "rsenn/qjs-opencv",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Conventions to keep: match .clang-format style, reuse helper templates, avoid copies."
+ },
+ {
+  "id": "B009-29",
+  "repo": "ruan-cat/notes",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States formatting conventions (Prettier tab indent, 120 width) and commitlint config."
+ },
+ {
+  "id": "B009-30",
+  "repo": "rweekly/rweekly.org",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Content contribution rules and duplicate check, but no code quality guidance."
+ },
+ {
+  "id": "B009-31",
+  "repo": "seanchas116/paintvec",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "When adding functionality, add tests, use almostEqual, cover edge cases and public methods."
+ },
+ {
+  "id": "B009-32",
+  "repo": "securingsincity/react-ace",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States Prettier style settings and strict typing conventions."
+ },
+ {
+  "id": "B009-33",
+  "repo": "seike460/s3ry",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Multi-agent coordination protocol with vague quality targets like 90% coverage, no concrete coding rules."
+ },
+ {
+  "id": "B009-34",
+  "repo": "sezzle/sezzle-magento2",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Setup, rebuild commands and architecture only; no quality guidance."
+ },
+ {
+  "id": "B009-35",
+  "repo": "siriwatknp/tailwindcss-jun-layout",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Lists quality commands and gives E2E testing rules such as test behavior not CSS variables."
+ },
+ {
+  "id": "B009-36",
+  "repo": "skmtc/skmtc",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires running deno check at end of session and states import rules."
+ },
+ {
+  "id": "B009-37",
+  "repo": "snowflakedb/snowflake-ingest-java",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists test commands and helper files without instructing when to run checks."
+ },
+ {
+  "id": "B009-38",
+  "repo": "snowplow/snowplow-ruby-tracker",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Wrong/right code patterns to follow and rules to check CLAUDE.md conventions."
+ },
+ {
+  "id": "B009-39",
+  "repo": "solatis/claude-config",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only an index pointing to other convention files."
+ },
+ {
+  "id": "B009-40",
+  "repo": "sorah/mairu",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Always run cargo fmt and clippy after changes, run tests before committing, import rules."
+ },
+ {
+  "id": "B009-41",
+  "repo": "stardew-valley-dedicated-server/server",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Clear rule to fix root causes only with no workarounds, plus commit conventions."
+ },
+ {
+  "id": "B009-42",
+  "repo": "steveruizok/perfect-freehand",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint/test/format commands and tooling without telling the AI to use them."
+ },
+ {
+  "id": "B009-43",
+  "repo": "strakamichal/SemanticBlazor",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Build commands and architecture overview only."
+ },
+ {
+  "id": "B009-44",
+  "repo": "stumpylog/tailscale-dns-container",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States conventions (version pinning, 2-space indentation, execlineb syntax) and pre-commit checks."
+ },
+ {
+  "id": "B009-45",
+  "repo": "submariner-io/cloud-prepare",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Says run make markdownlint after editing markdown and make unit to verify builds."
+ },
+ {
+  "id": "B009-46",
+  "repo": "superserve-ai/superserve",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Coding style section (Biome settings, run biome check, strict mode, Ruff) plus patterns."
+ },
+ {
+  "id": "B009-47",
+  "repo": "synopse/mORMot2",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Rules such as Stop must be safe to call multiple times and avoid OS-specific code, with patterns to reuse."
+ },
+ {
+  "id": "B009-48",
+  "repo": "taikoxyz/taiko-mono",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Solidity coding style rules and a before-submitting checklist to run tests, format and snapshot."
+ },
+ {
+  "id": "B009-49",
+  "repo": "teamreflex/cosmo-web",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint and typecheck commands without saying to run them; rest is architecture."
+ },
+ {
+  "id": "B009-50",
+  "repo": "tech-systems/panes",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Guidelines to follow existing TypeScript patterns and test changes in the playground."
+ }
+]

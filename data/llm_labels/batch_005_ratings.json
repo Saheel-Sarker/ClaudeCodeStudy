@@ -1,0 +1,352 @@
+[
+ {
+  "id": "B005-01",
+  "repo": "0x80/isolate-package",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Lists test, lint, format and type-check scripts and mandates pnpm, but never says to run the checks."
+ },
+ {
+  "id": "B005-02",
+  "repo": "1technophile/OpenMQTTGateway",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States code style (2-space indent, follow module patterns) and says to format before committing."
+ },
+ {
+  "id": "B005-03",
+  "repo": "Abstract-Foundation/abstract-docs",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires testing all code examples, matching existing style, and never skipping pre-commit hooks."
+ },
+ {
+  "id": "B005-04",
+  "repo": "Aebel-Shajan/scroll-minimap-for-chatgpt",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Mostly architecture; only lists a TypeScript compile check command without saying to use it."
+ },
+ {
+  "id": "B005-05",
+  "repo": "Ahoo-Wang/fetcher",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives explicit code style conventions: TS strict mode, Prettier settings, ESLint rules."
+ },
+ {
+  "id": "B005-06",
+  "repo": "ArcadeData/arcadedb",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Says to create tests first (TDD) and add integration tests when adding features."
+ },
+ {
+  "id": "B005-07",
+  "repo": "Bash-it/bash-it",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires linting files before adding to clean list, shellcheck, and following existing code style."
+ },
+ {
+  "id": "B005-08",
+  "repo": "BioVisionCenter/ngio",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "States conventions: Ruff line length 88, Google docstrings, plus lint and type-check commands."
+ },
+ {
+  "id": "B005-09",
+  "repo": "ChangLabSNU/PaperSorter",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Mostly project description; only lists optional flake8/black/pytest commands."
+ },
+ {
+  "id": "B005-10",
+  "repo": "ChristianGaser/T1Prep",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "PR checklist requires compileall, flake8/ruff and shellcheck to pass; PEP 8 and docstrings required."
+ },
+ {
+  "id": "B005-11",
+  "repo": "CompassConnections/Compass",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Clear conventions: never console.log, never string-concatenate SQL, use Lodash and given helpers."
+ },
+ {
+  "id": "B005-12",
+  "repo": "CybotAS/CookiebotWP",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Product and setup guidance for the Cookiebot plugin with no code quality rules."
+ },
+ {
+  "id": "B005-13",
+  "repo": "DBeath/feedsearch-crawler",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Only lists ruff and pytest commands; rest is architecture."
+ },
+ {
+  "id": "B005-14",
+  "repo": "DrMurloc/PumpItUpScoreTracker",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Extensive test and architecture conventions, and requires dotnet build and dotnet test for PRs."
+ },
+ {
+  "id": "B005-15",
+  "repo": "EffortlessMetrics/perl-lsp",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires running the ci-gate and clippy before pushing and bans unwrap/panic in production code."
+ },
+ {
+  "id": "B005-16",
+  "repo": "EpicGames/PixelStreamingInfrastructure",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint and test commands but gives no rule to use them; mostly architecture."
+ },
+ {
+  "id": "B005-17",
+  "repo": "FinAegis/core-banking-prototype-laravel",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires full test coverage and following existing patterns for every change."
+ },
+ {
+  "id": "B005-18",
+  "repo": "Foundry376/Mailspring",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Says to run npm run lint after making code changes."
+ },
+ {
+  "id": "B005-19",
+  "repo": "Fuminides/ex-fuzzy",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States naming, import, docstring and type-hint conventions."
+ },
+ {
+  "id": "B005-20",
+  "repo": "G4brym/workers-research",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States style conventions: Biome with tabs, TypeScript strict mode."
+ },
+ {
+  "id": "B005-21",
+  "repo": "Gee19/dotfiles",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Mostly writing-style rules; coding rules are only restrictions like no installs or commits."
+ },
+ {
+  "id": "B005-22",
+  "repo": "Godefroy/rolebase",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "One clear rule: always update translation json files when adding or removing translations."
+ },
+ {
+  "id": "B005-23",
+  "repo": "HathorNetwork/hathor-core",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Says to run just all before pushing, fix warnings rather than silencing, and gives detailed code guidelines."
+ },
+ {
+  "id": "B005-24",
+  "repo": "HubSpot/hubspot-project-components",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Says to follow existing patterns and HubSpot conventions, and validate component placement."
+ },
+ {
+  "id": "B005-25",
+  "repo": "Icexbb/SekaiTools",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Build commands and architecture overview only; no quality guidance."
+ },
+ {
+  "id": "B005-26",
+  "repo": "JimEverest/fastshot",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States the pattern that all heavy operations use AsyncOperationManager, plus architecture."
+ },
+ {
+  "id": "B005-27",
+  "repo": "JosephMcEvoy/PSZoom",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States code style conventions: Verb-Noun naming, all API calls through Invoke-ZoomRestMethod."
+ },
+ {
+  "id": "B005-28",
+  "repo": "Kaikei-e/Alt",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires TDD: always write failing tests before implementation."
+ },
+ {
+  "id": "B005-29",
+  "repo": "Klimabevaegelsen/landbruget.dk",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires running tests and lint before any commit and gives coding standards."
+ },
+ {
+  "id": "B005-30",
+  "repo": "Kuschel-code/JellyfinUpscalerPlugin",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Requires verifying work, running tests and demonstrating correctness before marking done."
+ },
+ {
+  "id": "B005-31",
+  "repo": "LegacyLands/legacy-lands-library",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Detailed naming, Javadoc, logging and import rules; compile must pass and reuse Log/TestLogger."
+ },
+ {
+  "id": "B005-32",
+  "repo": "Lightprotocol/light-protocol",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Module overview and source structure only."
+ },
+ {
+  "id": "B005-33",
+  "repo": "Liturgical-Calendar/LiturgicalCalendarAPI",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States PHPStan level 10 and PSR-12 standards, markdownlint rules, and test locally before PR."
+ },
+ {
+  "id": "B005-34",
+  "repo": "Malshare/Frontend",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States conventions: use h()/t() for strings, add keys to all locales, escape user data."
+ },
+ {
+  "id": "B005-35",
+  "repo": "MinhxLe/subliminal-learning",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Clear style rules: loguru not print, PEP 8, type hints, write tests for new functionality."
+ },
+ {
+  "id": "B005-36",
+  "repo": "MorphiaOrg/morphia",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives code patterns and rules like always null-check MethodNode.signature."
+ },
+ {
+  "id": "B005-37",
+  "repo": "NASA-AMMOS/MMGIS",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Quality standards: ESLint must pass, 80% coverage, code style and naming conventions."
+ },
+ {
+  "id": "B005-38",
+  "repo": "NicolasGHS/checklist",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Conventions: never edit generated wailsjs, data fetching through hooks, API methods on App."
+ },
+ {
+  "id": "B005-39",
+  "repo": "ONLYOFFICE/DocSpace-client",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States Biome style settings and pre-push type check, lint and tests."
+ },
+ {
+  "id": "B005-40",
+  "repo": "Omochice/dotfiles",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Gives rules for comments, test descriptions and commit messages."
+ },
+ {
+  "id": "B005-41",
+  "repo": "OoriData/Onya",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Says to validate changes with tests before reporting done."
+ },
+ {
+  "id": "B005-42",
+  "repo": "OskarStark/enum-helper",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States code follows the Ergebnis PHP-CS-Fixer ruleset and tests use PHPUnit attributes."
+ },
+ {
+  "id": "B005-43",
+  "repo": "Pedal-Intelligence/saypi-userscript",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Mostly architecture; only lists the test command and describes patterns without rules."
+ },
+ {
+  "id": "B005-44",
+  "repo": "PyPtt/PyPtt",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Describes the API method pattern each module follows, with lint and test commands."
+ },
+ {
+  "id": "B005-45",
+  "repo": "RickyNotaro/communauto-tools",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint command and notes components use script setup; thin guidance, mostly architecture."
+ },
+ {
+  "id": "B005-46",
+  "repo": "Rinzler78/FFBBApiClientV2_Python",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only a pointer to AGENTS.md and other governance files."
+ },
+ {
+  "id": "B005-47",
+  "repo": "SID-Technologies/Pilum",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Development guidelines: strict golangci-lint, use lib/output, wrap errors with lib/errors."
+ },
+ {
+  "id": "B005-48",
+  "repo": "STRML/react-router-component",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States conventions (CommonJS, create-react-class, mixins) and lint/test pre-commit hooks."
+ },
+ {
+  "id": "B005-49",
+  "repo": "Sage-Bionetworks/Synapse-Repository-Services",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Clear constraints: Java 11 only, no Lombok, do not edit generated classes, test conventions."
+ },
+ {
+  "id": "B005-50",
+  "repo": "Sage-Bionetworks/synapsePythonClient",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Detailed conventions: async-first methods, dataclass pattern, reuse mixins, test rules."
+ }
+]

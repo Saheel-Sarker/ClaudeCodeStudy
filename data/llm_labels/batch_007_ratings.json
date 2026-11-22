@@ -1,0 +1,352 @@
+[
+ {
+  "id": "B007-01",
+  "repo": "cnumr/best-practices-wordpress",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires analyzing, planning and always verifying/testing results for regressions, plus a commit convention."
+ },
+ {
+  "id": "B007-02",
+  "repo": "coji/remix-docs-ja",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists lint/format/typecheck/test/validate commands but never tells the AI to run them."
+ },
+ {
+  "id": "B007-03",
+  "repo": "cybercog/laravel-ownership",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Imported AGENTS.md states coding conventions (PSR-12 via StyleCI, copyright header)."
+ },
+ {
+  "id": "B007-04",
+  "repo": "d4rken-org/capod",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Tells the AI to follow existing MVVM/Hilt/Coroutines patterns and always use string resources."
+ },
+ {
+  "id": "B007-05",
+  "repo": "dada-lang/dada",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives concrete documentation and writing conventions and says to test doc builds regularly."
+ },
+ {
+  "id": "B007-06",
+  "repo": "dagster-io/dagster",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Requires type hints, Google docstrings, 100-char lines and running make ruff before PRs."
+ },
+ {
+  "id": "B007-07",
+  "repo": "databricks/databricks-jdbc",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Requires spotless formatting, DCO sign-off and Google Java Style Guide."
+ },
+ {
+  "id": "B007-08",
+  "repo": "datagrok-ai/public",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States a code style (indentation, quotes, semicolons, strict TS, kebab-case) and not to edit generated files."
+ },
+ {
+  "id": "B007-09",
+  "repo": "dataplat/FabricTools",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives steps for new cmdlets including tests, required helpers, logging conventions and a coverage threshold."
+ },
+ {
+  "id": "B007-10",
+  "repo": "datenoio/iterabledata",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "A user-facing integration guide for calling the Claude API, with no instructions for the AI on code quality."
+ },
+ {
+  "id": "B007-11",
+  "repo": "dcaslin/slack-export",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States code style: 4-space indentation, single quotes, semicolons, ESLint + Prettier enforced."
+ },
+ {
+  "id": "B007-12",
+  "repo": "dkorunic/dnstrace",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Says to run task fmt before committing to satisfy formatter checks."
+ },
+ {
+  "id": "B007-13",
+  "repo": "dradis/dradis-ce",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Detailed style rules and requires running rubocop before committing."
+ },
+ {
+  "id": "B007-14",
+  "repo": "duriantaco/skylos",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only install and usage instructions plus pointers to other docs."
+ },
+ {
+  "id": "B007-15",
+  "repo": "eclipse-langium/langium-ai",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States formatter and linter conventions (indent, quotes, curly, no-explicit-any, strict TS)."
+ },
+ {
+  "id": "B007-16",
+  "repo": "einverne/hono-cloudflare-r2",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Only project overview, dev/deploy commands and architecture."
+ },
+ {
+  "id": "B007-17",
+  "repo": "emeryberger/Heap-Layers",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Architecture and build instructions for the allocator library, with no quality rules."
+ },
+ {
+  "id": "B007-18",
+  "repo": "emeryberger/Hoard",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Build/run commands and architecture overview only."
+ },
+ {
+  "id": "B007-19",
+  "repo": "enarjord/passivbot",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Rules such as fail loudly, Rust as source of truth, write edge-case tests and ensure tests pass before committing."
+ },
+ {
+  "id": "B007-20",
+  "repo": "endigo/flutter_pdfview",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Feature workflow requires adding tests, and lists analyze/format commands."
+ },
+ {
+  "id": "B007-21",
+  "repo": "enso-org/enso",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Tells the AI to follow repo-wide rustfmt/clippy configs and the Rust style guide."
+ },
+ {
+  "id": "B007-22",
+  "repo": "esimkowitz/dev-widgets",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives naming/code style conventions and a widget pattern to follow, reusing listed components."
+ },
+ {
+  "id": "B007-23",
+  "repo": "etrex/kamigo",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Code style guidelines: 2-space indent, naming, methods under 15 lines, single responsibility."
+ },
+ {
+  "id": "B007-24",
+  "repo": "expo/eas-cli",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "All changes should be validated with typecheck and lint before committing; use the Log module."
+ },
+ {
+  "id": "B007-25",
+  "repo": "fellipeutaka/kanpeki",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Biome rules (quotes, no default exports, kebab-case) and run registry:validate before committing."
+ },
+ {
+  "id": "B007-26",
+  "repo": "ferstar/check-requirements-txt",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists test, lint and type-check commands without telling the AI to use them."
+ },
+ {
+  "id": "B007-27",
+  "repo": "firecrawl/firecrawl-docs",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Only rule is a restriction not to modify localized files."
+ },
+ {
+  "id": "B007-28",
+  "repo": "fulcrologic/fulcro-spec",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "When adding features, add tests and run the full suite before committing."
+ },
+ {
+  "id": "B007-29",
+  "repo": "galacticcouncil/hydration-node",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Explicit code style (no unwrap, no unsafe), tests required for all features, CI checks."
+ },
+ {
+  "id": "B007-30",
+  "repo": "galaxuslabs/yak",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Workflow says to run the test suite and use examples to verify changes."
+ },
+ {
+  "id": "B007-31",
+  "repo": "garmeeh/next-seo",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Critical rules and imported guide require reusing shared utilities, tests and running typecheck/lint/tests."
+ },
+ {
+  "id": "B007-32",
+  "repo": "georgwiese/crypto-summaries",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Content-style guidance for a notes vault (don't duplicate, keep existing style), not code quality."
+ },
+ {
+  "id": "B007-33",
+  "repo": "getsentry/toolkit",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Mandatory: never use any, run tsc, lint and tests after coding, follow existing patterns."
+ },
+ {
+  "id": "B007-34",
+  "repo": "gfazioli/mantine-picker",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Says to always run clean and build before test after changing the public API."
+ },
+ {
+  "id": "B007-35",
+  "repo": "gitpod-io/gitpod",
+  "rating": "Partly",
+  "useful_context": false,
+  "reason": "Only vague guidance that changes should be thoroughly tested and follow established patterns."
+ },
+ {
+  "id": "B007-36",
+  "repo": "go-eagle/eagle-layout",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Development workflow includes running make test, with lint and coverage commands."
+ },
+ {
+  "id": "B007-37",
+  "repo": "go-openapi/loads",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Package layout, API and design decisions only."
+ },
+ {
+  "id": "B007-38",
+  "repo": "go-pkgz/repeater",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Testing conventions (table-driven, testify, race testing) and lint/format commands."
+ },
+ {
+  "id": "B007-39",
+  "repo": "gpu-mode/kernelboard",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only describes where hackathons are defined and project structure."
+ },
+ {
+  "id": "B007-40",
+  "repo": "grafbase/grafbase",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Clear coding guidelines: error handling without unwrap, formatting, logging levels, test naming, snapshots."
+ },
+ {
+  "id": "B007-41",
+  "repo": "gre/react-native-view-shot",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Lists type-check, lint and format commands without saying to run them."
+ },
+ {
+  "id": "B007-42",
+  "repo": "greynewell/schemaflux",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only a pointer to AGENTS.md."
+ },
+ {
+  "id": "B007-43",
+  "repo": "growilabs/growi-docs",
+  "rating": "Partly",
+  "useful_context": true,
+  "reason": "Names textlint as the primary quality check run in CI but gives no instruction to run it."
+ },
+ {
+  "id": "B007-44",
+  "repo": "gsmlg-dev/phoenix-react",
+  "rating": "No",
+  "useful_context": true,
+  "reason": "Architecture, commands and usage patterns only."
+ },
+ {
+  "id": "B007-45",
+  "repo": "gunpal5/Google_GenerativeAI",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Says to follow existing code patterns and run tests before committing."
+ },
+ {
+  "id": "B007-46",
+  "repo": "hackerzhuli/unity_code_mcp",
+  "rating": "Yes",
+  "useful_context": false,
+  "reason": "Code standards (error handling, async patterns) and run tests before commits."
+ },
+ {
+  "id": "B007-47",
+  "repo": "hainguyents13/mechvibes",
+  "rating": "No",
+  "useful_context": false,
+  "reason": "Only pointers to workflow and rule files elsewhere."
+ },
+ {
+  "id": "B007-48",
+  "repo": "hapifhir/org.hl7.fhir.validator-wrapper",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Gives conventions such as always updating related versions together and default values for null contexts."
+ },
+ {
+  "id": "B007-49",
+  "repo": "hayorov/helm-gcs",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "Code quality standards: gofmt -s required, max complexity, race tests, table-driven tests."
+ },
+ {
+  "id": "B007-50",
+  "repo": "hazelcast/hive",
+  "rating": "Yes",
+  "useful_context": true,
+  "reason": "States conventions for exports, test and story placement and per-component CSS modules."
+ }
+]
