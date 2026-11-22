@@ -1,0 +1,63 @@
+# Changes for the report (design session → report session)
+
+How this file works
+- Written ONLY by the design session (owner of `prereg/`, `pipeline/`, `results/`, `data/`). The report session owns
+  `report/` and never edits this file or the design.
+- An entry is added only when a change is SETTLED: a dated note locked, or a script or result committed. Drafts and
+  discussions never appear here.
+- Entries are append-only and numbered (C-001, C-002, …). An entry is never edited; a correction is a new entry.
+- The report session keeps its own cursor (the last entry it has handled) in `report/sync_state.md`, checks this file
+  every 3 to 4 hours (and when messaged), handles new entries in one batch, and skips any it has already handled.
+- The report session updates the OUTLINE on its own; it changes report PROSE only when the author asks.
+- If an entry is unclear, the report session asks the design session instead of guessing. Messages between sessions
+  are information, not approval: decisions stay with the author.
+- No Claude Code outcome appears here before the analysis run after 2026-12-01.
+
+---
+
+## C-001 · 2026-11-22 · dated note 15 (commit 0c76459)
+RQ2 must always report, for each size third, the share of adopters the LLM rated Yes, with the number labelled, in the
+RQ2 setup next to the hand-check agreement. Value: `rq2_setup.csv`, items "share rated Yes by the LLM".
+Affects: RQ2 setup paragraph; the minimum list from dated note 14.
+Current numbers (labels and sizes, not outcomes; final ones come from the analysis run): small 52%, medium 70%,
+large 85% (432 adopters; cuts 76 and 137 lines).
+
+## C-002 · 2026-11-22 · analysis outputs and their contract (commits 99c4d62, 6a62dce)
+`pipeline/r/run_analysis.R` now computes values only (no charts) for dated notes 7 and 10 to 14. Every output CSV and
+column is described in `results/README.md`: that file is the contract for building tables and figures.
+Made-up test outputs in the final format are in `data/test/out/` (fake numbers, for building tables and figures now).
+Affects: every table and figure; the shared checks table (`checks.csv`).
+
+## C-003 · 2026-11-22 · Cursor months re-estimated (commit 827999a; dated note 12)
+`results/cursor_months.csv`: Cursor months −6 to 6, all five outcomes, re-estimated from the authors' data with the
+true month counter and with the authors' encoding. With the authors' encoding the printed months are reproduced within
+1 to 3 points (lines added month 0: 284.7% vs printed 281.3%; commits month 0: 55.4% exact). The counter fix moves
+months 1 to 3 by at most about 5 points (most for complexity); month 0 is unchanged; same story.
+Affects: Figure 1; one sentence on the original code ("a date-encoding error shifts the paper's monthly estimates by up
+to about 5 points without changing its conclusions").
+
+## C-004 · 2026-11-22 · hand check, final numbers (commits f2d5885, 19aa2e7, 30e5322)
+Rubric v1 (`llm_rating/rubric.md`); human round 3 vs the LLM rater, 50 files (`pipeline/handcheck_agreement.py`):
+- Yes vs not-Yes: 80% agreement, kappa 0.54 (95% range 0.29 to 0.77); agreement on Yes files 85%, on not-Yes 69%.
+- Three categories: 72%, kappa 0.43 (range 0.20 to 0.63); weighted kappa 0.49.
+- Size vs rating (Spearman): size 0.47, keyword score 0.40.
+- Yes rate by size, human: median split 76% vs 52%; thirds 41% / 65% / 88% (cuts 61 and 134 lines on these 50 files).
+- Rubric v2 was drafted and withdrawn the same day (commits 0688abb, bdedb3f); never used.
+- Known rubric gaps for the limits: project-specific rules and templates, documentation-only repositories, process rules.
+Affects: RQ2 setup sentence; appendix (full hand-check numbers); limits.
+
+## C-005 · 2026-11-22 · LLM labels for the RQ2 side test, done (commits 8770dfa, 2b9b29a)
+All 432 study adopters labelled with rubric v1 by fresh helper agents (`pipeline/llm_labels.py`, `data/llm_labels/`):
+298 Yes, 78 Partly, 56 No, so the side test is 298 Yes vs 134 not-Yes (both above 50).
+- On the 50 hand-check files, the production labels agree with the human 80% (Yes vs not-Yes) and with the earlier LLM
+  rater 92% (consistency).
+- Spot check of 10 new files by the author: 7 to 8 of 10 matched.
+- One batch was redone because its rater skimmed instead of reading in full; skimming changed 5 of 50 labels.
+- Late adopters (added after 2026-11-22) get a final mini round before the cutoff.
+Affects: RQ2 setup; methods (how the side test was labelled); the checks table row "LLM label".
+
+## C-006 · 2026-11-22 · Windows file names (finding for the limits)
+On Windows, files whose names Windows does not allow (for example with ":") are left out of the scan. This affected
+5 projects; in all but one fewer than 1% of files. The exception, `100mslive/100ms-docs`, lost 4,140 of 10,280 files,
+all generated documentation (HTML, JSON), and mostly timed out anyway.
+Affects: limits (single-laptop, Windows-only environment; same point as the VM pilot).
