@@ -6,6 +6,9 @@ what we planted?
 
 Planted effects (log scale): warnings +0.25 overall; complexity +0.30, but 0.15 lower for "longer" instruction files and
 0.15 lower for W3 adopters; lines added +1.0 at horizon 0, +0.4 at 1, 0 afterwards. Everything else 0.
+Also planted, to exercise the rules: a quarter of the groups use Rust (not read by SonarQube; dated note 11); a few
+repositories have months with no scan metrics (dropped by the full-scan rule of dated note 7); an LLM-label file in which
+"longer" files are mostly Yes (dated note 10); and a count-pass summary giving the window weights (dated note 7).
 Writes to a folder given as the first argument (default: the scratchpad-like folder data/test/).
 """
 import csv
@@ -18,7 +21,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file_
 os.makedirs(out, exist_ok=True)
 rng = random.Random(834)
 WIN = [("W1", 202503, 202509, 60), ("W2", 202510, 202601, 60), ("W3", 202602, 202605, 90)]
-LANGS = ["TypeScript", "Python", "Go"]
+LANGS = ["TypeScript", "Python", "Go", "Rust"]
 
 
 def ym_add(ym, k):
@@ -34,7 +37,8 @@ def months(a, b):
     return out
 
 
-adopters, rows, matches, sizes = [], [], [], []
+adopters, rows, matches, sizes, labels = [], [], [], [], []
+INCOMPLETE = {"ad/W1-1", "ad/W2-2", "ad/W3-3"}  # adopters with one unscanned month
 cid = 0
 for w, a, b, n in WIN:
     span = months(a, b)
@@ -43,7 +47,8 @@ for w, a, b, n in WIN:
 for name, w, adopt, lang, samp in adopters:
     long_file = rng.random() < .5
     sizes.append({"repo": name, "lines": rng.randint(60, 400) if long_file else rng.randint(5, 59), "pointer_only": 0,
-                  "missing_import": 0, "keyword_score": rng.randint(0, 5)})
+                  "missing_import": 0, "keyword_score": rng.randint(0, 5), "auto_generated": int(rng.random() < .1)})
+    labels.append({"repo": name, "rating": ("Yes" if rng.random() < .8 else "Partly") if long_file else ("Yes" if rng.random() < .3 else "No")})
     ctrls = []
     for k in range(3):
         cid += 1
@@ -60,20 +65,27 @@ for name, w, adopt, lang, samp in adopters:
             e_warn = .25 if post else 0
             e_cc = (.30 - (.15 if long_file else 0) - (.15 if w == "W3" else 0)) if post else 0
             noise = lambda s: rng.gauss(0, s)
+            unscanned = (repo in INCOMPLETE and t == 8) or (not is_ad and cid % 97 == 0 and repo == ctrls[0] and t == 3)
             rows.append({
                 "repo_name": repo, "time": f"{m // 100}-{m % 100:02d}", "event": f"{adopt // 100}-{adopt % 100:02d}" if is_ad else "",
                 "role": "adopter" if is_ad else "control", "window": w if is_ad else "", "sample": samp if is_ad else samp,
                 "language": lang, "commits": max(0, round(math.exp(base["commits"] + trend + e_lines * .3 + noise(.4)) - 1)),
                 "lines_added": max(0, round(math.exp(base["lines"] + trend + e_lines + noise(.5)) - 1)),
                 "contributors": rng.randint(1, 5), "stars": rng.randint(0, 20), "issues": rng.randint(0, 10), "age": 300 + 30 * t,
-                "ncloc": round(math.exp(base["lines"] + 2)), "bugs": 0, "vulnerabilities": 0,
+                "ncloc": "" if unscanned else round(math.exp(base["lines"] + 2)), "bugs": 0, "vulnerabilities": 0,
                 "code_smells": max(0, round(math.exp(base["warn"] + trend + e_warn + noise(.1)) - 1)),
                 "duplicated_lines_density": round(max(0, math.exp(base["dup"] + noise(.1)) - 1), 2),
-                "comment_lines_density": 5.0, "cognitive_complexity": max(0, round(math.exp(base["cc"] + trend + e_cc + noise(.1)) - 1))})
+                "comment_lines_density": 5.0,
+                "cognitive_complexity": "" if unscanned else max(0, round(math.exp(base["cc"] + trend + e_cc + noise(.1)) - 1))})
 
-for fname, data in [("panel_monthly.csv", rows), ("matches.csv", matches), ("rq2_sizes.csv", sizes)]:
+for fname, data in [("panel_monthly.csv", rows), ("matches.csv", matches), ("rq2_sizes.csv", sizes), ("rq2_llm_labels.csv", labels)]:
     with open(os.path.join(out, fname), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(data[0].keys()))
         w.writeheader()
         w.writerows(data)
+with open(os.path.join(out, "count_pass_summary.txt"), "w", encoding="utf-8") as f:
+    f.write("ELIGIBLE PER WINDOW (made-up test numbers)\n"
+            "  W1 (2025-03-01 to 2025-09-28): 64 in sample, estimated 3000 (95% 2000 - 4000)\n"
+            "  W2 (2025-09-29 to 2026-02-04): 81 in sample, estimated 4000 (95% 3000 - 5000)\n"
+            "  W3 (2026-02-05 to 2026-06-01): 230 in sample, estimated 12000 (95% 10000 - 14000)\n")
 print(f"test data: {len(adopters)} adopters, {cid} lookalikes, {len(rows)} panel rows -> {out}")
