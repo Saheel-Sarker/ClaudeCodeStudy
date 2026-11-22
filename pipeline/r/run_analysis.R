@@ -251,6 +251,10 @@ if (file.exists(sizes_path)) {
   if (file.exists(labels_path)) {
     lb <- fread(labels_path)[repo %in% sz$repo]; lb[, yes := ifelse(tolower(trimws(rating)) == "yes", "Yes", "not Yes")]
     put("LLM labels found", nrow(lb), paste(sum(lb$yes == "Yes"), "Yes,", sum(lb$yes != "Yes"), "not Yes"))
+    # what the size groups mean in content terms: share of each third the LLM rated Yes (no outcome involved)
+    th <- merge(sz[, .(repo, third)], lb[, .(repo, yes)], by = "repo")
+    for (g in c("small", "medium", "large")) put(paste0(g, ": share rated Yes by the LLM"), round(mean(th[third == g, yes] == "Yes"), 2), paste(sum(th$third == g), "labelled"))
+    say("- Share rated Yes by the LLM: ", paste(sapply(c("small", "medium", "large"), function(g) sprintf("%s %.0f%%", g, 100 * mean(th[third == g, yes] == "Yes"))), collapse = ", "), ".")
     llm2 <- compare_groups(setNames(lapply(c("not Yes", "Yes"), function(g) subset_of(lb[yes == g, repo])), c("not Yes", "Yes")), "RQ2", "LLM label")
     rq2_parts$llm <- llm2; add_check("LLM label (Yes vs not Yes)", "RQ2", tag(llm2$verdict))
   } else { add_check("LLM label (Yes vs not Yes)", "RQ2", "not run: no labels file"); say("- LLM-label check not run: ", labels_path, " missing.") }
