@@ -110,6 +110,9 @@ def _timed_out(repo, month):
         return any(r["repo"] == repo and r["month"] == month and r["status"] == "timeout" for r in csv.DictReader(f))
 
 
+CHECKOUT_FIX_AT = "2026-11-23T07:00"   # UTC; when the checkout retry learned "unable to create file" and control characters
+
+
 def load_done():
     done = set()
     if os.path.exists(STATE["out"]):
@@ -117,7 +120,9 @@ def load_done():
             rows = list(csv.DictReader(f))
         failed = {}
         for r in rows:
-            failed[(r["repo"], r["month"])] = failed.get((r["repo"], r["month"]), 0) + (r["status"] == "failed")
+            # checkout failures recorded before the 2026-11-23 file-name fix do not count: those months get a fresh try
+            stale = r["status"] == "failed" and r["note"].startswith("checkout:") and r.get("finished_at", "") < CHECKOUT_FIX_AT
+            failed[(r["repo"], r["month"])] = failed.get((r["repo"], r["month"]), 0) + (r["status"] == "failed" and not stale)
             if r["status"] != "failed":
                 done.add((r["repo"], r["month"]))
         # a failed month is retried once on the next start; after a second failure it is left as failed
@@ -135,7 +140,7 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
     pr.git(path, "reset", "--hard", "--quiet")
     pr.git(path, "clean", "-fdxq")
     p = pr.git(path, "checkout", "-f", "--quiet", sha)
-    if p.returncode != 0 and "invalid path" in p.stderr:
+    if p.returncode != 0 and ("invalid path" in p.stderr or "unable to create file" in p.stderr):
         # an older commit has a file name Windows does not allow: leave such files out and retry (2026-11-21)
         if clone_skipping_bad_names(path):
             p = pr.git(path, "checkout", "-f", "--quiet", sha)
@@ -317,7 +322,8 @@ def save_adopter_files(path, full, sampled_path):
         json.dump(rec, f)
 
 
-WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*\\?*", "!*\\**", "!*./", "!*.", "!* /"]
+# "!*[\x01-\x1f]*" leaves out names with control characters (theilgaz/mahfuz has "local.db" + carriage return; 2026-11-23)
+WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*\\?*", "!*\\**", "!*./", "!*.", "!* /", "!*[\x01-\x1f]*"]
 # also names ending in a dot or space; "?" and "*" are escaped because unescaped they are wildcards in these patterns
 
 
