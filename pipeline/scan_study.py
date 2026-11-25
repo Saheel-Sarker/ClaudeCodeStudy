@@ -110,7 +110,14 @@ def _timed_out(repo, month):
         return any(r["repo"] == repo and r["month"] == month and r["status"] == "timeout" for r in csv.DictReader(f))
 
 
-CHECKOUT_FIX_AT = "2026-11-23T07:00"   # UTC; when the checkout retry learned "unable to create file" and control characters
+CHECKOUT_FIX_AT = "2026-11-25T08:00"   # UTC; when the checkout fix last changed (latest: file names ending in a space)
+# UTC; rows finished in this window are void: an unescaped "!* " rule (git drops trailing spaces) left out every file of
+# a sparse checkout, so months scanned "ok" with no code. They are rescanned; build_panel.py ignores them too.
+VOID_ROWS = ("2026-11-25T07:43", "2026-11-25T07:50")
+
+
+def is_void(r):
+    return VOID_ROWS[0] <= r.get("finished_at", "") < VOID_ROWS[1]
 
 
 def load_done():
@@ -120,6 +127,8 @@ def load_done():
             rows = list(csv.DictReader(f))
         failed = {}
         for r in rows:
+            if is_void(r):
+                continue
             # checkout failures recorded before the 2026-11-23 file-name fix do not count: those months get a fresh try
             stale = r["status"] == "failed" and r["note"].startswith("checkout:") and r.get("finished_at", "") < CHECKOUT_FIX_AT
             failed[(r["repo"], r["month"])] = failed.get((r["repo"], r["month"]), 0) + (r["status"] == "failed" and not stale)
@@ -323,8 +332,9 @@ def save_adopter_files(path, full, sampled_path):
 
 
 # "!*[\x01-\x1f]*" leaves out names with control characters (theilgaz/mahfuz has "local.db" + carriage return; 2026-11-23)
-WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*\\?*", "!*\\**", "!*./", "!*.", "!* /", "!*[\x01-\x1f]*"]
-# also names ending in a dot or space; "?" and "*" are escaped because unescaped they are wildcards in these patterns
+WIN_BAD_NAMES = ["/*", "!*:*", '!*"*', "!*<*", "!*>*", "!*|*", "!*\\?*", "!*\\**", "!*./", "!*.", "!* /", "!*\\ ","!*[\x01-\x1f]*"]
+# also names ending in a dot or space; "?" and "*" are escaped because unescaped they are wildcards in these patterns,
+# and the trailing space is escaped because git drops an unescaped one (then "!*" would leave out every file)
 
 
 def clone_skipping_bad_names(path):

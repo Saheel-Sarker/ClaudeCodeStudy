@@ -88,6 +88,10 @@ def main():
     # scans
     scans = pd.read_csv(a.scans, dtype=str).fillna("")
     scans = scans[scans.month.str.fullmatch(r"\d{6}")]
+    # rows from a 2026-11-25 scanner bug (every file left out; see VOID_ROWS in scan_study.py) are not used
+    void = scans.finished_at.between("2026-11-25T07:43", "2026-11-25T07:50", inclusive="left")
+    say(f"scan rows void (2026-11-25 sparse-checkout bug, rescanned): {int(void.sum())}")
+    scans = scans[~void]
     say(f"scan rows: {len(scans)} (" + ", ".join(f"{k} {v}" for k, v in scans.status.value_counts().items()) + ")")
     scan_by = {(r.repo, r.month): r for r in scans.itertuples(index=False)}
 
