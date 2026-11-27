@@ -80,3 +80,16 @@ dated note 14). Values for each come from the CSVs in `results/README.md`.
    (e.g. "mixed: warnings much lower, complexity slightly higher; golf total lower for large files").
 6. RQ3 figure: the same style as Figure 2, with W1, W2, W3 in place of small, medium, large.
 Affects: the outline's table and figure plan for RQ1, RQ2 and RQ3.
+
+## C-008 · 2026-11-27 · changes from the proposal, table updated; professor's replies
+`writing/proposal_to_report_notes.md` (section "Must be updated or explained") is updated to the current design. Changed
+rows: sample (432 W1-W3 adopters, three lookalikes each, 1,698 projects; W3 extras cut at the Dec 1 cutoff; dated notes
+4, 6, 7, 8), RQ2 (size thirds with golf total; median split and LLM label as checks; dated notes 10, 15), languages
+(readable-languages check, dated note 11), RQ3 (91 / 125 / 216 adopters, all above the merge threshold of 50; W4 not
+scanned), and a new row for Figure 1's re-estimated Cursor months (dated note 12).
+The professor replied to the slides (2026-11-27): 281% vs 284.7% for lines added in month 0 is "close enough"; and asked
+whether eligibility was computed per window and suggested looser filters or a lower merge threshold to grow RQ3. The
+author answers that eligibility is checked against each repository's own adoption date and that all windows already
+exceed 50, so filters and threshold stay as written.
+Affects: section 4.4 "Changes from the proposal" (the table); optionally one sentence in RQ1 that the professor accepted
+the reproduction gap; RQ3 setup (adopters per window, final numbers from the analysis run).
