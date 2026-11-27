@@ -177,6 +177,14 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
         p = pr.run_native(cmd + ["-Dsonar.tests=", "-Dsonar.test.inclusions="], path, pr.TIME_LIMIT_S, {**os.environ})
         row["scanner_s"] = round(time.time() - t1, 1)
         row["note"] = "retried with the project's own test setting cleared"
+    if p.returncode != 0 and "InvalidPathException" in (p.stdout + p.stderr):
+        # The project's own sonar-project.properties gives test or coverage report paths as wildcards ("**/junit.xml"),
+        # which crash the scanner on Windows. Those reports come from the project's CI and never exist in our checkouts,
+        # so clearing them changes no metric (added 2026-11-26 after submariner-io/cloud-prepare failed this way).
+        p = pr.run_native(cmd + ["-Dsonar.go.tests.reportPaths=", "-Dsonar.go.coverage.reportPaths="], path,
+                          pr.TIME_LIMIT_S, {**os.environ})
+        row["scanner_s"] = round(time.time() - t1, 1)
+        row["note"] = "retried with the project's own report paths cleared"
     if p.returncode != 0:
         tail = (p.stdout + p.stderr).strip().splitlines()[-4:]
         row.update(total_s=row["scanner_s"], status="failed", note="scanner: " + " | ".join(tail)[-300:])
