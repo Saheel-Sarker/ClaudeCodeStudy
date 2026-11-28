@@ -1,4 +1,4 @@
-# Progress (last updated 2026-11-21)
+# Progress (last updated 2026-11-28)
 
 Steps are grouped by research question. The SHARED block produces the data that all three RQs need.
 Old labels: "Phase 1" in commits and results/ = step R1.1 (Cursor replication). "Phase 3 enumeration"
@@ -105,29 +105,32 @@ Everything else follows the paper:
 Still to settle when the counting script is written: what counts as an adopter beyond "has a
 CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dropouts.
 
-## Where to start (2026-11-21)
-State: scans running (laptop only, 2 scanners: a 3-scanner trial gave no gain). Main sample about 25% done, expected
-about Nov 25; then the W1/W2 top-ups, then 5 deferred giant adopters (90-min limit), then the W3 extras, until the Dec 1
-cutoff. ONE analysis after Dec 1 on the shared sample (dated notes 6, 7, 8). No outcome computed yet.
-Background jobs (independent Windows processes, survive Claude Code restarts): C:\scan-data\run_scans.ps1 (supervisor,
-restarts pipeline/scan_study.py), C:\scan-data\memory_watchdog.ps1 (closes background apps), native SonarQube on
-127.0.0.1:9000. After a reboot, start SonarQube, then both .ps1 scripts (see PowerShell Start-Process lines in this file's
-history or ask Claude). Logs: C:\scan-data\scan_study.log, run_scans.log, memory_watchdog.log.
-Monitoring: a /loop 30m check-in in the active Claude session (session-only; re-type /loop after moving sessions).
-1. IN PROGRESS: second top-up (dated note 8). Count done (2,800 pages: W1 94, W2 126 eligible). Matching chain running
-   (C:\scan-data\run_matching.ps1, log match_topup2.log). When done: run pipeline/make_study_list_topup.py (main kept as
-   is, W1/W2 top-ups, then original W3 extras only), check counts, restart the runner.
-2. Before Dec 1 (no outcomes): chart adoption months and confirm the trend grouping (dated note 4); add to the R analysis
-   the RQ1 weights (note 7), the original-sample checks, the RQ2 window mix; the "draw more pages if the queue empties"
-   step; a check that recomputes warnings without the two React rules and dot-folder files (see Record, VM pilot).
-3. RQ2 hand check: round 1 done (50 files). Round 2 on the same page (https://claude.ai/artifact/XEzcHaNC3vpigjgasQ3mw1,
-   saves to ratings_r2) is the official rating; round 1 vs 2 = consistency. Optional blind AI rating.
-4. Writing in a separate session: notes in writing/proposal_to_report_notes.md (what carries over from the proposal and
-   11 changes to explain). Course template: report_template/assignment report/assignment.tex (6 sections).
-5. Author's to-dos: professor email (changes from proposal; most is in the notes file); course AI-use policy (not in any
-   local file, check onQ); delete the Azure resource group; maybe email the authors about the month-encoding flaw.
-6. Analysis after Dec 1: `C:/scan-data/venv-matching/Scripts/python.exe pipeline/run_all_analysis.py` (--test for
-   planted data). Results in results/analysis/summary.md.
+## Where to start (2026-11-28)
+State: main sample and both W1/W2 top-ups scanned; now the deferred giants (90-min limit, one at a time), then the W3
+extras until the 2026-12-01 23:59 cutoff (dated note 6; extras will be only partly done, as planned). ONE analysis after
+Dec 1 on the shared sample. No outcome computed yet. Change log for the report session: writing/changes_for_report.md
+(C-001 to C-011).
+Background jobs (independent Windows processes, survive Claude Code restarts): C:\scan-dataun_scans.ps1 (supervisor,
+restarts pipeline/scan_study.py), C:\scan-data\memory_watchdog.ps1 (CLOSES Teams, Edge, Steam, Discord, Docker etc.
+every 2 min; stop it before a meeting), native SonarQube on 127.0.0.1:9000. After a reboot or sleep, start SonarQube
+(java -jar lib\sonarqube.jar in C:\scan-data	ools\sonarqube-25.4.0.105899), then both .ps1 scripts. Logs:
+C:\scan-data\scan_study.log, run_scans.log, memory_watchdog.log.
+Monitoring: a 6-hourly check-in cron in the active Claude session (session-only; re-create after moving sessions).
+Scanner rules added this week: two 90-minute timeouts make a month final (dated note 16); a project that already has a
+month that can never be scanned gets its other months recorded `not_scanned` (C-010); review fixes (commit b19041e).
+1. Dec 1 (scheduled in-session for 9:17 am; do it by hand if that session is gone): run
+   `C:/scan-data/venv-matching/Scripts/python.exe pipeline/covariates_direct_gharchive.py --dry-run`, then without
+   --dry-run. Adds GH Archive covariates for the 2 adopters missing from the matching tables (gpsaggese/helpers,
+   u-gems/u-attributes). About 205 GB read, free only after the Dec 1 free-tier reset (November's 1 TB is used); the
+   script refuses to run before Dec 1. Check both adopters then have covariates.
+2. Before the cutoff (no outcomes): final LLM-label mini round for adopters added after 2026-11-22; optional blind trial
+   run of the analysis (outputs not opened) to catch crashes on real data.
+3. After the 2026-12-01 23:59 cutoff: stop the scans; `C:/scan-data/venv-matching/Scripts/python.exe
+   pipeline/run_all_analysis.py` (--test for planted data); results in results/analysis/summary.md. Before reading
+   results, a read-only review of build_panel.py and run_analysis.R against the rulesets. Then a change-log entry with
+   the final sample counts (incl. projects lost to unscannable months, share of W3 extras scanned).
+4. Author's to-dos: reply to the professor (draft in the 2026-11-27 session; ask page limit and AI-use policy); delete
+   the Azure resource group; maybe email the authors about the month-encoding flaw.
 
 ## Record
 - 2026-11-21, Azure VM pilot (Linux, same SonarQube 25.4 and scanner 8.4): 10 finished projects rescanned, 5 identical,
