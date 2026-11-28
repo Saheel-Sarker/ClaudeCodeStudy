@@ -107,10 +107,16 @@ def _timed_out(repo, month):
     if not os.path.exists(STATE["out"]):
         return False
     with open(STATE["out"], newline="", encoding="utf-8") as f:
-        return any(r["repo"] == repo and r["month"] == month and r["status"] == "timeout" for r in csv.DictReader(f))
+        # only the month's LATEST row counts: a month that timed out once but was later scanned is not redone at every
+        # start of the deferred pass (fixed 2026-11-28; before, each restart rescanned the first month of every giant)
+        last = {}
+        for r in csv.DictReader(f):
+            if r["repo"] == repo and r["month"] == month and not is_void(r):
+                last = r
+        return last.get("status") == "timeout"
 
 
-CHECKOUT_FIX_AT = "2026-11-25T08:00"   # UTC; when the checkout fix last changed (latest: file names ending in a space)
+CHECKOUT_FIX_AT = "2026-11-28T08:00"   # UTC; when the checkout fix last changed (latest: Git LFS files left as pointers)
 # UTC; rows finished in this window are void: an unescaped "!* " rule (git drops trailing spaces) left out every file of
 # a sparse checkout, so months scanned "ok" with no code. They are rescanned; build_panel.py ignores them too.
 VOID_ROWS = ("2026-11-25T07:43", "2026-11-25T07:50")
@@ -154,6 +160,14 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
         if clone_skipping_bad_names(path):
             p = pr.git(path, "checkout", "-f", "--quiet", sha)
             row["note"] = "checked out without files whose names Windows does not allow"
+    if p.returncode != 0 and "external filter" in p.stderr and "lfs" in p.stderr:
+        # the commit stores some files in Git LFS and git-lfs is not installed: check out the small LFS pointer files
+        # instead of the large binaries (models, images). LFS is not used for source code, so no metric changes
+        # (added 2026-11-28 after PostHog/posthog-foss failed this way)
+        for k, v in (("filter.lfs.process", ""), ("filter.lfs.smudge", ""), ("filter.lfs.required", "false")):
+            pr.git(path, "config", k, v)
+        p = pr.git(path, "checkout", "-f", "--quiet", sha)
+        row["note"] = "checked out with Git LFS files left as pointers"
     row["checkout_s"] = round(time.time() - t0, 1)
     if p.returncode != 0:
         row.update(status="failed", note="checkout: " + p.stderr[-200:])
