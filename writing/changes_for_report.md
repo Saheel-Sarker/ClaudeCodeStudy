@@ -110,3 +110,12 @@ full-scan rule such a project is left out anyway. First case: `PostHog/posthog-f
 twice; the JavaScript analyser crashes on its 2.3 million lines).
 Affects: the sample log and limits (count projects left out because of unscannable months, with `not_scanned` months
 counted in that group, not as a separate loss).
+
+## C-011 · 2026-11-28 · full-scan rule is stricter than the original (one sentence, if space allows)
+He et al. describe their data as "an unbalanced panel, as not all repositories have observations over the entire
+observation period" (Section 3.2, paper PDF). They do not say whether failed or timed-out scans were dropped or kept.
+This study leaves out any project with a month that could not be scanned (full-scan rule, dated note 7; dated note 16;
+C-010); months before a repository's first commit are dropped, as in an unbalanced panel.
+Suggested sentence (changes table or methods): "I leave out any project with a month that could not be scanned; the
+original study keeps an unbalanced panel and does not report how failed scans were handled."
+Affects: section 4.4 "Changes from the proposal" or the methods, at the author's discretion (page limit).
