@@ -1,4 +1,8 @@
-# Final report outline (rough draft, updated 2026-11-22 for dated notes 7 to 14)
+# Final report outline (FROZEN on 2026-11-28; a snapshot of the plan, no longer updated)
+
+Status: the design-review cutoff has passed and the outline was checked against `prereg/` (dated notes 1 to 16) and the
+log (C-001 to C-011). From here on, `report/report.tex` is the working file. If the outline and the design notes ever
+disagree, the locked notes and the results decide.
 
 Title: **Does the Cost of Speed Persist? Replicating Agentic-AI Adoption Effects on Velocity and Code Quality with
 Claude Code Adopters** (the proposal's title).

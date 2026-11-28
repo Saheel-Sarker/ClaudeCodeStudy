@@ -19,3 +19,7 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-009 | 4.2 scanning and retries; Threats: largest projects lost; 5.1 | not changed |
 | C-010 | 4.2 scanning and retries; 5.1 | not changed |
 | C-011 | 4.4 table row (full-scan rule) | not changed |
+
+## Frozen on 2026-11-28
+The outline is frozen. New log entries now go into `report/report.tex` as red TODOs (markers only, never real
+sentences), left uncommitted for the author to review in the diff. Only this file is committed by the daily check.
