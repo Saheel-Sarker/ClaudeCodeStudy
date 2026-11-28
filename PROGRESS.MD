@@ -110,7 +110,8 @@ State: main sample and both W1/W2 top-ups scanned; now the deferred giants (90-m
 extras until the 2026-12-01 23:59 cutoff (dated note 6; extras will be only partly done, as planned). ONE analysis after
 Dec 1 on the shared sample. No outcome computed yet. Change log for the report session: writing/changes_for_report.md
 (C-001 to C-011).
-Background jobs (independent Windows processes, survive Claude Code restarts): C:\scan-dataun_scans.ps1 (supervisor,
+Background jobs (independent Windows processes, survive Claude Code restarts): C:\scan-data
+un_scans.ps1 (supervisor,
 restarts pipeline/scan_study.py), C:\scan-data\memory_watchdog.ps1 (CLOSES Teams, Edge, Steam, Discord, Docker etc.
 every 2 min; stop it before a meeting), native SonarQube on 127.0.0.1:9000. After a reboot or sleep, start SonarQube
 (java -jar lib\sonarqube.jar in C:\scan-data	ools\sonarqube-25.4.0.105899), then both .ps1 scripts. Logs:
