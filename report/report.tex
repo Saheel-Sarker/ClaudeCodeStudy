@@ -70,7 +70,7 @@ The model used by each repository is not observed, so windows are a proxy and re
 \section{Related Work}
 \label{sec:related}
 Agarwal et al.~\cite{agarwal2026} apply the same difference-in-differences design to autonomous coding agents, defining adoption as a repository's first agent-generated pull request. They find persistent increases in warnings (about 18\%) and complexity (about 39\%), but do not isolate Claude Code or consider configuration files or model generations.
-Chatlatanagulchai et al.~\cite{chatlatanagulchai2025} analyze 253 \texttt{CLAUDE.md} files and find mostly build commands, implementation details and architecture notes, without linking them to outcomes. \todo{One sentence tying this to my hand check of about 50 files once round 2 is done and the share of auto-generated files is confirmed.}
+Chatlatanagulchai et al.~\cite{chatlatanagulchai2025} analyze 253 \texttt{CLAUDE.md} files and find mostly build commands, implementation details and architecture notes, without linking them to outcomes. \todo{One sentence tying this to my hand check of 50 files; add the share of auto-generated files only once it is confirmed.}
 
 \section{Approach}
 \label{sec:approach}
@@ -95,7 +95,7 @@ Complexity & 0.3481 (0.0538) & +41.64\% & +41.63\% \\
 \end{tabular}
 \end{table}
 
-One detail of the released analysis code needed a change for my data. It passes months to the estimator as YYYYMM numbers, so the gap between December 2024 and January 2025 is counted as 89 months, not 1. I compute event time with a true month counter instead. The five overall effects in \Cref{tab:repro} are identical under both encodings; the month-by-month estimates differ across year boundaries. This matters here because my study window crosses two New Years.
+One detail of the released analysis code needed a change for my data. It passes months to the estimator as YYYYMM numbers, so the gap between December 2024 and January 2025 is counted as 89 months, not 1. I compute event time with a true month counter instead. The five overall effects in \Cref{tab:repro} are identical under both encodings; the month-by-month estimates differ across year boundaries. With the authors' encoding I reproduce their printed months to within 1 to 3 points. The true month counter moves months 1 to 3 by at most about 5 points (month 0 does not move), and the conclusions stay the same. This matters here because my study window crosses two New Years.
 
 \subsection{Data}
 \label{sec:data}
@@ -116,7 +116,7 @@ All questions use the same difference-in-differences setup: adopters are compare
 The velocity gain ``holds'' if lines added rise at months 0 and 1 and the effect is no longer significant at months 2 and 3. Warnings and complexity ``hold'' if the overall effect is positive with a confidence interval excluding zero and the monthly effects stay above zero at months 2 and 3. Intermediate cases are labeled ``mixed'', and a null result is ``not shown''. For each outcome I also say whether Claude Code and Cursor ``differ'' or ``cannot be told apart'', noting that the two studies average different follow-up lengths, and I report a pre-trend check. For a like-for-like view I re-estimate Cursor's months 0 to 3 from the authors' data and plot them next to mine.
 
 \paragraph{RQ2}
-I score each repository by the number of lines of its \texttt{CLAUDE.md} plus any file it imports with \texttt{@}, one level deep, as of the adoption commit, and split adopters into three equal groups (small, medium, large). Files that only point to another file are counted separately. The test compares large with small on warnings, complexity and a combined ``golf total'', $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. Each result gets one of four labels (supported, leans supported, leans against, not supported) and is tagged clear or not clear; the golf total settles mixed cases. A split at the median, and a label of whether the file gives quality instructions rated by a language model, are reported as checks. To see how well size stands for ``sophisticated'', I hand-code 50 files. \todo{Hand-check agreement and kappa once the final round is done.}
+I score each repository by the number of lines of its \texttt{CLAUDE.md} plus any file it imports with \texttt{@}, one level deep, as of the adoption commit, and split adopters into three equal groups (small, medium, large). Files that only point to another file are counted separately. The test compares large with small on warnings, complexity and a combined ``golf total'', $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. Each result gets one of four labels (supported, leans supported, leans against, not supported) and is tagged clear or not clear. A result that points both ways is called ``mixed'' (not a tie), and the golf total says which way it leans. A split at the median is reported as a check. A language model also rates every adopter's file Yes, Partly or No for whether it gives quality instructions, using a written rubric, and the Yes versus not-Yes split is a second check. To see how far size stands for ``sophisticated'', and how far the rating can be trusted, I hand-rated 50 files. My ratings and the model's agree on Yes versus not-Yes for 80\% of the files (kappa 0.54, where 0 is chance and 1 is perfect agreement; 95\% range 0.29 to 0.77). The share rated Yes rises with size: 52\%, 70\% and 85\% in the small, medium and large groups. \todo{Replace the three shares with the final values from the analysis run (they are labels, not outcomes); late adopters get a final labelling round before the cutoff. Full hand-check numbers go in an appendix.}
 
 \paragraph{RQ3}
 Adoption dates fall into windows set by two model releases whose dates I fixed in advance: Sonnet~4.5 (2025-09-29) and Opus~4.6 (2026-02-05). The three windows are March to September 2025, then to early February 2026, then to June 2026. A window with fewer than 50 treated repositories is merged with its neighbor. I compare the latest window (W3) with the first (W1) using the same four labels and the golf total, and I check for each window whether lines added are still clearly up at months 2 and 3. A trend check across windows is reported as a check.
@@ -151,13 +151,35 @@ Original replication package, 20-month window & Same SonarQube and metrics, own 
 \todo{Final counts per window, failed or skipped scans.}
 
 \subsection{RQ1: Does the Cursor Pattern Hold?}
-\todo{Three verdicts (lines added, warnings, complexity); table of Claude Code against Cursor for all five outcomes (differs or cannot be told apart); pre-trend result per outcome; figure of months 0 to 3, mine against Cursor re-estimated; a short look at adopters whose results diverge from the original (promised in the proposal).}
+\todo{Three verdicts (lines added, warnings, complexity); pre-trend result per outcome; a short look at adopters whose results diverge from the original (promised in the proposal).}
+
+\begin{table}[t]
+\centering
+\caption{Claude Code against Cursor, overall effect per outcome.}
+\label{tab:rq1}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Outcome & Cursor (paper) & Claude Code & Gap & Pattern holds? \\
+\midrule
+Commits & +2.63\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & -- \\
+Lines added & +28.58\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
+Warnings & +30.26\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
+Duplication & +7.03\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & -- \\
+Complexity & +41.64\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize Gap is ``differs'' or ``cannot be told apart''. The two studies average different follow-up lengths, so Figure~1 is the like-for-like view.
+\end{table}
+
+\todo{Figure~1: five small graphs in two rows, speed on top (commits, lines added) and quality below (warnings, complexity, duplicated lines). Each shows Claude Code and Cursor re-estimated as two lines over months 0 to 3 with shaded 95\% bands, and months $-6$ to $-1$ faintly on the left. If space is tight, commits and duplicated lines move to an appendix.}
 
 \subsection{RQ2: Instruction Size}
-\todo{Label and tag for large against small on warnings, complexity and golf total; how closely instruction size tracks project size; hand-check agreement, kappa, and the share rated ``Yes'' above and below the median size.}
+\todo{Label and tag for large against small on warnings, complexity and golf total; if mixed, say ``mixed'' and which way the golf total leans. Figure~2: three dot-and-whisker graphs (warnings, complexity, golf total), small, medium and large as dots with 95\% bars on the same y-axis, lower is better. How closely instruction size tracks project size; the share rated ``Yes'' above and below the median size. Optional: a box plot of instruction-file sizes per group.}
 
 \subsection{RQ3: Model-Release Windows}
-\todo{Adopters per window (merge rule); W3 against W1 label and tag on warnings, complexity and golf total; per window, whether lines added are still up at months 2 and 3; windows show which models existed, not which were used.}
+\todo{Adopters per window (merge rule); a figure in the style of Figure~2 with W1, W2 and W3 in place of small, medium and large; W3 against W1 label and tag on warnings, complexity and golf total; per window, whether lines added are still up at months 2 and 3; windows show which models existed, not which were used.}
 
 \subsection{Checks}
 Every check is one row of \Cref{tab:checks}; I discuss a check in the text only where it changes the story.
@@ -182,11 +204,11 @@ Trend across windows & -- & -- & \textcolor{red}{TBD} \\
 
 \section{Comparison of Results}
 \label{sec:comparison-results}
-\todo{Claude Code against Cursor, outcome by outcome: for each difference, a reason and a study that would test it. Do size or window explain any difference? Same direction as Agarwal et al.? Plausible reasons: different tool and models, shorter follow-up, sampled adopters, weaker matching, Rust not counted.}
+\todo{Claude Code against Cursor, outcome by outcome: for each difference, a reason and a study that would test it. Do size or window explain any difference? Same direction as Agarwal et al.? Plausible reasons: different tool and models, shorter follow-up, sampled adopters, weaker matching, the SonarQube language gap.}
 
 \section{Threats to Validity}
 \label{sec:threats}
-Matched repositories may use other AI tools; I kept them, as in the original, so this could shrink the measured effect. The model used by each repository is not observed, so window results are associations. Instruction size is a rough stand-in for quality: I follow only one level of imports, many \texttt{CLAUDE.md} files just point to an \texttt{AGENTS.md} that other tools also read, and some files are generated by an automatic command \todo{give the share once the hand check is confirmed}. For about a third of projects SonarQube analyses mostly side files because the main language is not supported; a check keeps only analysed languages, and the gap probably affects the original study too. Follow-up of four months limits claims about long-term persistence, and the sample is smaller than the original. \todo{Matching quality compared with the original, once the scoring-model AUC is confirmed.} Adoptions run to June 2026, so the newest model releases (July and September 2026) are mostly outside the data, and the results describe the earlier part of the shift.
+Matched repositories may use other AI tools; I kept them, as in the original, so this could shrink the measured effect. The model used by each repository is not observed, so window results are associations. Instruction size is a rough stand-in for quality: I follow only one level of imports, many \texttt{CLAUDE.md} files just point to an \texttt{AGENTS.md} that other tools also read, and some files are generated by an automatic command \todo{give the share once it is confirmed}. My rating rubric also misses project-specific rules and templates, documentation-only repositories and process rules. For about a third of projects SonarQube analyses mostly side files because the main language is not supported; a check keeps only analysed languages, and the gap probably affects the original study too. All scans ran on one Windows laptop, which skips files whose names Windows does not allow. This affected five projects; in four of them it left out under 1\% of files, and the fifth lost 4,140 of 10,280 generated documentation files. Follow-up of four months limits claims about long-term persistence, and the sample is smaller than the original. \todo{Matching quality compared with the original, once the scoring-model AUC is confirmed.} Adoptions run to June 2026, so the newest model releases (July and September 2026) are mostly outside the data, and the results describe the earlier part of the shift.
 
 \section{Conclusion}
 \label{sec:conclusion}
