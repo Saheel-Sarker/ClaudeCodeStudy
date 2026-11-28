@@ -140,6 +140,11 @@ def git(path, *args, timeout=1800):
 
 def ensure_clone(r):
     path = os.path.join(CLONES, r["full_name"].replace("/", "__"))
+    if os.path.isdir(os.path.join(path, ".git")) and git(path, "rev-parse", "--verify", "--quiet", "origin/HEAD").returncode != 0:
+        # left half-done by a kill during an earlier clone: start again (2026-11-28 review; otherwise every month
+        # would look like "no commit yet")
+        print(f"  {r['full_name']}: earlier clone is incomplete; cloning again", flush=True)
+        shutil.rmtree(path, onerror=lambda f, p, e: (os.chmod(p, 0o700), f(p)))
     if not os.path.isdir(os.path.join(path, ".git")):
         t0 = time.time()
         os.makedirs(CLONES, exist_ok=True)
@@ -157,6 +162,8 @@ def commit_for(path, y, m):
     # origin/HEAD, not HEAD: a killed earlier run can leave HEAD parked on an old snapshot, which made later
     # months look unchanged and get wrongly skipped (found 2026-11-19)
     p = git(path, "rev-list", "-1", f"--before={end.isoformat()}T23:59:59Z", "origin/HEAD")
+    if p.returncode != 0:
+        raise RuntimeError(f"git rev-list failed: {p.stderr[-200:]}")   # never treated as "no commit yet" (2026-11-28)
     sha = p.stdout.strip()
     if not sha:
         return None, None

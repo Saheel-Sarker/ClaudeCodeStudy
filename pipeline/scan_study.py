@@ -96,11 +96,24 @@ def append(row):
     with LOCK:
         new = not os.path.exists(STATE["out"])
         os.makedirs(os.path.dirname(STATE["out"]), exist_ok=True)
+        if not new and not STATE.get("tail_checked"):
+            # a kill during a write can leave the last line without its newline; close it so the next row is not glued
+            # onto it (added 2026-11-28 after the code review). The cut line stays, logged, and fails the field check.
+            with open(STATE["out"], "rb") as f:
+                f.seek(-1, os.SEEK_END)
+                cut = f.read(1) != b"\n"
+            if cut:
+                with open(STATE["out"], "a", newline="", encoding="utf-8") as f:
+                    f.write("\r\n")
+                print("  note: the last row of the scan file was cut off by a kill; closed it with a newline", flush=True)
+            STATE["tail_checked"] = True
         with open(STATE["out"], "a", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
             if new:
                 w.writeheader()
             w.writerow(row)
+            f.flush()
+            os.fsync(f.fileno())
 
 
 def _timed_out(repo, month):
@@ -152,6 +165,10 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
     version = f"{ym[:4]}-{ym[4:]}"
     row = {"repo": full, "role": role, "month": ym, "commit": sha[:10], "commit_date": cdate, "status": "", "note": ""}
     t0 = time.time()
+    lock = os.path.join(path, ".git", "index.lock")
+    if os.path.exists(lock):
+        # left by a kill during an earlier checkout; with it every git command in this clone fails (2026-11-28 review)
+        os.remove(lock)
     pr.git(path, "reset", "--hard", "--quiet")
     pr.git(path, "clean", "-fdxq")
     p = pr.git(path, "checkout", "-f", "--quiet", sha)
@@ -178,11 +195,16 @@ def scan_snapshot(full, role, path, ym, sha, cdate):
     cmd = [pr.SCANNER_BAT, *flags, f"-Dsonar.host.url={pr.SONAR}", f"-Dsonar.nodejs.executable={pr.NODE_EXE}"]
     t1 = time.time()
     try:
-        p = pr.run_native(cmd, path, pr.TIME_LIMIT_S, {**os.environ})
+        return _scan_and_read(row, cmd, path, key, t1)
     except subprocess.TimeoutExpired:
+        # also covers the retry runs below (before 2026-11-28 a timeout there crashed the whole runner)
         row.update(scanner_s=round(time.time() - t1, 1), total_s=round(time.time() - t1, 1), status="timeout",
-                   note=f"scanner exceeded {pr.TIME_LIMIT_S // 60} min")
+                   note=(row["note"] + "; " if row["note"] else "") + f"scanner exceeded {pr.TIME_LIMIT_S // 60} min")
         return row
+
+
+def _scan_and_read(row, cmd, path, key, t1):
+    p = pr.run_native(cmd, path, pr.TIME_LIMIT_S, {**os.environ})
     row["scanner_s"] = round(time.time() - t1, 1)
     if p.returncode != 0 and "can't be indexed twice" in (p.stdout + p.stderr):
         # The repository's own sonar-project.properties declares test folders, which overlap with our sonar.sources=.
@@ -441,7 +463,14 @@ def run_project(p, done, limit, keep_clones):
         if shutil.disk_usage("C:\\" if pr.IS_WIN else "/").free / 1e9 < pr.MIN_FREE_GB:
             sys.exit(f"STOP: under {pr.MIN_FREE_GB} GB free on the scan disk")
         pr.wait_for_memory()
-        row = scan_snapshot(full, role, path, ym, sha, cdate)
+        try:
+            row = scan_snapshot(full, role, path, ym, sha, cdate)
+        except Exception as e:
+            # e.g. the SonarQube API not answering: record the month as failed (retried once) instead of crashing
+            row = {"repo": full, "role": role, "month": ym, "commit": sha[:10], "commit_date": cdate, "status": "failed",
+                   "note": f"error: {type(e).__name__}: {str(e)[:200]}"}
+        if row["status"] != "ok":
+            last_sha = None   # the next month is scanned, never copied from a month that has no numbers (2026-11-28)
         append(row)
         done.add((full, ym))
         scanned += 1

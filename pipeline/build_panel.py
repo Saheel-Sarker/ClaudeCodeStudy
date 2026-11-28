@@ -117,10 +117,13 @@ def main():
                 vals = {m: s._asdict()[m] for m in METRICS}
                 last = vals
             elif s is not None and s.status == "skipped" and "same commit" in s.note:
-                vals = last
+                vals = last   # None when the month before failed, timed out or is missing (see below)
             elif s is not None and s.status == "skipped":
                 n_drop_nocommit += 1
                 continue
+            if s is None or s.status not in ("ok", "skipped"):
+                last = None   # a failed, timed-out or missing month breaks the chain: a later "same commit" month is
+                              # not given an older month's numbers (fixed 2026-11-28 after the code review)
             if vals is None:
                 n_missing_scan += 1
                 vals = {m: "" for m in METRICS}
