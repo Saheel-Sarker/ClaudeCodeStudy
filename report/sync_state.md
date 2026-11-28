@@ -4,6 +4,7 @@ Log: `writing/changes_for_report.md` (written by the design session, append-only
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
 Last entry handled: C-011 (2026-11-28)
+Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
 |---|---|---|

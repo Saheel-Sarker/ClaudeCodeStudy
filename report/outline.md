@@ -88,22 +88,29 @@ A story in six short paragraphs; each sets up the next.
   before to 4 after adoption.
 - **Language gap (dated note 11):** SonarQube Community 25.4 does not analyse Rust, C, C++ and some others, and skips C#;
   about a third of scans are affected. The original used the same tool and likely had the same gap. Main tests keep all
-  projects; one check keeps only analysed languages.
+  projects; one check keeps only analysed languages (TypeScript, JavaScript, Python, Java, PHP, Kotlin, Go, Ruby,
+  Scala), with weights recomputed on that subset; if a rule (50 per group or window) fails there, that check is a
+  description only; counts kept and dropped, by language, are reported.
 
 ### 4.3 Method  (READY for rules)
 Borusyak imputation DiD, log(x+1), percent = exp(beta) - 1 (two plain sentences with one example). Rules were committed
 before any result (dated notes); anything later is labeled "added after seeing results". Use "pre-registration" once.
-- **RQ1:** verdict (holds / mixed / does not hold / not shown) for lines added, warnings, complexity; Claude Code vs
+- **RQ1:** verdict for lines added (holds / mixed / does not hold / not shown) and for warnings and complexity (holds /
+  mixed / not shown; quality has no "does not hold"); commits and duplication get no verdict; Claude Code vs
   Cursor per outcome ("differs" / "cannot be told apart") with a note that the studies average different follow-up
   lengths; pre-trend check. Cursor months 0 to 3 re-estimated from the authors' data for a like-for-like figure
-  (dated note 12). `prereg/rq1_comparison.md`.
+  (dated note 12); these re-estimated months never replace the paper's printed numbers in Table 1 and no verdict uses
+  them. `prereg/rq1_comparison.md`.
 - **RQ2:** instruction size = lines of `CLAUDE.md` plus one level of `@` imports at the adoption commit; **three equal
   groups** (small, medium, large); large vs small on warnings, complexity and a "golf total" (log(warnings+1) +
   log(complexity+1)); four labels (supported / leans supported / leans against / not supported), each tagged clear or
-  not clear. `prereg/rq2_config_size.md` + dated note 10.
+  not clear; the cuts (in lines) are computed once from sizes only and reported; a group under 50 treated repositories
+  means description only; shape small to medium to large is described as lower / higher / no clear difference, no
+  verdict. `prereg/rq2_config_size.md` + dated note 10.
   - **RQ2 setup must report (C-001, dated note 15):** per size third, the share of adopters the LLM rated Yes, with the
     number labelled, next to the hand-check agreement. Labels only, not outcomes: current 52% / 70% / 85% (432
-    adopters, cuts 76 and 137 lines); final from `rq2_setup.csv`.
+    adopters, cuts 76 and 137 lines); final from `rq2_setup.csv`. If labels are not finished for the final sample, report the shares on the adopters
+    labelled and say how many.
   - **Labelling (C-004, C-005):** rubric v1; all study adopters labelled by fresh helper agents (298 Yes, 78 Partly,
     56 No; side test 298 vs 134). Hand check of 50 files: Yes vs not-Yes 80% agreement, kappa 0.54 (range 0.29 to
     0.77); three categories 72%, kappa 0.43. Size vs rating Spearman 0.47. Production labels agree with the earlier
@@ -111,7 +118,10 @@ before any result (dated notes); anything later is labeled "added after seeing r
     Late adopters get a final mini round before the cutoff. Full numbers go in an appendix.
 - **RQ3:** windows from two release dates, 2025-09-29 (Sonnet 4.5) and 2026-02-05 (Opus 4.6); W3 vs W1 with the same
   labels and golf total; velocity per window (is lines added still up at months 2 and 3); merge rule (at least 50 per
-  window); trend check. `prereg/rq3_windows.md` + dated note 13.
+  window; if windows merge, compare the earliest and latest left; if all merge, only the trend check); shape W1 to W2
+  to W3 described, no verdict; trend check (slope per year with a 95% range, descriptive); trailer validation (how
+  often commits name a model, per window; descriptive, optional). W4 is reported as "not scanned: not enough eligible
+  adopters or time", with the counts. `prereg/rq3_windows.md` + dated notes 3, 4, 13.
 
 ### 4.4 Changes from the proposal  (READY)
 One short table. Update rows as the design settles.
@@ -141,7 +151,7 @@ Minimum items from dated note 14, all in the main text:
   graphs (warnings, complexity, golf total), small/medium/large as dots with 95% bars, same y-axis, lower is better;
   optional box plot of instruction-file sizes per group in the setup; for a mixed result write "mixed" (not "a tie")
   and say which way the golf total leans; the confounder check (how closely
-  instruction size tracks project size); hand-check agreement, kappa and Yes rate above vs below median.
+  instruction size tracks project size, for all adopters and for readable languages only); hand-check agreement, kappa and Yes rate above vs below median.
 - 5.4 RQ3: figure in Figure 2's style with W1, W2, W3 (C-007); W3 vs W1 labels; per-window velocity (lines added still up at months 2 and 3); adopters per window; the
   limit that windows show which models existed, not which were used.
 - 5.5 **Shared checks table** (one row per check, one column per RQ, a short result in each cell): readable languages
