@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-007 (2026-11-22)
+Last entry handled: C-011 (2026-11-28)
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
 |---|---|---|
@@ -14,3 +14,7 @@ Last entry handled: C-007 (2026-11-22)
 | C-005 | RQ2 method labelling numbers | not changed |
 | C-006 | Threats: Windows file names | not changed |
 | C-007 | 5.2 to 5.4: Table 1 columns, Figure 1 (five graphs), Figure 2 (three dot-and-whisker), RQ3 figure, "mixed" wording | not changed |
+| C-008 | 4.2 current counts; 4.4 table rows (sample, Cursor months, full-scan rule); 4.1 professor's reply | not changed |
+| C-009 | 4.2 scanning and retries; Threats: largest projects lost; 5.1 | not changed |
+| C-010 | 4.2 scanning and retries; 5.1 | not changed |
+| C-011 | 4.4 table row (full-scan rule) | not changed |

@@ -58,6 +58,8 @@ A story in six short paragraphs; each sets up the next.
 - Month encoding: the released code passes YYYYMM numbers (Dec 2024 to Jan 2025 = 89 months); I use a true month
   counter; overall effects identical, monthly ones differ across year boundaries. Factual wording only; not listed as a
   contribution. `prereg/addenda/2026-11-20_month_counter.md`. Ask the professor first (open to-do).
+- The professor (2026-11-27) called 281% vs 284.7% for lines added in month 0 "close enough" (C-008); optionally one
+  sentence in RQ1 saying so.
 - Settled size of the effect (C-003, `results/cursor_months.csv`): with the authors' encoding I reproduce their printed
   months within 1 to 3 points; the counter fix moves months 1 to 3 by at most about 5 points (month 0 unchanged), same
   story. One sentence: "a date-encoding error shifts the paper's monthly estimates by up to about 5 points without
@@ -70,6 +72,15 @@ A story in six short paragraphs; each sets up the next.
   WAITING**), scanned until 2026-12-01 and analysed once. The two earlier windows are oversampled on purpose so each
   reaches 50 treated repositories; RQ1 weights each repository back to its window's share of eligible adopters
   (dated note 7). An adopter counts only if it and at least one lookalike were scanned in full.
+- **Current counts (C-008, labels not outcomes; final from the analysis run):** 432 adopters; RQ3 windows 91 / 125 / 216
+  (all above the merge threshold of 50; W4 not scanned). The professor asked whether eligibility is per window and
+  suggested looser filters or a lower threshold; the author answered that eligibility uses each repository's own
+  adoption date and all windows already exceed 50, so both stay as written.
+- **Scanning and retries (C-009, C-010, dated note 16):** every month gets two tries; a month that times out twice at
+  90 minutes counts as missing, like one that failed twice. Once a project has a month that will never be scanned, its
+  remaining months are recorded `not_scanned` ("project already incomplete") and the project is left out under the
+  full-scan rule. Largest projects are the ones most likely lost (first case: `PostHog/posthog-foss`, 2.3 million
+  lines). Sample log should count projects left out for unscannable months (`not_scanned` months counted in that group).
 - **Lookalikes:** 1:3 by propensity score on GH Archive activity, same language, never had a `CLAUDE.md`.
   `results/match_summary.txt` (balance 0.059 before, 0.109 after). **TO VERIFY:** the scoring-model AUC (0.59 in notes,
   no results file) and which sample the balance numbers describe (the file covered 243 adopters; now larger).
@@ -106,15 +117,18 @@ before any result (dated notes); anything later is labeled "added after seeing r
 One short table. Update rows as the design settles.
 | Proposal said | Report does | Why |
 |---|---|---|
-| about 300 adopters | about 430, one sample for all questions, early windows oversampled | scan speed allowed more; RQ3 needs 50 per window |
+| about 300 adopters | 432 adopters (W1 to W3), 3 lookalikes each, 1,698 projects; one sample for all questions, early windows oversampled; W3 extras cut at the Dec 1 cutoff (C-008) | scan speed allowed more; RQ3 needs 50 per window |
 | exclude controls with agent files or trailers | controls only need no `CLAUDE.md`, as in the paper | no reason to filter only controls; listed as a threat |
 | RQ2: several file features, split by quality-instruction mentions | size in three groups; an LLM content label as a check | simple and objective; content label added after the hand check showed size tracks content only roughly |
 | TypeScript and Python | any language; a check on analysed languages only | as in the paper; SonarQube gap |
 | original replication package, 20-month window | same SonarQube and metrics, own pipeline, 6 months before to 4 after | scan budget |
+| (not in the proposal) Figure 1 uses Cursor months re-estimated | Cursor months 0 to 3 re-estimated from the authors' data (C-008, dated note 12) | like-for-like comparison |
+| (not in the proposal) full-scan rule | I leave out any project with a month that could not be scanned; the original keeps an unbalanced panel and does not report how failed scans were handled (C-011; He et al. Sec. 3.2) | a missing month would bias a monthly panel; one sentence, if space allows |
 
 ## 5. Results  (WAITING; empty shells until the one analysis runs after 2026-12-01)
 Minimum items from dated note 14, all in the main text:
-- 5.1 Sample: counts per window (this also gives the RQ3 merge-rule numbers), failed or skipped scans.
+- 5.1 Sample: counts per window (this also gives the RQ3 merge-rule numbers), failed or skipped scans, and projects
+  left out because of unscannable months (C-009, C-010).
 - 5.2 RQ1: three verdicts; pre-trend result per outcome; short look at diverging adopters (promised in the proposal).
   - Table 1 (C-007): five outcome rows; columns Cursor (paper), Claude Code (ours), gap ("differs" / "cannot be told
     apart"), pattern holds? (verdict for lines added, warnings, complexity only). Note: the studies average different
@@ -142,7 +156,8 @@ sampled adopters, weaker matching, the language gap. Discuss checks only where t
 ## 7. Threats to Validity  (READY for the list)
 Controls may use other AI tools; model per repo unobserved (windows are a proxy, associations only); instruction size is
 a rough stand-in for content (one import level, pointer-only files, `AGENTS.md` read by other tools; the LLM label
-check addresses part of this); four-month follow-up; matching quality; **the language gap** (about a third of scans);
+check addresses part of this); four-month follow-up; **the full-scan rule drops the projects hardest to scan, which are the largest** (C-009);
+matching quality; **the language gap** (about a third of scans);
 the month-encoding choice; **single laptop, Windows only** (C-006: file names Windows disallows are skipped; 5
 projects, all but one under 1% of files; `100mslive/100ms-docs` lost 4,140 of 10,280 generated-doc files); **rubric
 gaps** (C-004: project-specific rules and templates, documentation-only repos, process rules). Scope: adoption runs to June 2026, so Opus 5 and 5.5 are mostly outside the data.
