@@ -142,6 +142,22 @@ def is_void(r):
     return VOID_ROWS[0] <= r.get("finished_at", "") < VOID_ROWS[1]
 
 
+def final_missing(repo, done):
+    """A month of this project whose latest row is failed or timed out and that will not be tried again (it is in done),
+    or "" if none. Timeouts only count in the deferred pass: in the normal pass a timeout defers the project."""
+    if not os.path.exists(STATE["out"]):
+        return ""
+    last = {}
+    with open(STATE["out"], newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["repo"] == repo and r["month"] != "clone" and not is_void(r):
+                last[r["month"]] = r["status"]
+    for m, st in sorted(last.items()):
+        if (repo, m) in done and (st == "failed" or (st == "timeout" and STATE.get("deferred_pass"))):
+            return m
+    return ""
+
+
 def load_done():
     done = set()
     if os.path.exists(STATE["out"]):
@@ -445,6 +461,7 @@ def run_project(p, done, limit, keep_clones):
         except Exception as e:
             print(f"  {full}: adopter files failed ({str(e)[:80]})", flush=True)
     last_sha, scanned = None, 0
+    lost = final_missing(full, done)
     for ym in months(p["start_month"], p["end_month"]):
         sha, cdate = pr.commit_for(path, int(ym[:4]), int(ym[4:]))
         if sha is None:
@@ -459,6 +476,14 @@ def run_project(p, done, limit, keep_clones):
         if same:
             append({"repo": full, "role": role, "month": ym, "commit": sha[:10], "status": "skipped",
                     "note": "same commit as the previous month; not rescanned"})
+            done.add((full, ym))
+            continue
+        if lost:
+            # the project already has a month that can never be scanned, so the full-scan rule leaves it out: do not
+            # spend scan time on its other months (decided by the author 2026-11-28). Status "not_scanned" counts as
+            # missing in build_panel.py, never as "no commit yet".
+            append({"repo": full, "role": role, "month": ym, "commit": sha[:10], "status": "not_scanned",
+                    "note": f"project already incomplete (month {lost} cannot be scanned); not scanned to save time"})
             done.add((full, ym))
             continue
         if limit and scanned >= limit:

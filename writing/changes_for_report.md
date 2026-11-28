@@ -101,3 +101,12 @@ full-scan rule. Scanner code: `pipeline/scan_study.py` (`_timed_out`).
 Affects: methods (scanning and retries, one sentence: "every month got two tries; a month that could not be scanned
 within 90 minutes twice is reported missing"); limits (the largest projects are the ones most likely lost); the sample
 log should give the number of such months and projects (final count after the scans).
+
+## C-010 · 2026-11-28 · scanner stops spending time on projects already left out
+Decided by the author: once a project has a month that will never be scanned (failed twice, or two 90-minute timeouts
+under dated note 16), its remaining months are not scanned. They are recorded with status `not_scanned` and the note
+"project already incomplete", and count as missing in `build_panel.py`. This changes no analysed number: under the
+full-scan rule such a project is left out anyway. First case: `PostHog/posthog-foss` (months 202604 to 202606 failed
+twice; the JavaScript analyser crashes on its 2.3 million lines).
+Affects: the sample log and limits (count projects left out because of unscannable months, with `not_scanned` months
+counted in that group, not as a separate loss).
