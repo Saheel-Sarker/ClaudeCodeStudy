@@ -93,3 +93,11 @@ author answers that eligibility is checked against each repository's own adoptio
 exceed 50, so filters and threshold stay as written.
 Affects: section 4.4 "Changes from the proposal" (the table); optionally one sentence in RQ1 that the professor accepted
 the reproduction gap; RQ3 setup (adopters per window, final numbers from the analysis run).
+
+## C-009 · 2026-11-28 · dated note 16: two 90-minute timeouts make a month final
+`prereg/addenda/2026-11-28_timeouts_final_after_two.md`. A month that times out twice at the deferred 90-minute limit is
+not tried again (like a month that failed twice); its project then lacks that month and is left out under the
+full-scan rule. Scanner code: `pipeline/scan_study.py` (`_timed_out`).
+Affects: methods (scanning and retries, one sentence: "every month got two tries; a month that could not be scanned
+within 90 minutes twice is reported missing"); limits (the largest projects are the ones most likely lost); the sample
+log should give the number of such months and projects (final count after the scans).

@@ -122,11 +122,14 @@ def _timed_out(repo, month):
     with open(STATE["out"], newline="", encoding="utf-8") as f:
         # only the month's LATEST row counts: a month that timed out once but was later scanned is not redone at every
         # start of the deferred pass (fixed 2026-11-28; before, each restart rescanned the first month of every giant)
-        last = {}
+        last, long_timeouts = {}, 0
         for r in csv.DictReader(f):
             if r["repo"] == repo and r["month"] == month and not is_void(r):
                 last = r
-        return last.get("status") == "timeout"
+                long_timeouts += r["status"] == "timeout" and float(r["total_s"] or 0) >= 0.95 * DEFERRED_LIMIT_S
+        # dated note 16: a month that timed out twice at the deferred (90-minute) limit is final, like a month that
+        # failed twice; it is not tried again at every restart
+        return last.get("status") == "timeout" and long_timeouts < 2
 
 
 CHECKOUT_FIX_AT = "2026-11-28T08:00"   # UTC; when the checkout fix last changed (latest: Git LFS files left as pointers)
