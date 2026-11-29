@@ -158,6 +158,17 @@ def final_missing(repo, done):
     return ""
 
 
+def _fail_count(repo, month):
+    """Failures of this month that count toward the two-tries rule (same counting as load_done)."""
+    n = 0
+    with open(STATE["out"], newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["repo"] == repo and r["month"] == month and r["status"] == "failed" and not is_void(r):
+                stale = r["note"].startswith("checkout:") and r.get("finished_at", "") < CHECKOUT_FIX_AT
+                n += not stale
+    return n
+
+
 def load_done():
     done = set()
     if os.path.exists(STATE["out"]):
@@ -509,9 +520,15 @@ def run_project(p, done, limit, keep_clones):
             if (row["status"] == "timeout" and STATE.get("deferred_pass") and tries == 1 and _timed_out(full, ym)):
                 print(f"  {full} {ym}: first 90-minute timeout; trying this month again now", flush=True)
                 continue
+            # same for a failure in the deferred pass (e.g. "Java heap space" on the largest projects): its one retry
+            # is now instead of at the next start (2026-11-29). The rule (final after two failures) is unchanged.
+            if row["status"] == "failed" and STATE.get("deferred_pass") and tries == 1 and _fail_count(full, ym) < 2:
+                print(f"  {full} {ym}: first failure; trying this month again now", flush=True)
+                continue
             break
-        if row["status"] == "timeout" and STATE.get("deferred_pass") and not _timed_out(full, ym):
-            lost = ym   # final under dated note 16: the project's other months are not scanned (C-010)
+        if STATE.get("deferred_pass") and ((row["status"] == "timeout" and not _timed_out(full, ym))
+                                           or (row["status"] == "failed" and _fail_count(full, ym) >= 2)):
+            lost = ym   # final (dated note 16, or failed twice): the project's other months are not scanned (C-010)
         if row["status"] != "ok":
             last_sha = None   # the next month is scanned, never copied from a month that has no numbers (2026-11-28)
         done.add((full, ym))
