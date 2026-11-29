@@ -490,20 +490,32 @@ def run_project(p, done, limit, keep_clones):
             break
         if shutil.disk_usage("C:\\" if pr.IS_WIN else "/").free / 1e9 < pr.MIN_FREE_GB:
             sys.exit(f"STOP: under {pr.MIN_FREE_GB} GB free on the scan disk")
-        pr.wait_for_memory()
-        try:
-            row = scan_snapshot(full, role, path, ym, sha, cdate)
-        except Exception as e:
-            # e.g. the SonarQube API not answering: record the month as failed (retried once) instead of crashing
-            row = {"repo": full, "role": role, "month": ym, "commit": sha[:10], "commit_date": cdate, "status": "failed",
-                   "note": f"error: {type(e).__name__}: {str(e)[:200]}"}
+        tries = 0
+        while True:
+            pr.wait_for_memory()
+            try:
+                row = scan_snapshot(full, role, path, ym, sha, cdate)
+            except Exception as e:
+                # e.g. the SonarQube API not answering: record the month as failed (retried once) instead of crashing
+                row = {"repo": full, "role": role, "month": ym, "commit": sha[:10], "commit_date": cdate,
+                       "status": "failed", "note": f"error: {type(e).__name__}: {str(e)[:200]}"}
+            append(row)
+            tries += 1
+            print(f"    {full} {ym}: {row['status']} in {row.get('total_s', '?')}s, ncloc {row.get('ncloc', '')} {row.get('note', '')[:100]}",
+                  flush=True)
+            # deferred pass: a month that timed out at 90 min for the first time is tried again right away, so that
+            # dated note 16 settles it now instead of after every other month of the project (2026-11-29). Only the
+            # order of tries changes; the rule (final after two 90-minute timeouts) is the same.
+            if (row["status"] == "timeout" and STATE.get("deferred_pass") and tries == 1 and _timed_out(full, ym)):
+                print(f"  {full} {ym}: first 90-minute timeout; trying this month again now", flush=True)
+                continue
+            break
+        if row["status"] == "timeout" and STATE.get("deferred_pass") and not _timed_out(full, ym):
+            lost = ym   # final under dated note 16: the project's other months are not scanned (C-010)
         if row["status"] != "ok":
             last_sha = None   # the next month is scanned, never copied from a month that has no numbers (2026-11-28)
-        append(row)
         done.add((full, ym))
         scanned += 1
-        print(f"    {full} {ym}: {row['status']} in {row.get('total_s', '?')}s, ncloc {row.get('ncloc', '')} {row.get('note', '')[:100]}",
-              flush=True)
         if row["status"] == "timeout" and not STATE.get("deferred_pass"):
             defer(full)
             print(f"  {full}: deferred to the end after a timeout", flush=True)
