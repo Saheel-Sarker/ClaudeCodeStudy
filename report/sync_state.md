@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-011 (2026-11-28)
+Last entry handled: C-012 (2026-11-29)
 Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
@@ -19,6 +19,7 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-009 | 4.2 scanning and retries; Threats: largest projects lost; 5.1 | not changed |
 | C-010 | 4.2 scanning and retries; 5.1 | not changed |
 | C-011 | 4.4 table row (full-scan rule) | not changed |
+| C-012 | outline frozen | TODOs added: scanning-retries and zero-not-missing sentence (Outcomes); sample counts (Sample) |
 
 ## Frozen on 2026-11-28
 The outline is frozen. New log entries now go into `report/report.tex` as red TODOs (markers only, never real

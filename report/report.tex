@@ -106,7 +106,7 @@ Following~\cite{he2026}, adopters are non-fork repositories with at least 10 sta
 Each adopter gets three matched repositories chosen by propensity score on GH Archive activity before adoption, with the same primary language, and that never had a \texttt{CLAUDE.md}. As in the original, they are not filtered for use of other AI tools. \todo{Verify before writing: the balance numbers come from an earlier matching run (243 adopters, including the latest window), so rerun on the final sample and say which sample they describe. The scoring-model AUC (0.59 in my notes, against 0.83 to 0.91 in the paper) is not in a results file; rerun to confirm.} Balance on the matching inputs is acceptable (mean standardized difference 0.059 before and 0.109 after matching, none of 57 inputs above 0.25).
 
 \paragraph{Outcomes}
-For each project I scan monthly snapshots from six months before to four months after the adoption month with SonarQube Community 25.4, the version used in the original study, and record commits, lines added, static analysis warnings, cognitive complexity and duplicated-lines density. The original scanned a fixed 20-month window; mine is shorter because scanning time was limited, so the overall effect averages the first months after adoption. SonarQube Community 25.4 does not analyse Rust, C, C++ and some other languages, and skips C\# (which needs a build step), so for about a third of projects the outcomes come mostly from side files. The original used the same tool and probably had the same gap. My main tests keep all projects, as the original did, and a check keeps only the analysed languages. \todo{Share of projects affected, by language.}
+For each project I scan monthly snapshots from six months before to four months after the adoption month with SonarQube Community 25.4, the version used in the original study, and record commits, lines added, static analysis warnings, cognitive complexity and duplicated-lines density. The original scanned a fixed 20-month window; mine is shorter because scanning time was limited, so the overall effect averages the first months after adoption. SonarQube Community 25.4 does not analyse Rust, C, C++ and some other languages, and skips C\# (which needs a build step), so for about a third of projects the outcomes come mostly from side files. The original used the same tool and probably had the same gap. My main tests keep all projects, as the original did, and a check keeps only the analysed languages. \todo{Share of projects affected, by language. Add one sentence: a scan that ran but found nothing to count is recorded as 0, not as missing (dated note 17); every month gets two tries, and a month that times out twice at 90 minutes is reported missing.}
 
 \subsection{Method}
 \label{sec:method}
@@ -148,7 +148,7 @@ Original replication package, 20-month window & Same SonarQube and metrics, own 
 \todo{Write after the scans finish; tables below are empty on purpose. No result has been computed yet.}
 
 \subsection{Sample}
-\todo{Final counts per window, failed or skipped scans.}
+\todo{Final counts per window, failed or skipped scans, projects left out because a month could not be scanned (failed twice or two 90-minute timeouts), and projects kept only because a scan with nothing to count is recorded as 0 (dated note 17).}
 
 \subsection{RQ1: Does the Cursor Pattern Hold?}
 \todo{Three verdicts (lines added, warnings, complexity); pre-trend result per outcome; a short look at adopters whose results diverge from the original (promised in the proposal).}
