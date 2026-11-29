@@ -127,7 +127,10 @@ month that can never be scanned gets its other months recorded `not_scanned` (C-
    run of the analysis (outputs not opened) to catch crashes on real data.
 3. After the 2026-12-01 23:59 cutoff: stop the scans; `C:/scan-data/venv-matching/Scripts/python.exe
    pipeline/run_all_analysis.py` (--test for planted data); results in results/analysis/summary.md. Before reading
-   results, a read-only review of build_panel.py and run_analysis.R against the rulesets. Then a change-log entry with
+   results, a read-only review of build_panel.py and run_analysis.R against the rulesets. To consider (suggested
+   2026-11-29 after dated note 17): have that review also check the data itself, i.e. every blank or 0 field in
+   panel_monthly.csv against the rulesets (what it means, and whether the rules treat it right), and count projects
+   with the analysis script's own rule, not by scan status. Then a change-log entry with
    the final sample counts (incl. projects lost to unscannable months, share of W3 extras scanned).
 4. Author's to-dos: reply to the professor (draft in the 2026-11-27 session; ask page limit and AI-use policy); delete
    the Azure resource group; maybe email the authors about the month-encoding flaw.
