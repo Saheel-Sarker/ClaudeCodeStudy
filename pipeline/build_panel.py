@@ -10,6 +10,8 @@ Rules:
   - A month recorded as "skipped: same commit as the previous month" takes the previous scanned month's metrics.
   - A month recorded as "no commit yet" is dropped (the repository did not exist yet).
   - A failed or timed-out scan, or a month not scanned yet, leaves the scan metrics empty (counted in the log).
+  - A successful scan with a blank lines-of-code or complexity value (nothing SonarQube could count) gets 0 there
+    (dated note 17); the duplicated and comment percentages stay blank.
   - Commits, lines added, contributors, stars, issues: a month with no record is 0 (as in the authors' scripts).
   - age = days from the first GH Archive event (since 2024-01) to the end of the month, 0 before it.
   - sample: "main" = adopter from the original 800-page draw (RQ1, RQ2); "topup" = extra W1/W2 adopter; "w3extra" =
@@ -103,6 +105,7 @@ def main():
     first = cov.groupby("repo_name")["first_event"].min().to_dict()
 
     rows, n_drop_nocommit, n_missing_scan, no_git, no_cov = [], 0, 0, set(), set()
+    n_zero_filled = {"ncloc": 0, "cognitive_complexity": 0}
     for _, p in proj.iterrows():
         full = p.full_name
         if full not in git_repos:
@@ -115,6 +118,11 @@ def main():
             vals = None
             if s is not None and s.status == "ok":
                 vals = {m: s._asdict()[m] for m in METRICS}
+                # dated note 17: a scan that worked but found nothing to count leaves these blank; they are 0
+                for m in ("ncloc", "cognitive_complexity"):
+                    if vals[m] == "":
+                        vals[m] = "0"
+                        n_zero_filled[m] += 1
                 last = vals
             elif s is not None and s.status == "skipped" and "same commit" in s.note:
                 vals = last   # None when the month before failed, timed out or is missing (see below)
@@ -146,6 +154,8 @@ def main():
     df = pd.DataFrame(rows)
     say(f"panel rows: {len(df)}; dropped {n_drop_nocommit} months before the repository's first commit")
     say(f"rows without scan metrics (failed, timed out or not scanned yet): {n_missing_scan}")
+    say(f"successful scans with nothing to count, set to 0 (dated note 17): lines of code {n_zero_filled['ncloc']}, "
+        f"cognitive complexity {n_zero_filled['cognitive_complexity']}")
     say(f"projects without git stats yet: {len(no_git)}; without GH Archive covariates: {len(no_cov)}"
         + (f" ({', '.join(sorted(no_cov)[:5])})" if no_cov else ""))
     complete = df.groupby("repo_name")["ncloc"].apply(lambda s: (s != "").all())

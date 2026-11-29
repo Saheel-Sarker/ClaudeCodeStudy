@@ -119,3 +119,12 @@ C-010); months before a repository's first commit are dropped, as in an unbalanc
 Suggested sentence (changes table or methods): "I leave out any project with a month that could not be scanned; the
 original study keeps an unbalanced panel and does not report how failed scans were handled."
 Affects: section 4.4 "Changes from the proposal" or the methods, at the author's discretion (page limit).
+
+## C-012 · 2026-11-29 · dated note 17: a scan that found nothing to count is 0, not missing
+`prereg/addenda/2026-11-29_no_readable_code_is_zero.md`. SonarQube leaves "lines of code" blank when a scan works but
+finds no code it reads (mostly projects in languages it does not analyse, dated note 11), and leaves complexity blank
+when the code read has no functions (Docker, XML, CSS). These blanks were treated as failed scans, so the full-scan
+rule dropped the projects. Now they are 0; the duplicated and comment percentages stay blank at 0 lines. Code:
+`pipeline/build_panel.py`. The projects stay in the main tests; the readable-languages check leaves them out by language.
+Affects: methods (one sentence: "a scan that ran but found nothing to count is recorded as 0, not as missing"); the
+sample log (number of projects kept by this rule, final count after the scans).
