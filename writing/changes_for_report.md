@@ -128,3 +128,28 @@ rule dropped the projects. Now they are 0; the duplicated and comment percentage
 `pipeline/build_panel.py`. The projects stay in the main tests; the readable-languages check leaves them out by language.
 Affects: methods (one sentence: "a scan that ran but found nothing to count is recorded as 0, not as missing"); the
 sample log (number of projects kept by this rule, final count after the scans).
+
+## C-013 · 2026-11-30 · RQ2 quality rating: the method in one place (documentation only, no rule change)
+Written out so the RQ2 methods can be drafted from this file alone. Sources: `llm_rating/rubric.md` (rubric v1),
+`prereg/rq2_config_size.md` section 7 item 4, `prereg/addenda/2026-11-22_rq2_thirds_and_llm_label.md`; numbers in C-004
+and C-005.
+- What is rated: one question per instruction file (the CLAUDE.md plus any files it imports with `@`, read together):
+  does it give the AI quality instructions?
+  - Yes: at least one clear rule about code quality, e.g. run tests, lint or type checks before finishing, or the
+    project's coding conventions to follow ("follow pattern X", "reuse helper Y"). One clear rule is enough.
+  - Partly: thin or vague guidance ("write clean code"), check commands listed without saying to use them, tools only
+    named ("we use Jest"), or only a restriction ("never run formatting commands").
+  - No: only a project description, setup or build commands, architecture, or a pointer to another file.
+- Where the rules came from: settled from the author's second round of hand ratings, then frozen as rubric v1. A v2
+  was drafted and withdrawn the same day, never used (C-004).
+- Hand check: 50 files chosen at random, including some pointer-only files. The author rated them (round 3) and an
+  LLM rated them with the same rubric, each without seeing the other's ratings.
+- All adopters: every one of the 432 adopters' files was rated with rubric v1 by Claude Opus 5.5 in fresh Claude Code
+  sessions, about 50 files per batch, with no outcome data and no human ratings in the session. A script split the
+  batches, checked every file got exactly one rating, and joined them. The 50 hand-check files were rated again in
+  these batches, so all labels come from one procedure. Done before any outcome was estimated.
+- Use: Yes vs not-Yes (Partly and No together) is a check next to the main RQ2 test, which splits by instruction size.
+Suggested sentence: "The author and an LLM (Claude Opus 5.5) independently rated 50 randomly chosen files with a fixed
+rubric (does the file give quality instructions: Yes, Partly or No) and agreed on 80% of Yes vs not-Yes decisions;
+the LLM then rated all 432 adopters the same way."
+Affects: RQ2 methods; appendix (full rubric could be quoted from `llm_rating/rubric.md`).
