@@ -138,13 +138,22 @@ def git(path, *args, timeout=1800):
     return run(["git", "-c", "core.longpaths=true", *args], cwd=path, timeout=timeout)
 
 
+def rm_tree(path):
+    """Delete a folder, also when it holds paths over Windows' 260-character limit (the \\\\?\\ prefix lifts it; without
+    it shutil.rmtree fails with WinError 145 on deep test folders, as with dagster and PlayGround on 2026-11-30)."""
+    p = os.path.abspath(path)
+    if IS_WIN and not p.startswith("\\\\?\\"):
+        p = "\\\\?\\" + p
+    shutil.rmtree(p, onerror=lambda f, q, e: (os.chmod(q, 0o700), f(q)))
+
+
 def ensure_clone(r):
     path = os.path.join(CLONES, r["full_name"].replace("/", "__"))
     if os.path.isdir(os.path.join(path, ".git")) and git(path, "rev-parse", "--verify", "--quiet", "origin/HEAD").returncode != 0:
         # left half-done by a kill during an earlier clone: start again (2026-11-28 review; otherwise every month
         # would look like "no commit yet")
         print(f"  {r['full_name']}: earlier clone is incomplete; cloning again", flush=True)
-        shutil.rmtree(path, onerror=lambda f, p, e: (os.chmod(p, 0o700), f(p)))
+        rm_tree(path)
     if not os.path.isdir(os.path.join(path, ".git")):
         t0 = time.time()
         os.makedirs(CLONES, exist_ok=True)

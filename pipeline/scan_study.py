@@ -426,10 +426,7 @@ def clone_skipping_bad_names(path):
 
 
 def rmtree_force(path):
-    def onerror(func, p, exc):
-        os.chmod(p, stat.S_IWRITE)
-        func(p)
-    shutil.rmtree(path, onerror=onerror)
+    pr.rm_tree(path)   # handles paths over 260 characters (2026-11-30)
 
 
 def run_project(p, done, limit, keep_clones):
