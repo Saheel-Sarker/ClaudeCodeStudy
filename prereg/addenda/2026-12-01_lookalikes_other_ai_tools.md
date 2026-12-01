@@ -29,4 +29,8 @@ cost many more API calls, and a file present today is the clearest sign of use. 
 missed; the report says so.
 
 ## Changes after commit
-None.
+- 2026-12-01, same day, before any result: citation corrected. He et al. raise other AI tools in Section 3.5 and run
+  the check in Section 4.3 (Figure 4, row 3). Their check splits the adopters (Cursor and other tools vs Cursor only,
+  each with its own matched controls) and finds the other tools weaken the effect "only by a small margin". This note
+  checks the lookalikes instead: the same question from the other side. The report says so. The rule above is
+  unchanged.

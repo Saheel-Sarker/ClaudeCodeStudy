@@ -172,3 +172,6 @@ are reported; the main one uses every lookalike.
 Suggested sentence: "As in He et al., lookalikes were excluded only if they had ever used the studied tool; a check
 without lookalikes showing other AI coding tools' config files is reported alongside."
 Affects: methods (lookalike selection), results (check), limitations (tools removed before the check are missed).
+Correction (same day): He et al.'s check is in Section 4.3 (Figure 4, row 3) and splits the adopters (Cursor plus other
+tools vs Cursor only), finding the other tools weaken the effect only slightly. Ours checks the lookalikes instead;
+the report should say both ask the same question from different sides.
