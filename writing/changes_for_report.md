@@ -153,3 +153,11 @@ Suggested sentence: "The author and an LLM (Claude Opus 5.5) independently rated
 rubric (does the file give quality instructions: Yes, Partly or No) and agreed on 80% of Yes vs not-Yes decisions;
 the LLM then rated all 432 adopters the same way."
 Affects: RQ2 methods; appendix (full rubric could be quoted from `llm_rating/rubric.md`).
+
+## C-014 · 2026-12-01 · Two adopters left out: no GH Archive covariates (dated note 18)
+gpsaggese/helpers (W1) and u-gems/u-attributes (W3) have no GH Archive events under their names since 2024-01
+(likely an earlier rename), so they have no covariates and are left out of the panel and every test. Their
+lookalikes stay. Locked before any outcome was seen. He et al. do not say how they handled this case.
+Suggested sentence: "Two adopters with no GH Archive activity under their current names were excluded, since the
+model's covariates could not be computed for them (one each in W1 and W3)."
+Affects: sample counts in the methods; limitations (one line).
