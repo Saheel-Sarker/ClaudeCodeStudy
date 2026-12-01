@@ -161,3 +161,14 @@ lookalikes stay. Locked before any outcome was seen. He et al. do not say how th
 Suggested sentence: "Two adopters with no GH Archive activity under their current names were excluded, since the
 model's covariates could not be computed for them (one each in W1 and W3)."
 Affects: sample counts in the methods; limitations (one line).
+
+## C-015 · 2026-12-01 · Lookalike exclusion: what was actually done, plus a check (dated note 19)
+Lookalikes were excluded only if they ever had a CLAUDE.md, matching the paper's "never adopted Cursor" rule. The
+proposal's extra filter (other agent config files, Claude commit trailers) was not applied. Lookalikes may therefore
+use other AI tools, which would make the measured effect smaller rather than larger. As in He et al. (who kept such
+repositories and checked subsets), the main RQ1 tests are re-run without lookalikes whose default branch has another
+AI tool's config file (AGENTS.md, .cursorrules, Copilot instructions and similar; list in dated note 19). Both results
+are reported; the main one uses every lookalike.
+Suggested sentence: "As in He et al., lookalikes were excluded only if they had ever used the studied tool; a check
+without lookalikes showing other AI coding tools' config files is reported alongside."
+Affects: methods (lookalike selection), results (check), limitations (tools removed before the check are missed).
