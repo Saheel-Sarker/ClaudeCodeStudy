@@ -106,12 +106,17 @@ def main():
 
     rows, n_drop_nocommit, n_missing_scan, no_git, no_cov = [], 0, 0, set(), set()
     n_zero_filled = {"ncloc": 0, "cognitive_complexity": 0}
+    left_out_nocov = []
     for _, p in proj.iterrows():
         full = p.full_name
         if full not in git_repos:
             no_git.add(full)
         if full not in first:
             no_cov.add(full)
+            if p.role == "adopter":
+                # dated note 18: an adopter with no GH Archive covariates is left out (they would otherwise be 0 below)
+                left_out_nocov.append(full)
+                continue
         last = None
         for ym in months(p.start_month, p.end_month):
             s = scan_by.get((full, ym))
@@ -158,6 +163,8 @@ def main():
         f"cognitive complexity {n_zero_filled['cognitive_complexity']}")
     say(f"projects without git stats yet: {len(no_git)}; without GH Archive covariates: {len(no_cov)}"
         + (f" ({', '.join(sorted(no_cov)[:5])})" if no_cov else ""))
+    say(f"adopters left out, no GH Archive covariates (dated note 18): {len(left_out_nocov)}"
+        + (f" ({', '.join(sorted(left_out_nocov))})" if left_out_nocov else ""))
     complete = df.groupby("repo_name")["ncloc"].apply(lambda s: (s != "").all())
     say(f"projects with every month scanned: {int(complete.sum())} of {df.repo_name.nunique()}")
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
