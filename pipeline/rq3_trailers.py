@@ -32,7 +32,7 @@ def model_name(line):
 def main():
     win = {r["full_name"]: r["window"] for r in csv.DictReader(open(os.path.join(ca.INTERIM_DIR, "study_projects.csv"), encoding="utf-8"))
            if r["role"] == "adopter"}
-    stats = defaultdict(lambda: {"repos": 0, "commits": 0, "with_claude": 0, "models": Counter()})
+    stats = defaultdict(lambda: {"repos": 0, "with_list": 0, "commits": 0, "with_claude": 0, "models": Counter()})
     for path in glob.glob(os.path.join(ca.INTERIM_DIR, "study_claude_files", "*.json")):
         d = json.load(open(path, encoding="utf-8"))
         w = win.get(d["repo"])
@@ -40,6 +40,8 @@ def main():
             continue
         s = stats[w]
         s["repos"] += 1
+        if "commits_first_4_months" in d:
+            s["with_list"] += 1   # a file without the list must not count as zero commits (C-019)
         for c in d.get("commits_first_4_months", []):
             s["commits"] += 1
             names = {model_name(l) for l in c["co_authored_by"]} - {None}
@@ -50,13 +52,13 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "rq3_trailers.csv"), "w", newline="", encoding="utf-8") as f:
         wr = csv.writer(f)
-        wr.writerow(["window", "repos", "commits_first_4_months", "commits_with_claude_trailer", "share", "models_named"])
+        wr.writerow(["window", "repos", "repos_with_commit_list", "commits_first_4_months", "commits_with_claude_trailer", "share", "models_named"])
         for w in sorted(stats):
             s = stats[w]
             share = s["with_claude"] / s["commits"] if s["commits"] else 0
             top = "; ".join(f"{k} {v}" for k, v in s["models"].most_common(8))
-            wr.writerow([w, s["repos"], s["commits"], s["with_claude"], f"{share:.3f}", top])
-            print(f"{w}: {s['repos']} adopters, {s['commits']} commits, {s['with_claude']} with a Claude trailer ({share:.1%}); {top}")
+            wr.writerow([w, s["repos"], s["with_list"], s["commits"], s["with_claude"], f"{share:.3f}", top])
+            print(f"{w}: {s['repos']} adopters ({s['with_list']} with a commit list), {s['commits']} commits, {s['with_claude']} with a Claude trailer ({share:.1%}); {top}")
 
 
 if __name__ == "__main__":

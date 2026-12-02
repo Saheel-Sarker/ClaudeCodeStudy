@@ -211,3 +211,18 @@ and CSVs (see `results/README.md`). Headlines for the outline (verdict words exa
 - Checks (original sample, readable languages, without lookalikes using other AI tools, median split, LLM label) give
   the same RQ1 quality verdicts; the AI-tools check flagged 88 lookalikes used and dropped 4 adopters.
 Affects: results and discussion sections.
+
+## C-019 · 2026-12-02 · RQ3 trailer table fixed after the analysis run (description only; no verdict affected)
+Found after the run: only 20 of 432 adopter files held the first-4-months commit list (RQ2's API fetch created most
+files without it, and the scanner skips files that exist), so the trailer table showed W1 from 20 projects and W2/W3
+as 0. pipeline/fetch_trailers_api.py filled the lists from the GitHub API with the scanner's own date window (matched
+the scanner exactly on 5 projects tested, up to 2,678 commits); rq3_trailers.py now also reports how many adopters
+have a list. Only the trailer table was re-run. 1 adopter (SetuHQ/docs) is no longer on GitHub.
+New table (commits in the first 4 months after adoption with a Claude Co-Authored-By trailer):
+- W1: 7.9% of 19,934 commits (91 adopters); no model named in any trailer (older Claude Code wrote no model name).
+- W2: 13.7% of 51,234 (125); most named: Opus 4.6 4,298, Opus 4.5 1,169, Opus 4.7 396, Sonnet 4.6 392, Sonnet 4.5 212.
+- W3: 14.0% of 55,775 (215); most named: Opus 4.8 2,040, Fable 5 1,490, Opus 4.7 1,377, Opus 4.6 1,184, Opus 5 762.
+For the limitations (ruleset s10 already names this): follow-up straddles later releases. W2 adopters' most-named
+model is Opus 4.6, a W3-era model, and W3 adopters already used Claude 5 models within 4 months, so windows mark when a
+project adopted, not which model it used.
+Affects: RQ3 results (trailer table), limitations.
