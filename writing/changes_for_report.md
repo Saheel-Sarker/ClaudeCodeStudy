@@ -189,8 +189,9 @@ Affects: W3 sample count; timeline.
 Scans ended 2026-12-02 06:02 (cutoff, dated note 20). Counted with the analysis rule (adopter and at least one
 lookalike scanned in full), before any outcome was computed:
 - Adopters used: W1 89, W2 122, W3 143 (354 in all). W3 = 87 of 89 main-sample + 56 of 126 W3 extras.
-- Not used: W3 extras never reached before the cutoff 69; a failed or timed-out month 4 (W1 1, W2 2, W3 1 main ... see
-  panel summary); no lookalike scanned in full 1; no covariates 2 (dated note 18).
+- Not used (76): W3 extras never reached before the cutoff 69; a failed or timed-out month 5 (W1 1, W2 2, W3 2);
+  no lookalike scanned in full 1 (W3, plus any in W2: W2 has 123 fully scanned, 122 used); no covariates 2 (dated note 18,
+  counted before the panel).
 - Lookalikes: 343 adopters have all 3 scanned in full, 11 have 2, none has only 1.
 - Dated note 19 flags: 110 of 1,266 lookalikes have another AI tool's config file (AGENTS.md 87, Copilot instructions
   14, .cursor/rules 12, .cursorrules 3, .clinerules 2, GEMINI.md 1); 1 no longer on GitHub (not flagged). The analysis
