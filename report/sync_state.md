@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-013 (2026-12-01)
+Last entry handled: C-016 (2026-12-02)
 Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
@@ -21,6 +21,9 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-011 | 4.4 table row (full-scan rule) | not changed |
 | C-012 | outline frozen | TODOs added: scanning-retries and zero-not-missing sentence (Outcomes); sample counts (Sample) |
 | C-013 | outline frozen | TODO added: how the RQ2 quality rating was done (RQ2 method paragraph) |
+| C-014 | outline frozen | TODOs added: two adopters left out (Sample counts; Threats line) |
+| C-015 | outline frozen | TODOs added: lookalike rule and check, He et al. Section 4.3 contrast (Matched repositories); missed-tools limit (Threats) |
+| C-016 | outline frozen | TODOs added: stop date wrong for last window's extras (now 2 Dec 06:00); final extras count (Sample) |
 
 ## Frozen on 2026-11-28
 The outline is frozen. New log entries now go into `report/report.tex` as red TODOs (markers only, never real
