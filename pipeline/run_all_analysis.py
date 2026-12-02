@@ -36,7 +36,7 @@ def main():
         t = os.path.join("data", "test")
         run([PY, "pipeline/make_test_panel.py", t])
         run([RSCRIPT, r_script, f"{t}/panel_monthly.csv", f"{t}/out", f"{t}/rq2_sizes.csv", f"{t}/matches.csv",
-             f"{t}/rq2_llm_labels.csv", "results/cursor_months.csv", f"{t}/count_pass_summary.txt"])
+             f"{t}/rq2_llm_labels.csv", "results/cursor_months.csv", f"{t}/count_pass_summary.txt", f"{t}/lookalike_ai_tools.csv"])
         print(f"\nTest results: {t}/out/summary.md. Planted: warnings +0.25 (about +28%) for everyone; complexity +0.30 but "
               "0.15 lower for longer files and for W3; lines added +1.0 at month 0, +0.4 at month 1; a quarter of groups in Rust; "
               "3 adopters and 2 lookalikes with an unscanned month. Expected: RQ1 velocity holds, warnings and complexity hold; "
@@ -46,7 +46,8 @@ def main():
     run([PY, "pipeline/rq2_sizes.py"])
     run([PY, "pipeline/rq3_trailers.py"])
     run([RSCRIPT, r_script, "data/interim/panel_monthly.csv", "results/analysis", "data/interim/rq2_sizes.csv", "data/interim/matches.csv",
-         "data/interim/rq2_llm_labels.csv", "results/cursor_months.csv", "results/count_pass_summary_1900pages.txt"])
+         "data/interim/rq2_llm_labels.csv", "results/cursor_months.csv", "results/count_pass_summary_1900pages.txt",
+         "data/interim/lookalike_ai_tools.csv"])
     print("\nDone: results/analysis/summary.md")
 
 

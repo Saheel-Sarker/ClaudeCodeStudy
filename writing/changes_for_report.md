@@ -184,3 +184,16 @@ connection instead of skipping projects. The analysis starts about six hours lat
 Suggested sentence: not needed in the report beyond the final count of W3 extras scanned (see the later count entry);
 mention only if the timeline is described.
 Affects: W3 sample count; timeline.
+
+## C-017 · 2026-12-02 · Final sample, before the analysis run
+Scans ended 2026-12-02 06:02 (cutoff, dated note 20). Counted with the analysis rule (adopter and at least one
+lookalike scanned in full), before any outcome was computed:
+- Adopters used: W1 89, W2 122, W3 143 (354 in all). W3 = 87 of 89 main-sample + 56 of 126 W3 extras.
+- Not used: W3 extras never reached before the cutoff 69; a failed or timed-out month 4 (W1 1, W2 2, W3 1 main ... see
+  panel summary); no lookalike scanned in full 1; no covariates 2 (dated note 18).
+- Lookalikes: 343 adopters have all 3 scanned in full, 11 have 2, none has only 1.
+- Dated note 19 flags: 110 of 1,266 lookalikes have another AI tool's config file (AGENTS.md 87, Copilot instructions
+  14, .cursor/rules 12, .cursorrules 3, .clinerules 2, GEMINI.md 1); 1 no longer on GitHub (not flagged). The analysis
+  log gives the number among lookalikes used.
+- No fully scanned project lacks git stats or covariates (checked against the zero-filling in build_panel.py).
+Affects: methods (sample), results tables (n), limitations (W3 extras partly scanned, random order seed 834).

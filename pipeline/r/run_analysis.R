@@ -19,6 +19,7 @@ matches_path <- arg(4, "data/interim/matches.csv")
 labels_path  <- arg(5, "data/interim/rq2_llm_labels.csv")
 cursor_path  <- arg(6, "results/cursor_months.csv")
 count_path   <- arg(7, "results/count_pass_summary_1900pages.txt")
+ai_path      <- arg(8, "data/interim/lookalike_ai_tools.csv")   # dated note 19
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 md <- character()
@@ -81,7 +82,7 @@ lang_of <- setNames(mt$language, mt$adopter)
 adopter_info[, language := lang_of[repo]]
 adopter_info[, readable := language %in% READABLE]
 # a subset = some adopters plus their lookalikes (a lookalike shared with a dropped adopter stays if any kept adopter uses it)
-subset_of <- function(ads) P[repo_name_str %in% c(ads, ok_ctrl[adopter %in% ads, control])]
+subset_of <- function(ads, cc = ok_ctrl) P[repo_name_str %in% c(ads, cc[adopter %in% ads, control])]
 n_treated <- function(d) uniqueN(d[event > 0, repo_name])
 
 # ------------------------------------------------------------------------------------------------ estimation helpers
@@ -157,8 +158,8 @@ weights_for <- function(ads) {
   sh[, pop_share := pop[window] / sum(pop[c("W1", "W2", "W3")])][, w := pop_share / share]
   setNames(sh$w, sh$window)
 }
-rq1_run <- function(ads, weighted, check) {
-  d <- copy(subset_of(ads))
+rq1_run <- function(ads, weighted, check, cc = ok_ctrl) {
+  d <- copy(subset_of(ads, cc))
   wname <- NULL
   if (weighted) { wv <- weights_for(ads); win <- setNames(adopter_info$window, adopter_info$repo)
     d[, rq1_weight := ifelse(event > 0, wv[win[repo_name_str]], 1)]; wname <- "rq1_weight" }
@@ -213,9 +214,22 @@ add_check("Readable languages only", "RQ1", v_short(read1))
 say("", "- Check, original sample unweighted (", orig1$n_treated, " treated): ", v_short(orig1))
 say("- Check, readable languages only (", read1$n_treated, " treated): ", v_short(read1))
 
-out(rbind(main1$static, orig1$static, read1$static, fill = TRUE), "rq1_static.csv")
-out(rbind(main1$dynamic, orig1$dynamic, read1$dynamic), "rq1_dynamic.csv")
-out(rbind(main1$verdicts, orig1$verdicts, read1$verdicts), "rq1_verdicts.csv")
+# dated note 19: re-run without lookalikes whose default branch has another AI coding tool's config file
+noai1 <- NULL
+if (file.exists(ai_path)) {
+  flagged <- fread(ai_path)[flagged == 1, full_name]
+  cc_noai <- ok_ctrl[!control %in% flagged]
+  ads_noai <- intersect(ads_ok, unique(cc_noai$adopter))
+  logn("lookalikes flagged for other AI tools (dated note 19)", length(intersect(flagged, ctrl_ok)), "among lookalikes used")
+  logn("adopters left with no lookalike after removing them", length(ads_ok) - length(ads_noai), "out of this check only")
+  noai1 <- rq1_run(ads_noai, TRUE, "without lookalikes using other AI tools", cc_noai)
+  add_check("Without lookalikes using other AI tools", "RQ1", v_short(noai1))
+  say("- Check, without lookalikes using other AI tools (", noai1$n_treated, " treated): ", v_short(noai1))
+} else say("- Check without lookalikes using other AI tools not run: ", ai_path, " missing (pipeline/flag_lookalike_ai_tools.py builds it).")
+
+out(rbind(main1$static, orig1$static, read1$static, noai1$static, fill = TRUE), "rq1_static.csv")
+out(rbind(main1$dynamic, orig1$dynamic, read1$dynamic, noai1$dynamic), "rq1_dynamic.csv")
+out(rbind(main1$verdicts, orig1$verdicts, read1$verdicts, noai1$verdicts), "rq1_verdicts.csv")
 out(cmp, "rq1_vs_cursor.csv")
 out(months1, "rq1_months.csv")
 
