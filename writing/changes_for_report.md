@@ -175,3 +175,12 @@ Affects: methods (lookalike selection), results (check), limitations (tools remo
 Correction (same day): He et al.'s check is in Section 4.3 (Figure 4, row 3) and splits the adopters (Cursor plus other
 tools vs Cursor only), finding the other tools weaken the effect only slightly. Ours checks the lookalikes instead;
 the report should say both ask the same question from different sides.
+
+## C-016 · 2026-12-01 · W3 extras cutoff moved to Dec 2 06:00 after a network outage (dated note 20)
+The scanning computer lost its internet connection from about 15:00 to 20:44 on Dec 1; every clone failed and the
+scanner exited early. The cutoff moves from Dec 2 00:00 to 06:00 to give back the lost hours. Order and the
+full-scan rule are unchanged, so the extras scanned remain a random subset. The scanner now waits out a lost
+connection instead of skipping projects. The analysis starts about six hours later.
+Suggested sentence: not needed in the report beyond the final count of W3 extras scanned (see the later count entry);
+mention only if the timeline is described.
+Affects: W3 sample count; timeline.

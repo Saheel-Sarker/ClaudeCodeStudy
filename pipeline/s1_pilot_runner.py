@@ -158,8 +158,18 @@ def ensure_clone(r):
         t0 = time.time()
         os.makedirs(CLONES, exist_ok=True)
         # core.autocrlf=false keeps files exactly as committed (LF), as on the authors' Linux machine
-        p = run(["git", "-c", "core.longpaths=true", "clone", "--quiet", "--config", "core.autocrlf=false", "--config", "core.longpaths=true",
-                 r["url"], path], timeout=3600)
+        while True:
+            p = run(["git", "-c", "core.longpaths=true", "clone", "--quiet", "--config", "core.autocrlf=false", "--config", "core.longpaths=true",
+                     r["url"], path], timeout=3600)
+            # dated note 20: GitHub unreachable is a network failure, not a project failure; wait and try again
+            if p.returncode != 0 and any(s in p.stderr for s in ("Could not resolve host", "Failed to connect",
+                                                                    "Could not connect to server")):
+                print(f"  {r['full_name']}: GitHub unreachable; waiting 60s and retrying", flush=True)
+                if os.path.isdir(path):
+                    rm_tree(path)
+                time.sleep(60)
+                continue
+            break
         if p.returncode != 0:
             raise RuntimeError("clone failed: " + p.stderr[-300:])
         print(f"  cloned {r['full_name']} in {time.time() - t0:.0f}s")

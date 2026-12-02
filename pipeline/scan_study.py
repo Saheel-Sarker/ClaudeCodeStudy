@@ -602,7 +602,7 @@ def main():
     deferred_pass(projects[:cut])
     if cut < len(projects):
         # W3 extras stop at 2026-12-01 23:59 local time (dated note 6): projects not started by then are left unscanned
-        STATE["extras_deadline"] = datetime(2026, 12, 2, 0, 0)
+        STATE["extras_deadline"] = datetime(2026, 12, 2, 6, 0)   # dated note 20: moved from 00:00 after an outage
         print(f"\nW3 extras: {len(projects) - cut} project(s), until {STATE['extras_deadline']:%Y-%m-%d %H:%M}", flush=True)
         normal_pass(projects[cut:])
         deferred_pass(projects[cut:])
