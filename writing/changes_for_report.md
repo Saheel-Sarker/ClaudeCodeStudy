@@ -198,3 +198,16 @@ lookalike scanned in full), before any outcome was computed:
   log gives the number among lookalikes used.
 - No fully scanned project lacks git stats or covariates (checked against the zero-filling in build_panel.py).
 Affects: methods (sample), results tables (n), limitations (W3 extras partly scanned, random order seed 834).
+
+## C-018 · 2026-12-02 · The analysis run (once, as locked)
+`pipeline/run_all_analysis.py` ran on 2026-12-02 13:13 on the final sample (C-017). Results: `results/analysis/summary.md`
+and CSVs (see `results/README.md`). Headlines for the outline (verdict words exactly as the rules define them):
+- RQ1: warnings +24.7% and complexity +52.6%, both "holds" (persist at months 2 and 3); similar to Cursor (cannot be
+  told apart). Lines added +139% and commits +32%, both clearly higher than Cursor; velocity verdict "does not hold"
+  because the lines-added gain does NOT fade by months 2-3 (Cursor's did). Lines-added pre-trend: 2 of 5 early months
+  exclude zero (a caution to report).
+- RQ2: not supported (not clear); larger files are not linked to smaller quality costs.
+- RQ3: W3 vs W1 leans against (not clear); W2 has the largest effects. No clear trend over adoption month.
+- Checks (original sample, readable languages, without lookalikes using other AI tools, median split, LLM label) give
+  the same RQ1 quality verdicts; the AI-tools check flagged 88 lookalikes used and dropped 4 adopters.
+Affects: results and discussion sections.
