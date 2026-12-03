@@ -24,6 +24,42 @@
 \widowpenalty = 10000
 \displaywidowpenalty = 10000
 \usepackage{cleveref}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ccblue}{RGB}{0,114,178}
+\definecolor{cuorange}{RGB}{213,94,0}
+\pgfplotsset{
+  effectplot/.style={
+    tick label style={font=\scriptsize}, title style={font=\footnotesize, yshift=-4pt},
+    label style={font=\scriptsize}, ymajorgrids, grid style={gray!25},
+    extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major, major grid style={black!55}},
+    every axis plot/.append style={line width=0.6pt, mark size=1.4pt},
+  },
+  errbars/.style={error bars/.cd, y dir=both, y explicit, error bar style={line width=0.5pt}},
+  ccseries/.style={color=ccblue, mark=*, mark options={fill=ccblue}, errbars},
+  cuseries/.style={color=cuorange, mark=square*, mark options={fill=white}, errbars},
+  groupseries/.style={color=black, only marks, mark=*, errbars},
+}
+
+% BEGIN FIGDATA (written by report/make_figdata.py from results/analysis/; do not edit by hand)
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -6.12 1.06 11.07 9.98\\ -5.12 -4.21 9.62 8.74\\ -4.12 -7.50 7.80 7.19\\ -3.12 -3.77 8.60 7.89\\ -2.12 2.43 9.06 8.33\\ -0.12 73.50 19.45 17.49\\ 0.88 32.86 12.40 11.34\\ 1.88 26.97 11.95 10.92\\ 2.88 20.65 12.49 11.32\\}\figOneCommitsCC
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -5.88 -4.70 8.72 7.99\\ -4.88 -1.03 10.20 9.24\\ -3.88 -1.14 9.51 8.68\\ -2.88 0.55 10.61 9.60\\ -1.88 -7.00 9.21 8.38\\ 0.12 55.39 15.22 13.86\\ 1.12 13.66 12.49 11.25\\ 2.12 -6.04 10.57 9.50\\ 3.12 -7.32 9.97 9.00\\}\figOneCommitsCu
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -6.12 -13.12 28.40 21.40\\ -5.12 -19.62 26.21 19.77\\ -4.12 -37.26 16.71 13.19\\ -3.12 -23.64 22.67 17.48\\ -2.12 -5.23 29.50 22.49\\ -0.12 814.58 306.55 229.60\\ 0.88 116.63 63.32 49.00\\ 1.88 83.24 57.02 43.49\\ 2.88 49.41 47.49 36.04\\}\figOneLinesCC
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -5.88 -12.56 22.95 18.18\\ -4.88 -2.75 29.47 22.62\\ -3.88 5.05 32.11 24.59\\ -2.88 -14.44 23.43 18.39\\ -1.88 -15.55 22.83 17.97\\ 0.12 284.67 99.41 79.00\\ 1.12 50.55 44.40 34.29\\ 2.12 -3.40 30.55 23.21\\ 3.12 0.26 31.43 23.93\\}\figOneLinesCu
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -6.12 -10.66 9.69 8.74\\ -5.12 -8.13 8.61 7.87\\ -4.12 -6.66 7.86 7.25\\ -3.12 -4.28 6.08 5.72\\ -2.12 -0.84 4.62 4.42\\ -0.12 20.20 14.22 12.71\\ 0.88 24.87 15.24 13.59\\ 1.88 28.79 17.01 15.03\\ 2.88 25.88 18.64 16.24\\}\figOneWarningsCC
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -5.88 0.08 6.33 5.95\\ -4.88 4.26 7.46 6.97\\ -3.88 1.56 8.44 7.79\\ -2.88 1.20 8.92 8.19\\ -1.88 5.98 7.58 7.07\\ 0.12 27.98 11.93 10.91\\ 1.12 32.97 12.32 11.28\\ 2.12 34.83 14.44 13.05\\ 3.12 30.95 14.43 13.00\\}\figOneWarningsCu
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -6.12 -12.06 14.01 12.09\\ -5.12 -9.29 12.88 11.28\\ -4.12 -7.02 11.67 10.37\\ -3.12 -3.25 9.74 8.85\\ -2.12 0.37 8.95 8.22\\ -0.12 40.14 20.86 18.16\\ 0.88 54.46 25.57 21.94\\ 1.88 59.45 26.70 22.87\\ 2.88 55.69 28.52 24.10\\}\figOneComplexityCC
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -5.88 -5.07 6.04 5.68\\ -4.88 -0.94 7.32 6.82\\ -3.88 -4.97 8.35 7.68\\ -2.88 -2.42 8.51 7.82\\ -1.88 1.61 7.65 7.11\\ 0.12 39.05 12.48 11.45\\ 1.12 41.49 14.81 13.41\\ 2.12 45.44 16.88 15.12\\ 3.12 41.58 16.51 14.79\\}\figOneComplexityCu
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -6.12 0.39 6.48 6.09\\ -5.12 3.78 6.21 5.86\\ -4.12 2.82 4.86 4.64\\ -3.12 2.79 4.64 4.44\\ -2.12 -0.17 2.65 2.58\\ -0.12 -0.55 8.83 8.11\\ 0.88 0.97 9.62 8.79\\ 1.88 0.09 10.36 9.39\\ 2.88 -2.80 10.60 9.56\\}\figOneDuplicationCC
+\pgfplotstableread[row sep=\\]{x pct ep em\\ -5.88 -3.35 5.54 5.24\\ -4.88 -3.02 5.63 5.32\\ -3.88 -8.67 6.06 5.69\\ -2.88 -3.41 6.30 5.91\\ -1.88 -1.28 5.78 5.46\\ 0.12 5.92 7.98 7.42\\ 1.12 7.14 9.12 8.41\\ 2.12 9.41 10.23 9.36\\ 3.12 5.71 10.44 9.50\\}\figOneDuplicationCu
+\pgfplotstableread[row sep=\\]{x pct ep em\\ 1 15.99 19.68 16.83\\ 2 28.50 24.49 20.57\\ 3 34.19 37.92 29.56\\}\figTwoWarnings
+\pgfplotstableread[row sep=\\]{x pct ep em\\ 1 32.31 24.71 20.82\\ 2 64.89 49.80 38.25\\ 3 61.73 60.70 44.14\\}\figTwoComplexity
+\pgfplotstableread[row sep=\\]{x pct ep em\\ 1 53.47 54.75 40.36\\ 2 111.88 107.25 71.20\\ 3 117.03 158.13 91.48\\}\figTwoGolf
+\pgfplotstableread[row sep=\\]{x pct ep em\\ 1 14.15 26.01 21.18\\ 2 41.86 36.58 29.08\\ 3 13.77 19.65 16.76\\}\figThreeWarnings
+\pgfplotstableread[row sep=\\]{x pct ep em\\ 1 16.32 26.69 21.71\\ 2 87.41 68.82 50.33\\ 3 43.81 32.11 26.25\\}\figThreeComplexity
+\pgfplotstableread[row sep=\\]{x pct ep em\\ 1 32.78 65.72 43.96\\ 2 165.86 180.34 107.45\\ 3 63.61 64.26 46.14\\}\figThreeGolf
+% END FIGDATA
 
 \makeatletter
 \renewcommand{\paragraph}[1]{\noindent\textsf{#1}.}
@@ -160,7 +196,7 @@ The adopters used have 1,032 matched repositories: 343 adopters keep all three a
 After adoption, static analysis warnings rise by 24.7\% and cognitive complexity by 52.6\%. Both are still clearly above zero at months 2 and 3, so this part of the Cursor pattern holds. Neither can be told apart from Cursor's (+30.3\% and +41.6\%). Duplicated lines do not move.
 
 \paragraph{Speed}
-Commits rise by 32.3\% and lines added by 138.6\%, both clearly more than with Cursor (+2.6\% and +28.6\%). Month by month, lines added jump in the adoption month (about nine times the expected level, against about four times for Cursor) and then shrink: +117\% at month 1, +83\% at month 2, +49\% at month 3 and +42\% at month 4. Cursor's gain, re-estimated on the authors' data, is gone by month 2 ($-$3\%) and month 3 (+0.3\%). The velocity part of the pattern asks for a gain that is no longer clear by months 2 and 3. Claude Code's gain is still clearly above zero then, so this part does not hold: the gain fades, but more slowly than with Cursor.
+Commits rise by 32.3\% and lines added by 138.6\%, both clearly more than with Cursor (+2.6\% and +28.6\%). Month by month, lines added jump in the adoption month (about nine times the expected level, against about four times for Cursor) and then shrink (\Cref{fig:rq1}): +117\% at month 1, +83\% at month 2, +49\% at month 3 and +42\% at month 4. Cursor's gain, re-estimated on the authors' data, is gone by month 2 ($-$3\%) and month 3 (+0.3\%). The velocity part of the pattern asks for a gain that is no longer clear by months 2 and 3. Claude Code's gain is still clearly above zero then, so this part does not hold: the gain fades, but more slowly than with Cursor.
 
 \paragraph{The months before adoption}
 If adopters and their matched repositories were on the same path before adoption, the estimates for those months should be near zero. For lines added they are not: adopters wrote clearly less than expected four months before adoption ($-$37\%) and three months before ($-$24\%), and were back near zero by month $-$2. Part of the jump at adoption may therefore be a rebound from a quiet spell, so the +138.6\% is probably too high. Warnings drift up slowly toward adoption, from $-$11\% at month $-$6 to $-$1\% at month $-$2 (only month $-$6 is clearly below zero), so part of the +24.7\% may be a trend already under way. Commits and complexity show no such pattern. I test each early month on its own; the original used one combined test, which is not in its released code, and found no such problem.
@@ -187,27 +223,95 @@ Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & cannot be told 
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize ``Cannot be told apart'' means the gap between the two studies is smaller than their combined uncertainty. ``Pattern holds?'' applies the rules of Section~\ref{sec:method}; commits and duplication are described only. The two studies average different follow-up lengths, so Figure~1 is the like-for-like view.
+\footnotesize ``Cannot be told apart'' means the gap between the two studies is smaller than their combined uncertainty. ``Pattern holds?'' applies the rules of Section~\ref{sec:method}; commits and duplication are described only. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
 \end{table}
 
-\todo{Figure~1: five small graphs in two rows, speed on top (commits, lines added) and quality below (warnings, complexity, duplicated lines). Each shows Claude Code and Cursor re-estimated as two lines over months 0 to 3 with shaded 95\% bands, and months $-6$ to $-1$ faintly on the left. If space is tight, commits and duplicated lines move to an appendix.}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=5 by 1, horizontal sep=1.0cm},
+  width=4.15cm, height=3.9cm, effectplot,
+  xmin=-6.6, xmax=3.6, xtick={-6,-4,-2,0,2}, xlabel={Months from adoption},
+  extra x ticks={-0.5}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}},
+]
+\nextgroupplot[title={Commits}, ylabel={Change (\%)},
+  legend to name=figOneLegend, legend columns=2, legend style={font=\scriptsize, draw=none, column sep=8pt}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCC}; \addlegendentry{Claude Code}
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCu}; \addlegendentry{Cursor (re-estimated on the authors' data)}
+\nextgroupplot[title={Lines added}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCu};
+\nextgroupplot[title={Warnings}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneWarningsCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneWarningsCu};
+\nextgroupplot[title={Complexity}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneComplexityCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneComplexityCu};
+\nextgroupplot[title={Duplicated lines}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCu};
+\end{groupplot}
+\end{tikzpicture}\\[2pt]
+\ref{figOneLegend}
+\caption{Change after adoption, month by month, with 95\% ranges. Month 0 is the adoption month; the month before it (dashed line) is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
+\label{fig:rq1}
+\end{figure*}
 
 \subsection{RQ2: Instruction Size}
-Larger instruction files do not come with smaller quality costs. The three groups split at 78 and 143 lines and hold 121, 115 and 118 adopters. Against the small group, the large group has higher warnings and higher complexity, so the label is \emph{not supported}, tagged \emph{not clear}. ``Not clear'' means the data cannot rule out no difference at all; it does not show that larger files are worse either. Warnings rise by 16.0\%, 28.5\% and 34.2\% in the small, medium and large groups, and complexity by 32.3\%, 64.9\% and 61.7\%. Neither step, small to medium or medium to large, is a clear difference on either outcome or on the golf total.
+Larger instruction files do not come with smaller quality costs (\Cref{fig:rq2}). The three groups split at 78 and 143 lines and hold 121, 115 and 118 adopters. Against the small group, the large group has higher warnings and higher complexity, so the label is \emph{not supported}, tagged \emph{not clear}. ``Not clear'' means the data cannot rule out no difference at all; it does not show that larger files are worse either. Warnings rise by 16.0\%, 28.5\% and 34.2\% in the small, medium and large groups, and complexity by 32.3\%, 64.9\% and 61.7\%. Neither step, small to medium or medium to large, is a clear difference on either outcome or on the golf total.
 
 Size says little about the project itself: it barely tracks project size (rank correlation 0.08, where 0 is no relation and 1 is a perfect match). It does track what the file says: the share rated Yes for quality instructions rises from 52\% in the small group to 71\% and 86\%. The groups also differ in when they adopted. The large group is mostly W2 adopters (61 of 118) and the small group mostly W3 adopters (65 of 121), and W2 has the largest quality costs of the three windows (Section~\ref{sec:rq3}). Some of the large group's extra cost may therefore come from timing rather than size; this is a description, not a test.
 
 The checks mostly agree. The median split and the analysed-languages check give the same label. The language-model label points the other way: adopters whose file was rated Yes have lower warnings and lower complexity than the rest, and the golf total rises by 51\% for them against 183\% for the others. The label is \emph{supported}, but \emph{not clear}, because the rule asks for both outcomes to be clear. The golf-total gap alone is clear, which I note after seeing the results; the rule did not ask for it. Since neither the main test nor this check is clear, neither is a finding, but together they hint that what a file says may matter more than how long it is.
 
-\todo{Figure~2: three dot-and-whisker graphs (warnings, complexity, golf total), small, medium and large as dots with 95\% bars on the same y-axis, lower is better.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.3cm},
+  scale only axis, width=2.05cm, height=2.5cm, effectplot,
+  xmin=0.5, xmax=3.5, xtick={1,2,3}, xticklabels={S,M,L}, ymin=-20, ymax=290,
+  yticklabel style={font=\scriptsize},
+]
+\nextgroupplot[title={Warnings}, ylabel={Change (\%)}]
+\addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoWarnings};
+\nextgroupplot[title={Complexity}, yticklabels={}]
+\addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoComplexity};
+\nextgroupplot[title={Golf total}, yticklabels={}]
+\addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoGolf};
+\end{groupplot}
+\end{tikzpicture}
+\caption{RQ2: change after adoption for small (S), medium (M) and large (L) instruction files, split at 78 and 143 lines, with 95\% ranges. Lower is better. The golf total combines the warnings and complexity costs.}
+\label{fig:rq2}
+\end{figure}
 
 \subsection{RQ3: Model-Release Windows}
 \label{sec:rq3}
-Quality costs do not shrink for later adopters. Each window holds at least 50 adopters (89, 122 and 143), so none is merged. Against W1, W3 has about the same rise in warnings (+13.8\% against +14.2\%) but a larger rise in complexity (+43.8\% against +16.3\%) and a higher golf total, so the label is \emph{leans against}, tagged \emph{not clear}. The middle window stands out: W2 has the largest costs (warnings +41.9\%, complexity +87.4\%), and complexity rises clearly from W1 to W2 before levelling off. A trend check over seven groups of adoption months finds no clear trend in warnings, complexity or lines added. For speed, lines added are still clearly up at months 2 and 3 only in W2; in W1 and W3 the gain is clear at month 2 but not at month 3.
+Quality costs do not shrink for later adopters (\Cref{fig:rq3}). Each window holds at least 50 adopters (89, 122 and 143), so none is merged. Against W1, W3 has about the same rise in warnings (+13.8\% against +14.2\%) but a larger rise in complexity (+43.8\% against +16.3\%) and a higher golf total, so the label is \emph{leans against}, tagged \emph{not clear}. The middle window stands out: W2 has the largest costs (warnings +41.9\%, complexity +87.4\%), and complexity rises clearly from W1 to W2 before levelling off. A trend check over seven groups of adoption months finds no clear trend in warnings, complexity or lines added. For speed, lines added are still clearly up at months 2 and 3 only in W2; in W1 and W3 the gain is clear at month 2 but not at month 3.
 
 Windows mark when a project adopted, not which model it used. In the first four months after adoption, commits that Claude Code co-signed with a \texttt{Co-Authored-By} line make up 7.9\% of commits for W1 adopters, 13.7\% for W2 and 14.0\% for W3. W1 lines name no model, because older versions of Claude Code did not write one. The model W2 adopters name most is Opus~4.6, which opened W3, and W3 adopters already name newer models such as Opus~4.8, Fable~5 and Opus~5. Follow-up therefore runs into later releases, which blurs the line between windows.
 
-\todo{RQ3 figure: as Figure~2, with W1, W2 and W3 in place of small, medium and large.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.3cm},
+  scale only axis, width=2.05cm, height=2.5cm, effectplot,
+  xmin=0.5, xmax=3.5, xtick={1,2,3}, xticklabels={W1,W2,W3}, ymin=-20, ymax=360,
+  yticklabel style={font=\scriptsize},
+]
+\nextgroupplot[title={Warnings}, ylabel={Change (\%)}]
+\addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeWarnings};
+\nextgroupplot[title={Complexity}, yticklabels={}]
+\addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeComplexity};
+\nextgroupplot[title={Golf total}, yticklabels={}]
+\addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeGolf};
+\end{groupplot}
+\end{tikzpicture}
+\caption{RQ3: change after adoption per model-release window (W1 March to September 2025, W2 to early February 2026, W3 to June 2026), with 95\% ranges. Lower is better.}
+\label{fig:rq3}
+\end{figure}
 
 \subsection{Checks}
 Every check is one row of \Cref{tab:checks}; I discuss a check in the text only where it changes the story.
