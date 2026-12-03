@@ -237,3 +237,18 @@ Affects: RQ3 results (trailer table), limitations.
    -1% at month -2; only month -6 clearly below zero), so part of the +24.7% may be a trend already under way.
    Commits and complexity show no such pattern.
 Affects: RQ2 checks table, RQ1 results (caution), limitations.
+
+## C-021 · 2026-12-02 · Matching quality for the final sample (replaces the 243-adopter figures in the methods)
+pipeline/match_summary_final.py (reads only) recomputes balance for the 354 adopters and 1,032 lookalikes the analysis
+used, with the same formulas as pipeline/match_lookalikes.py. Output: results/match_summary_final.txt and
+results/match_balance_final.csv. The old results/match_summary.txt (243 adopters offered) stays as the record of the
+matching step itself.
+- Scoring model AUC 0.615 (paper 0.83-0.91). The model was fitted once on all 823 adopters and 180,000 candidates and
+  is not refitted; 0.59 in older notes was an earlier fit. A low AUC means adopters and other projects looked alike
+  before adoption, so the score separates them weakly.
+- Mean |standardized difference|: 0.091 before matching, 0.139 after; 0 of 57 covariates above 0.25 (largest 0.24,
+  total events). As in the earlier run, matching on the score did not tighten balance; the lookalikes are a little
+  quieter than the adopters (fewer events, comments and pull requests), all within the 0.25 limit.
+Suggested sentence: "The adopters' scoring model had an AUC of 0.62 (He et al.: 0.83-0.91); after matching, no
+covariate differed by more than 0.25 standard deviations (mean 0.14), though lookalikes were slightly less active."
+Affects: methods (matching), limitations (weak score; slightly less active lookalikes).
