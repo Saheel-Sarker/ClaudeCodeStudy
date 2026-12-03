@@ -26,7 +26,7 @@ Only change after the run: the RQ3 trailer table (description only, no verdict),
 | R1.1 | Replicate the paper on the Cursor data | DONE | see Record below |
 | R1.2 | DiD (Borusyak) on the full Claude Code panel | DONE 2026-12-02: warnings +24.7%, complexity +52.6% (both "holds", similar to Cursor); lines added +139%, commits +32% (both above Cursor); velocity "does not hold" (gain does not fade) | static + monthly effects for 5 outcomes |
 | R1.3 | Choose how to compare with the Cursor estimates | DRAFTED (prereg/rq1_comparison.md, not committed) | file committed before R1.2 results (REVIEW items confirmed 2026-11-18) |
-| R1.4 | Inspect adopters whose results diverge | TODO (needs R1.2) | cases examined and explained |
+| R1.4 | Inspect adopters whose results diverge | DROPPED 2026-12-02 (author): not done; listed as not done in the report's changes table | cases examined and explained |
 | R1.5 | Re-check: rerun R1.2 without lookalikes showing agent-use signs | DONE as dated note 19 (locked before results): 88 lookalikes flagged, 4 adopters dropped; same verdicts | reported beside the main result |
 
 ## RQ2: do repos with better agent config files degrade less?
@@ -34,7 +34,7 @@ Only change after the run: the RQ3 trailer table (description only, no verdict),
 |---|---|---|---|
 | R2.1 | Write the ruleset: feature thresholds, groups, decision rule | DRAFTED (prereg/rq2_config_size.md, not committed) | file committed (all judgment calls confirmed 2026-11-18) |
 | R2.2 | Extract features from each CLAUDE.md (needs adopter list only) | TODO (needs S3, R2.1) | one feature table, auto-generated files flagged |
-| R2.3 | Hand-code about 50 files to validate the features | TODO | agreement with automatic features reported |
+| R2.3 | Hand-code about 50 files to validate the features | DONE 2026-11-22: 80% agreement on Yes vs not-Yes, kappa 0.54 (C-004); in the report's appendix | agreement with automatic features reported |
 | R2.4 | DiD per group | DONE 2026-12-02: "not supported (not clear)"; LLM-label check "supported (not clear)" | effect on warnings and complexity per group |
 
 R2.1 starting draft (agreed 2026-11-18; now SUPERSEDED by prereg/rq2_config_size.md, which uses size groups):
@@ -105,20 +105,28 @@ Everything else follows the paper:
 Still to settle when the counting script is written: what counts as an adopter beyond "has a
 CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dropouts.
 
-## Where to start (2026-12-02)
-State: data work and the one analysis run are DONE. Scans ended 2026-12-02 06:02; final sample in C-017; results in
-results/analysis/summary.md (run 458475b, C-018). After the run, the RQ3 trailer table was fixed (C-019, no verdict
-changed). The change log for the report session (writing/changes_for_report.md) is complete up to C-020.
+## Where to start (2026-12-02, evening)
+State: data work and the one analysis run are DONE (scans ended 2026-12-02 06:02; final sample C-017; results in
+results/analysis/summary.md, run 458475b, C-018; trailer table fixed in C-019; final-sample matching quality C-021).
+The report is fully drafted in report/report.tex by the report session. It compiles on Overleaf to 7 pages with no
+TODOs: results for RQ1-RQ3, Figures 1-3 drawn in TeX (pgfplots; numbers copied from results/analysis/ by
+report/make_figdata.py), comparison, threats, abstract, conclusion and a rating appendix. C-001 to C-021 are all
+handled. The report session syncs Overleaf with hash-checked patches (it refuses if the Overleaf text was edited by
+hand since the last sync).
 Background jobs: the scanner and supervisor are finished. The memory watchdog (C:\scan-data\memory_watchdog.ps1)
 should be stopped if it is still running, and SonarQube can be shut down.
 Next:
-1. Report writing in the report session (due Dec 14, 7-8 pages). It reads C-014 to C-020.
-2. Optional, if time allows: R1.4 (look at the adopters whose results differ most). Anything done now counts as
-   added after seeing results and must be labelled that way.
-3. Author's to-dos: reply to the professor; delete the Azure resource group; check the C-013 details; maybe email
-   the authors about the month-encoding flaw.
+1. Author: read the full draft on Overleaf; list wording or content changes for the report session.
+2. Keep the length at 7-8 pages (now 7). New compiles take 4-7 s on the free Overleaf plan, so watch the time limit
+   if large content is added.
+3. Author's to-dos: reply to the professor; delete the Azure resource group; maybe email the authors about the
+   month-encoding flaw.
 
 ## Record
+- 2026-12-02, report decisions (author): R1.4 dropped (the changes table lists it as not done); a "what this means
+  for teams" paragraph added to the conclusion; no AI-use statement (the course says none is needed). Final-sample
+  matching quality (C-021): AUC 0.62, largest balance difference 0.24 (limit 0.25); replaces the 243-adopter figures.
+  The Windows-vs-Linux pilot difference (2026-11-21 entry below) is now a sentence in the report's threats.
 - 2026-11-21, Azure VM pilot (Linux, same SonarQube 25.4 and scanner 8.4): 10 finished projects rescanned, 5 identical,
   5 differ. Causes found: Windows (the laptop) analyses files in dot-folders (.github, .run) that Linux skips; two React
   rules (typescript:S6747, S6766) fire on Windows but not on Linux. The paper used Linux, so the laptop differs from the
