@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-020 (2026-12-02)
+Last entry handled: C-021 (2026-12-02)
 Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
@@ -25,9 +25,10 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-015 | outline frozen | TODOs added: lookalike rule and check, He et al. Section 4.3 contrast (Matched repositories); missed-tools limit (Threats) |
 | C-016 | outline frozen | TODOs added: stop date wrong for last window's extras (now 2 Dec 06:00); final extras count (Sample) |
 | C-017 | outline frozen | written into Data (sample parts, stop date, scan rules) and Results: Sample (author asked, step 1); C-014 to C-016 TODOs in Data resolved |
-| C-018 | outline frozen | to be written in Results (steps 2 and 3) |
-| C-019 | outline frozen | to be written in RQ3 results and Threats (steps 3 and 5) |
-| C-020 | outline frozen | to be written in the checks table, RQ1 caution and Threats (steps 2, 3 and 5) |
+| C-018 | outline frozen | written: Results (RQ1 to RQ3), Table 1, checks table, figures |
+| C-019 | outline frozen | written: RQ3 trailer numbers, Comparison and Threats |
+| C-020 | outline frozen | written: checks table, RQ1 months before adoption, Comparison and Threats |
+| C-021 | outline frozen | written: final-sample AUC and balance in Matched repositories and Threats (replaces the 243-adopter figures) |
 
 ## Writing the results (from 2026-12-02)
 The author asked me to write the report from the analysis run, one step at a time, each reviewed as a diff. Log entries
