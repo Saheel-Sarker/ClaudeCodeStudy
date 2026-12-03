@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-016 (2026-12-02)
+Last entry handled: C-020 (2026-12-02)
 Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
@@ -24,6 +24,14 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-014 | outline frozen | TODOs added: two adopters left out (Sample counts; Threats line) |
 | C-015 | outline frozen | TODOs added: lookalike rule and check, He et al. Section 4.3 contrast (Matched repositories); missed-tools limit (Threats) |
 | C-016 | outline frozen | TODOs added: stop date wrong for last window's extras (now 2 Dec 06:00); final extras count (Sample) |
+| C-017 | outline frozen | written into Data (sample parts, stop date, scan rules) and Results: Sample (author asked, step 1); C-014 to C-016 TODOs in Data resolved |
+| C-018 | outline frozen | to be written in Results (steps 2 and 3) |
+| C-019 | outline frozen | to be written in RQ3 results and Threats (steps 3 and 5) |
+| C-020 | outline frozen | to be written in the checks table, RQ1 caution and Threats (steps 2, 3 and 5) |
+
+## Writing the results (from 2026-12-02)
+The author asked me to write the report from the analysis run, one step at a time, each reviewed as a diff. Log entries
+from C-017 on are used directly in that writing instead of as TODO markers.
 
 ## Frozen on 2026-11-28
 The outline is frozen. New log entries now go into `report/report.tex` as red TODOs (markers only, never real
