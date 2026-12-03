@@ -154,26 +154,40 @@ Of the 432 adopters sampled, two have no GH Archive activity under their current
 The adopters used have 1,032 matched repositories: 343 adopters keep all three and 11 keep two. Of these matched repositories, 88 hold another AI tool's configuration file. For RQ1, the weights that undo the oversampling are 0.68 for W1, 0.63 for W2 and 1.52 for W3 adopters. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample.
 
 \subsection{RQ1: Does the Cursor Pattern Hold?}
-\todo{Three verdicts (lines added, warnings, complexity); pre-trend result per outcome; a short look at adopters whose results diverge from the original (promised in the proposal).}
+\Cref{tab:rq1} gives the overall effects. In short, the quality costs look like Cursor's, but the speed gain is larger and lasts longer.
+
+\paragraph{Quality}
+After adoption, static analysis warnings rise by 24.7\% and cognitive complexity by 52.6\%. Both are still clearly above zero at months 2 and 3, so this part of the Cursor pattern holds. Neither can be told apart from Cursor's (+30.3\% and +41.6\%). Duplicated lines do not move.
+
+\paragraph{Speed}
+Commits rise by 32.3\% and lines added by 138.6\%, both clearly more than with Cursor (+2.6\% and +28.6\%). Month by month, lines added jump in the adoption month (about nine times the expected level, against about four times for Cursor) and then shrink: +117\% at month 1, +83\% at month 2, +49\% at month 3 and +42\% at month 4. Cursor's gain, re-estimated on the authors' data, is gone by month 2 ($-$3\%) and month 3 (+0.3\%). The velocity part of the pattern asks for a gain that is no longer clear by months 2 and 3. Claude Code's gain is still clearly above zero then, so this part does not hold: the gain fades, but more slowly than with Cursor.
+
+\paragraph{The months before adoption}
+If adopters and their matched repositories were on the same path before adoption, the estimates for those months should be near zero. For lines added they are not: adopters wrote clearly less than expected four months before adoption ($-$37\%) and three months before ($-$24\%), and were back near zero by month $-$2. Part of the jump at adoption may therefore be a rebound from a quiet spell, so the +138.6\% is probably too high. Warnings drift up slowly toward adoption, from $-$11\% at month $-$6 to $-$1\% at month $-$2 (only month $-$6 is clearly below zero), so part of the +24.7\% may be a trend already under way. Commits and complexity show no such pattern. I test each early month on its own; the original used one combined test, which is not in its released code, and found no such problem.
+
+\paragraph{Checks}
+The verdicts barely change. Without the 88 matched repositories that use other AI tools (350 adopters left), warnings and complexity still hold, lines added still does not, and all three effects grow slightly (lines added +147\%, warnings +27\%, complexity +59\%). That is the direction expected if those tools had made the matched repositories more like the adopters. Keeping only projects in analysed languages (232 adopters) gives the same three verdicts. On the original sample without weights (147 adopters), warnings and complexity hold, and lines added is mixed: still clearly up at month 2 but not at month 3.
+
+\todo{The proposal promised a short look at adopters whose results diverge from the original; no analysis output covers it. Drop it (and say so in the changes table) or ask the design session for it.}
 
 \begin{table}[t]
 \centering
-\caption{Claude Code against Cursor, overall effect per outcome.}
+\caption{Claude Code against Cursor: overall change after adoption, in percent, with the 95\% range in brackets.}
 \label{tab:rq1}
-\small
-\begin{tabular}{@{}lcccc@{}}
+\footnotesize
+\begin{tabular}{@{}p{1.35cm}p{1.35cm}p{1.45cm}p{1.65cm}p{1.15cm}@{}}
 \toprule
 Outcome & Cursor (paper) & Claude Code & Gap & Pattern holds? \\
 \midrule
-Commits & +2.63\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & -- \\
-Lines added & +28.58\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
-Warnings & +30.26\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
-Duplication & +7.03\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & -- \\
-Complexity & +41.64\% & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
+Commits & +2.6 \newline [$-$6, 12] & +32.3 \newline [23, 42] & Claude Code higher & -- \\
+Lines added & +28.6 \newline [4, 58] & +138.6 \newline [96, 191] & Claude Code higher & does not hold \\
+Warnings & +30.3 \newline [18, 44] & +24.7 \newline [10, 41] & cannot be told apart & holds \\
+Duplication & +7.0 \newline [$-$2, 17] & $-$1.2 \newline [$-$10, 9] & cannot be told apart & -- \\
+Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & cannot be told apart & holds \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize Gap is ``differs'' or ``cannot be told apart''. The two studies average different follow-up lengths, so Figure~1 is the like-for-like view.
+\footnotesize ``Cannot be told apart'' means the gap between the two studies is smaller than their combined uncertainty. ``Pattern holds?'' applies the rules of Section~\ref{sec:method}; commits and duplication are described only. The two studies average different follow-up lengths, so Figure~1 is the like-for-like view.
 \end{table}
 
 \todo{Figure~1: five small graphs in two rows, speed on top (commits, lines added) and quality below (warnings, complexity, duplicated lines). Each shows Claude Code and Cursor re-estimated as two lines over months 0 to 3 with shaded 95\% bands, and months $-6$ to $-1$ faintly on the left. If space is tight, commits and duplicated lines move to an appendix.}
