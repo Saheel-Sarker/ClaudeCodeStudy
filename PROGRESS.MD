@@ -1,4 +1,4 @@
-# Progress (last updated 2026-11-28)
+# Progress (last updated 2026-12-02)
 
 Steps are grouped by research question. The SHARED block produces the data that all three RQs need.
 Old labels: "Phase 1" in commits and results/ = step R1.1 (Cursor replication). "Phase 3 enumeration"
@@ -13,21 +13,21 @@ pre-registration). "Locked" = committed before any result is looked at. "Dated n
 |---|---|---|---|
 | S1 | SonarQube pilot on 5 repos, time one scan | PILOT DONE 2026-11-19: 35 Docker scans and 47 native scans (the skipped snapshots were rerun natively), all ok; results in pipeline/s1_pilot_protocol.md. Two scanners at once were about 1.4 times faster than one. Older note: stopped 3 times by low memory, each time during the first scan (SonarQube server 3.0 GB + scanner 1.65 GB inside Docker). To resume: free memory first (reboot, nothing else open), then `docker start sonarqube`, then `python pipeline/s1_pilot_runner.py` (resumable). Projects: results/pilot_repos.txt. Count job also paused, 1,990 slices saved, resume with `python pipeline/count_adopters.py --stage count`. Plan in pipeline/s1_pilot_protocol.md | scan time per repo-month known |
 | S2 | Fix sample size and scan budget from the pilot | DECIDED 2026-11-19 by the author: about 150 adopters in W1-W3, each scanned from 6 months before to 4 months after its adoption month (11 monthly scans), lookalikes shared as in the paper; about 170 hours, run with 2 scanners at once. This replaces the earlier 100 h / 66 adopters figure (that assumed only 10 scans per project and no scanner overlap). The paper scanned every month of a fixed 20-month window for every project; ours is a stated deviation forced by the budget, and it means the overall effect averages only the first months after adoption. UPDATED 2026-11-20 (option A, chosen by the author before any scan): the count came out at 134 W1-W3 adopters with 700 pages, so the draw was extended to 800 pages (same seed) and gave 151. Matching found almost no shared lookalikes (443 distinct for 446 slots; the paper reused them), so W1-W3 is 594 projects, at most 6,534 scans, about 250 hours (unchanged months are skipped, so less). Kept all 151 adopters and 3 lookalikes each, as in the paper; W4 is then expected to be "not scanned: not enough time" under the W4 rule. Matching notes for the report: model AUC 0.59 (paper 0.83-0.91); balance mean difference 0.06 before and 0.11 after matching, none of 57 over 0.25, lookalikes slightly quieter (total events about 0.2) | numbers written down; fallback (smaller sample, RQ3 descriptive) decided |
-| S3 | Enumerate Claude Code adopters; match 1:3 controls | DONE 2026-11-20 for the main sample (151 W1-W3 adopters, 800 pages; results/count_pass_summary_800pages.txt, results/match_summary.txt). TOP-UP RUNNING (dated note prereg/addenda/2026-11-20_sample_topup_and_trend.md): pages extended to 1,500 (detached job, log C:\scan-data\count_topup.log) so W1 and W2 reach 50; then match the new adopters and append them to the scan list (top-up first, W3 extras last, only if time allows) | counts logged at every filter; cached, resumable |
-| S4 | Monthly scans, build the outcome panel | RUNNING since 2026-11-20 (pipeline/scan_study.py, detached, supervisor C:\scan-data\run_scans.ps1 restarts it; memory watchdog C:\scan-data\memory_watchdog.ps1). Real speed about 1.1 min per scan, about 5 projects an hour; main sample expected done about Nov 25-26, top-up about Nov 27-28; stop date Dec 5. The runner also saves git stats (commits, lines added, contributors), each adopter's CLAUDE.md at the adoption commit, and Co-Authored-By trailers. Panel: pipeline/build_panel.py (tested) | one panel table, row counts reconciled |
+| S3 | Enumerate Claude Code adopters; match 1:3 controls | DONE (main sample 2026-11-20, top-ups and W3 extras after; final counts in writing/changes_for_report.md C-017) | counts logged at every filter; cached, resumable |
+| S4 | Monthly scans, build the outcome panel | DONE 2026-12-02: scans ended 06:02 at the cutoff (dated note 20). Final sample 354 adopters (W1 89, W2 122, W3 143) and 1,032 lookalikes (C-017). Panel: data/interim/panel_monthly.csv, 17,869 rows | one panel table, row counts reconciled |
 
-Rulesets: all LOCKED and pushed (rq1, rq2, rq3, dated notes 1 to 5 in prereg/addenda/). R1.5 and R3.2 parked.
-No outcome has been computed yet. Do NOT run the analysis on real data until (a) the trend grouping is confirmed on the
-real adoption dates and (b) the RQ2 hand check round 2 is done.
+Rulesets: all LOCKED and pushed (rq1, rq2, rq3, dated notes 1 to 20 in prereg/addenda/). R3.2 parked.
+Analysis run ONCE on 2026-12-02 13:13 (commit 458475b): results/analysis/summary.md, headlines in C-018.
+Only change after the run: the RQ3 trailer table (description only, no verdict), C-019.
 
 ## RQ1: does the Cursor pattern hold for Claude Code?
 | ID | Step | Status | Done when |
 |---|---|---|---|
 | R1.1 | Replicate the paper on the Cursor data | DONE | see Record below |
-| R1.2 | DiD (Borusyak) on the full Claude Code panel | TODO (needs S4) | static + monthly effects for 5 outcomes |
+| R1.2 | DiD (Borusyak) on the full Claude Code panel | DONE 2026-12-02: warnings +24.7%, complexity +52.6% (both "holds", similar to Cursor); lines added +139%, commits +32% (both above Cursor); velocity "does not hold" (gain does not fade) | static + monthly effects for 5 outcomes |
 | R1.3 | Choose how to compare with the Cursor estimates | DRAFTED (prereg/rq1_comparison.md, not committed) | file committed before R1.2 results (REVIEW items confirmed 2026-11-18) |
 | R1.4 | Inspect adopters whose results diverge | TODO (needs R1.2) | cases examined and explained |
-| R1.5 | Re-check: rerun R1.2 without lookalikes showing agent-use signs | PARKED 2026-11-18 (optional bonus) | only if time allows. To count as locked in advance, commit the sign list before any outcome is computed; otherwise label it as added after seeing results |
+| R1.5 | Re-check: rerun R1.2 without lookalikes showing agent-use signs | DONE as dated note 19 (locked before results): 88 lookalikes flagged, 4 adopters dropped; same verdicts | reported beside the main result |
 
 ## RQ2: do repos with better agent config files degrade less?
 | ID | Step | Status | Done when |
@@ -35,7 +35,7 @@ real adoption dates and (b) the RQ2 hand check round 2 is done.
 | R2.1 | Write the ruleset: feature thresholds, groups, decision rule | DRAFTED (prereg/rq2_config_size.md, not committed) | file committed (all judgment calls confirmed 2026-11-18) |
 | R2.2 | Extract features from each CLAUDE.md (needs adopter list only) | TODO (needs S3, R2.1) | one feature table, auto-generated files flagged |
 | R2.3 | Hand-code about 50 files to validate the features | TODO | agreement with automatic features reported |
-| R2.4 | DiD per group | TODO (needs S4, R2.1) | effect on warnings and complexity per group |
+| R2.4 | DiD per group | DONE 2026-12-02: "not supported (not clear)"; LLM-label check "supported (not clear)" | effect on warnings and complexity per group |
 
 R2.1 starting draft (agreed 2026-11-18; now SUPERSEDED by prereg/rq2_config_size.md, which uses size groups):
 - Many CLAUDE.md files only point to AGENTS.md (for example the 10-byte text "@AGENTS.md"). Scoring the
@@ -56,8 +56,8 @@ R2.1 starting draft (agreed 2026-11-18; now SUPERSEDED by prereg/rq2_config_size
 | R3.1 | Write the ruleset for windows; Addendum 1 (dated note) sign-off | DONE | committed (585d618, a994ba1) |
 | R3.2 | Addendum 2: continuous-trend regression spec | PARKED 2026-11-18 (optional bonus; not in the proposal) | if done after outcomes, label it as added after seeing results and report it whatever it shows |
 | R3.3 | Addendum 3: W4 scan budget | DRAFTED and confirmed 2026-11-19 (prereg/addenda/2026-11-19_w4_budget.md); WAITING FOR THE AUTHOR'S COMMIT | committed before any outcome exists (the scan runner refuses to start until it is) |
-| R3.4 | Merge-rule check: at least 50 treated repos per window | TODO (needs S4) | window assignment fixed before per-window estimates |
-| R3.5 | DiD per window | TODO (needs R3.4) | prereg decision rules applied as written |
+| R3.4 | Merge-rule check: at least 50 treated repos per window | DONE: W1 89, W2 122, W3 143, no merging | window assignment fixed before per-window estimates |
+| R3.5 | DiD per window | DONE 2026-12-02: W3 vs W1 "leans against (not clear)"; W2 largest; no clear trend. Trailer table (C-019): windows overlap in the models used | prereg decision rules applied as written |
 
 R3.2 design, saved in case it is revived (my sketch, not agreed in detail): adoption-month cohorts from W1 to
 W3 only (W4 never pooled); one effect per cohort on warnings and on complexity (same static effect as RQ1);
@@ -105,35 +105,18 @@ Everything else follows the paper:
 Still to settle when the counting script is written: what counts as an adopter beyond "has a
 CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dropouts.
 
-## Where to start (2026-11-28)
-State: main sample and both W1/W2 top-ups scanned; now the deferred giants (90-min limit, one at a time), then the W3
-extras until the 2026-12-01 23:59 cutoff (dated note 6; extras will be only partly done, as planned). ONE analysis after
-Dec 1 on the shared sample. No outcome computed yet. Change log for the report session: writing/changes_for_report.md
-(C-001 to C-011).
-Background jobs (independent Windows processes, survive Claude Code restarts): C:\scan-data\run_scans.ps1 (supervisor,
-restarts pipeline/scan_study.py), C:\scan-data\memory_watchdog.ps1 (CLOSES Teams, Edge, Steam, Discord, Docker etc.
-every 2 min; stop it before a meeting), native SonarQube on 127.0.0.1:9000. After a reboot or sleep, start SonarQube
-(java -jar lib\sonarqube.jar in C:\scan-data\tools\sonarqube-25.4.0.105899), then both .ps1 scripts. Logs:
-C:\scan-data\scan_study.log, run_scans.log, memory_watchdog.log.
-Monitoring: a 6-hourly check-in cron in the active Claude session (session-only; re-create after moving sessions).
-Scanner rules added this week: two 90-minute timeouts make a month final (dated note 16); a project that already has a
-month that can never be scanned gets its other months recorded `not_scanned` (C-010); review fixes (commit b19041e).
-1. Dec 1 (scheduled in-session for 9:17 am; do it by hand if that session is gone): run
-   `C:/scan-data/venv-matching/Scripts/python.exe pipeline/covariates_direct_gharchive.py --dry-run`, then without
-   --dry-run. Adds GH Archive covariates for the 2 adopters missing from the matching tables (gpsaggese/helpers,
-   u-gems/u-attributes). About 205 GB read, free only after the Dec 1 free-tier reset (November's 1 TB is used); the
-   script refuses to run before Dec 1. Check both adopters then have covariates.
-2. Before the cutoff (no outcomes): final LLM-label mini round for adopters added after 2026-11-22; optional blind trial
-   run of the analysis (outputs not opened) to catch crashes on real data.
-3. After the 2026-12-01 23:59 cutoff: stop the scans; `C:/scan-data/venv-matching/Scripts/python.exe
-   pipeline/run_all_analysis.py` (--test for planted data); results in results/analysis/summary.md. Before reading
-   results, a read-only review of build_panel.py and run_analysis.R against the rulesets. To consider (suggested
-   2026-11-29 after dated note 17): have that review also check the data itself, i.e. every blank or 0 field in
-   panel_monthly.csv against the rulesets (what it means, and whether the rules treat it right), and count projects
-   with the analysis script's own rule, not by scan status. Then a change-log entry with
-   the final sample counts (incl. projects lost to unscannable months, share of W3 extras scanned).
-4. Author's to-dos: reply to the professor (draft in the 2026-11-27 session; ask page limit and AI-use policy); delete
-   the Azure resource group; maybe email the authors about the month-encoding flaw.
+## Where to start (2026-12-02)
+State: data work and the one analysis run are DONE. Scans ended 2026-12-02 06:02; final sample in C-017; results in
+results/analysis/summary.md (run 458475b, C-018). After the run, the RQ3 trailer table was fixed (C-019, no verdict
+changed). The change log for the report session (writing/changes_for_report.md) is complete up to C-020.
+Background jobs: the scanner and supervisor are finished. The memory watchdog (C:\scan-data\memory_watchdog.ps1)
+should be stopped if it is still running, and SonarQube can be shut down.
+Next:
+1. Report writing in the report session (due Dec 14, 7-8 pages). It reads C-014 to C-020.
+2. Optional, if time allows: R1.4 (look at the adopters whose results differ most). Anything done now counts as
+   added after seeing results and must be labelled that way.
+3. Author's to-dos: reply to the professor; delete the Azure resource group; check the C-013 details; maybe email
+   the authors about the month-encoding flaw.
 
 ## Record
 - 2026-11-21, Azure VM pilot (Linux, same SonarQube 25.4 and scanner 8.4): 10 finished projects rescanned, 5 identical,
