@@ -77,7 +77,7 @@
 \maketitle
 
 \begin{abstract}
-He et al.\ found that adopting the Cursor agent gave open-source projects a short-lived velocity gain but a lasting rise in static analysis warnings and code complexity. I replicate their difference-in-differences study on a newer population, GitHub repositories adopting Claude Code in 2025--26, and extend it in two ways: by relating outcomes to the size of a repository's agent instruction file, and by comparing adopters across model-release windows. I reproduce the original paper's main table exactly on its own data. \todo{Two or three sentences with the findings for RQ1--RQ3, and one limit. Write last.}
+He et al.\ found that adopting the Cursor agent gave open-source projects a short-lived velocity gain but a lasting rise in static analysis warnings and code complexity. I replicate their difference-in-differences study on a newer population, GitHub repositories adopting Claude Code in 2025--26, and extend it in two ways: by relating outcomes to the size of a repository's agent instruction file, and by comparing adopters across model-release windows. I reproduce the original paper's main table exactly on its own data. On 354 Claude Code adopters, the quality cost carries over: warnings rise by 24.7\% and complexity by 52.6\%, close to Cursor's, and both stay up through the follow-up. The speed gain is larger than Cursor's (lines added +139\%) and fades more slowly, though part of it is probably a rebound from a quiet spell before adoption. Neither larger instruction files nor later model-release windows come with clearly smaller costs. Follow-up is four months, and the model each repository used is not observed.
 \end{abstract}
 
 \section{Introduction}
@@ -106,7 +106,7 @@ The model used by each repository is not observed, so windows are a proxy and re
 \section{Related Work}
 \label{sec:related}
 Agarwal et al.~\cite{agarwal2026} apply the same difference-in-differences design to autonomous coding agents, defining adoption as a repository's first agent-generated pull request. They find persistent increases in warnings (about 18\%) and complexity (about 39\%), but do not isolate Claude Code or consider configuration files or model generations.
-Chatlatanagulchai et al.~\cite{chatlatanagulchai2025} analyze 253 \texttt{CLAUDE.md} files and find mostly build commands, implementation details and architecture notes, without linking them to outcomes. \todo{One sentence tying this to my hand check of 50 files; add the share of auto-generated files only once it is confirmed.}
+Chatlatanagulchai et al.~\cite{chatlatanagulchai2025} analyze 253 \texttt{CLAUDE.md} files and find mostly build commands, implementation details and architecture notes, without linking them to outcomes. My adopters' files look similar: 54\% start with the opening line that Claude Code's \texttt{/init} command writes, and a language model rated 70\% as giving at least one clear rule about code quality. RQ2 links such files to outcomes.
 
 \section{Approach}
 \label{sec:approach}
@@ -365,7 +365,9 @@ The sample is smaller than the original (354 against 806 adopters), and two adop
 
 \section{Conclusion}
 \label{sec:conclusion}
-\todo{One sentence per research question, then future work: rerun once adopters of the newest models have enough follow-up. The proposal's stretch goal, a panel GMM velocity-debt analysis, was not done.}
+I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest.
+
+Three steps would sharpen these answers. First, rerun the study once adopters of the newest models have enough follow-up, and follow all adopters for longer than four months. Second, test what a configuration file says, not how long it is, as the main measure for RQ2. Third, separate the agent's own commits from the team's using commit trailers. The proposal's stretch goal, a panel analysis of how velocity and quality debt affect each other over time, was not done.
 
 \section*{AI-use statement}
 \todo{Fill in or remove once the course policy is checked.}
