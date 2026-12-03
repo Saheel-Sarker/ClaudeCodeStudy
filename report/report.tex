@@ -116,7 +116,7 @@ All questions use the same difference-in-differences setup: adopters are compare
 The velocity gain ``holds'' if lines added rise at months 0 and 1 and the effect is no longer significant at months 2 and 3. Warnings and complexity ``hold'' if the overall effect is positive with a confidence interval excluding zero and the monthly effects stay above zero at months 2 and 3. Intermediate cases are labeled ``mixed'', and a null result is ``not shown''. For each outcome I also say whether Claude Code and Cursor ``differ'' or ``cannot be told apart'', noting that the two studies average different follow-up lengths, and I report a pre-trend check. For a like-for-like view I re-estimate Cursor's months 0 to 3 from the authors' data and plot them next to mine.
 
 \paragraph{RQ2}
-I score each repository by the number of lines of its \texttt{CLAUDE.md} plus any file it imports with \texttt{@}, one level deep, as of the adoption commit, and split adopters into three equal groups (small, medium, large). Files that only point to another file are counted separately. The test compares large with small on warnings, complexity and a combined ``golf total'', $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. Each result gets one of four labels (supported, leans supported, leans against, not supported) and is tagged clear or not clear. A result that points both ways is called ``mixed'' (not a tie), and the golf total says which way it leans. A split at the median is reported as a check. A language model also rates every adopter's file Yes, Partly or No for whether it gives quality instructions, using a written rubric, and the Yes versus not-Yes split is a second check. To see how far size stands for ``sophisticated'', and how far the rating can be trusted, I hand-rated 50 files. My ratings and the model's agree on Yes versus not-Yes for 80\% of the files (kappa 0.54, where 0 is chance and 1 is perfect agreement; 95\% range 0.29 to 0.77). The share rated Yes rises with size: 52\%, 70\% and 85\% in the small, medium and large groups. \todo{Replace the three shares with the final values from the analysis run (they are labels, not outcomes); late adopters get a final labelling round before the cutoff. Full hand-check numbers go in an appendix.} \todo{C-013: say in words how the rating was done. The model is Claude Opus 5.5; the question is whether the file gives quality instructions (Yes: at least one clear rule; Partly: vague or tools only; No: description or setup only); the 50 hand-check files were drawn at random and rated by me and by the model without seeing each other's ratings; then all 432 files were rated in fresh sessions, about 50 per batch, before any outcome was estimated, and the 50 were re-rated there so one procedure made all labels. Consider quoting the rubric (\texttt{llm\_rating/rubric.md}) in the appendix.}
+I score each repository by the number of lines of its \texttt{CLAUDE.md} plus any file it imports with \texttt{@}, one level deep, as of the adoption commit, and split adopters into three equal groups (small, medium, large). Files that only point to another file are counted separately. The test compares large with small on warnings, complexity and a combined ``golf total'', $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. Each result gets one of four labels (supported, leans supported, leans against, not supported) and is tagged clear or not clear. A result that points both ways is called ``mixed'' (not a tie), and the golf total says which way it leans. A split at the median is reported as a check. A language model also rates every adopter's file Yes, Partly or No for whether it gives quality instructions, using a written rubric, and the Yes versus not-Yes split is a second check. To see how far size stands for ``sophisticated'', and how far the rating can be trusted, I hand-rated 50 files. My ratings and the model's agree on Yes versus not-Yes for 80\% of the files (kappa 0.54, where 0 is chance and 1 is perfect agreement; 95\% range 0.29 to 0.77). \todo{Full hand-check numbers go in an appendix.} \todo{C-013: say in words how the rating was done. The model is Claude Opus 5.5; the question is whether the file gives quality instructions (Yes: at least one clear rule; Partly: vague or tools only; No: description or setup only); the 50 hand-check files were drawn at random and rated by me and by the model without seeing each other's ratings; then all 432 files were rated in fresh sessions, about 50 per batch, before any outcome was estimated, and the 50 were re-rated there so one procedure made all labels. Consider quoting the rubric (\texttt{llm\_rating/rubric.md}) in the appendix.}
 
 \paragraph{RQ3}
 Adoption dates fall into windows set by two model releases whose dates I fixed in advance: Sonnet~4.5 (2025-09-29) and Opus~4.6 (2026-02-05). The three windows are March to September 2025, then to early February 2026, then to June 2026. A window with fewer than 50 treated repositories is merged with its neighbor. I compare the latest window (W3) with the first (W1) using the same four labels and the golf total, and I check for each window whether lines added are still clearly up at months 2 and 3. A trend check across windows is reported as a check.
@@ -193,31 +193,43 @@ Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & cannot be told 
 \todo{Figure~1: five small graphs in two rows, speed on top (commits, lines added) and quality below (warnings, complexity, duplicated lines). Each shows Claude Code and Cursor re-estimated as two lines over months 0 to 3 with shaded 95\% bands, and months $-6$ to $-1$ faintly on the left. If space is tight, commits and duplicated lines move to an appendix.}
 
 \subsection{RQ2: Instruction Size}
-\todo{Label and tag for large against small on warnings, complexity and golf total; if mixed, say ``mixed'' and which way the golf total leans. Figure~2: three dot-and-whisker graphs (warnings, complexity, golf total), small, medium and large as dots with 95\% bars on the same y-axis, lower is better. How closely instruction size tracks project size; the share rated ``Yes'' above and below the median size. Optional: a box plot of instruction-file sizes per group.}
+Larger instruction files do not come with smaller quality costs. The three groups split at 78 and 143 lines and hold 121, 115 and 118 adopters. Against the small group, the large group has higher warnings and higher complexity, so the label is \emph{not supported}, tagged \emph{not clear}. ``Not clear'' means the data cannot rule out no difference at all; it does not show that larger files are worse either. Warnings rise by 16.0\%, 28.5\% and 34.2\% in the small, medium and large groups, and complexity by 32.3\%, 64.9\% and 61.7\%. Neither step, small to medium or medium to large, is a clear difference on either outcome or on the golf total.
+
+Size says little about the project itself: it barely tracks project size (rank correlation 0.08, where 0 is no relation and 1 is a perfect match). It does track what the file says: the share rated Yes for quality instructions rises from 52\% in the small group to 71\% and 86\%. The groups also differ in when they adopted. The large group is mostly W2 adopters (61 of 118) and the small group mostly W3 adopters (65 of 121), and W2 has the largest quality costs of the three windows (Section~\ref{sec:rq3}). Some of the large group's extra cost may therefore come from timing rather than size; this is a description, not a test.
+
+The checks mostly agree. The median split and the analysed-languages check give the same label. The language-model label points the other way: adopters whose file was rated Yes have lower warnings and lower complexity than the rest, and the golf total rises by 51\% for them against 183\% for the others. The label is \emph{supported}, but \emph{not clear}, because the rule asks for both outcomes to be clear. The golf-total gap alone is clear, which I note after seeing the results; the rule did not ask for it. Since neither the main test nor this check is clear, neither is a finding, but together they hint that what a file says may matter more than how long it is.
+
+\todo{Figure~2: three dot-and-whisker graphs (warnings, complexity, golf total), small, medium and large as dots with 95\% bars on the same y-axis, lower is better.}
 
 \subsection{RQ3: Model-Release Windows}
-\todo{Adopters per window (merge rule); a figure in the style of Figure~2 with W1, W2 and W3 in place of small, medium and large; W3 against W1 label and tag on warnings, complexity and golf total; per window, whether lines added are still up at months 2 and 3; windows show which models existed, not which were used.}
+\label{sec:rq3}
+Quality costs do not shrink for later adopters. Each window holds at least 50 adopters (89, 122 and 143), so none is merged. Against W1, W3 has about the same rise in warnings (+13.8\% against +14.2\%) but a larger rise in complexity (+43.8\% against +16.3\%) and a higher golf total, so the label is \emph{leans against}, tagged \emph{not clear}. The middle window stands out: W2 has the largest costs (warnings +41.9\%, complexity +87.4\%), and complexity rises clearly from W1 to W2 before levelling off. A trend check over seven groups of adoption months finds no clear trend in warnings, complexity or lines added. For speed, lines added are still clearly up at months 2 and 3 only in W2; in W1 and W3 the gain is clear at month 2 but not at month 3.
+
+Windows mark when a project adopted, not which model it used. In the first four months after adoption, commits that Claude Code co-signed with a \texttt{Co-Authored-By} line make up 7.9\% of commits for W1 adopters, 13.7\% for W2 and 14.0\% for W3. W1 lines name no model, because older versions of Claude Code did not write one. The model W2 adopters name most is Opus~4.6, which opened W3, and W3 adopters already name newer models such as Opus~4.8, Fable~5 and Opus~5. Follow-up therefore runs into later releases, which blurs the line between windows.
+
+\todo{RQ3 figure: as Figure~2, with W1, W2 and W3 in place of small, medium and large.}
 
 \subsection{Checks}
 Every check is one row of \Cref{tab:checks}; I discuss a check in the text only where it changes the story.
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Checks, one row each. A cell gives the result of the check for that question; -- means not applicable.}
+\caption{Checks, one row each. A cell gives the result of the check for that question; -- means not applicable. The main results are lines added \emph{does not hold}, warnings and complexity \emph{hold} (RQ1); \emph{not supported, not clear} (RQ2); \emph{leans against, not clear} (RQ3).}
 \label{tab:checks}
-\small
-\begin{tabular}{@{}lccc@{}}
+\footnotesize
+\begin{tabular}{@{}p{4.2cm}p{4.0cm}p{3.8cm}p{4.4cm}@{}}
 \toprule
-Check & RQ1 & RQ2 & RQ3 \\
+Check (adopters used) & RQ1 & RQ2 & RQ3 \\
 \midrule
-Analysed languages only & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
-Original sample, window weights & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
-Median split & -- & \textcolor{red}{TBD} & -- \\
-Language-model label & -- & \textcolor{red}{TBD} & -- \\
-Window mix of size groups & -- & \textcolor{red}{TBD} & -- \\
-Trend across windows & -- & -- & \textcolor{red}{TBD} \\
+Analysed languages only (232) & same three verdicts & not supported, not clear & leans against, not clear; gain lasts in no window \\
+Original sample, unweighted (147) & lines added mixed; warnings and complexity hold & description only (a group below 50) & windows merged (W2 below 50); trend check only \\
+Without matched repositories using other AI tools (350) & same three verdicts & -- & -- \\
+Median split & -- & not supported, not clear & -- \\
+Language-model label (Yes vs not Yes) & -- & supported, not clear & -- \\
+Window mix of size groups & -- & large mostly W2 (61 of 118), small mostly W3 (65 of 121) & -- \\
+Trend over adoption month (7 groups) & -- & -- & no clear trend in warnings, complexity or lines added \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section{Comparison of Results}
 \label{sec:comparison-results}
