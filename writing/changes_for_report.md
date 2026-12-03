@@ -226,3 +226,14 @@ For the limitations (ruleset s10 already names this): follow-up straddles later 
 model is Opus 4.6, a W3-era model, and W3 adopters already used Claude 5 models within 4 months, so windows mark when a
 project adopted, not which model it used.
 Affects: RQ3 results (trailer table), limitations.
+
+## C-020 · 2026-12-02 · Two details for the results and limits (from results already in C-018; nothing re-run)
+1. Correction to C-018: not every check matched the main verdict. In RQ2 the LLM-label check (files the LLM rated "Yes"
+   vs the rest) came out "supported (not clear)", while the main size test and the other checks say "not supported
+   (not clear)". Both are "not clear", so neither is a finding; the report should state the check as it came out.
+2. Months before adoption, RQ1 (rq1_dynamic.csv). Lines added dipped before adoption: -37% at month -4 and -24% at
+   month -3 (both clearly below zero), back near zero by month -2. Part of the jump at adoption may be a rebound from
+   a quiet spell, so the +139% is likely an overestimate. Warnings rose slowly toward adoption (-11% at month -6 to
+   -1% at month -2; only month -6 clearly below zero), so part of the +24.7% may be a trend already under way.
+   Commits and complexity show no such pattern.
+Affects: RQ2 checks table, RQ1 results (caution), limitations.
