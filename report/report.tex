@@ -19,7 +19,7 @@
 \usepackage[normalem]{ulem}
 \usepackage{booktabs}
 \pagenumbering{arabic}
-\pagestyle{empty}
+\pagestyle{plain}
 \clubpenalty = 10000
 \widowpenalty = 10000
 \displaywidowpenalty = 10000
@@ -180,6 +180,38 @@ A look at adopters whose results diverge & Not done & Time; the checks cover the
 \end{tabular}
 \end{table}
 
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.5cm},
+  scale only axis, width=4.6cm, height=2.9cm, effectplot,
+  xmin=-6.6, xmax=3.6, xtick={-6,-4,-2,0,2}, xlabel={Months from adoption},
+  extra x ticks={-0.5}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}},
+]
+\nextgroupplot[title={Commits}, ylabel={Change (\%)}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCu};
+\nextgroupplot[title={Lines added},
+  legend style={at={(1.25,0.5)}, anchor=west, font=\footnotesize, draw=none, row sep=4pt}, legend cell align=left]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCC}; \addlegendentry{Claude Code}
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCu}; \addlegendentry{Cursor (re-estimated on the authors' data)}
+\nextgroupplot[group/empty plot]
+\nextgroupplot[title={Warnings}, ylabel={Change (\%)}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneWarningsCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneWarningsCu};
+\nextgroupplot[title={Complexity}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneComplexityCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneComplexityCu};
+\nextgroupplot[title={Duplicated lines}]
+\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCC};
+\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCu};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Change after adoption, month by month, with 95\% ranges: speed on the top row, quality on the bottom row. Month 0 is the adoption month; the month before it (dashed line) is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
+\label{fig:rq1}
+\end{figure*}
+
 \section{Results}
 \label{sec:results}
 
@@ -222,38 +254,6 @@ Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & cannot be told 
 \\[2pt]
 \footnotesize ``Cannot be told apart'' means the gap between the two studies is smaller than their combined uncertainty. ``Pattern holds?'' applies the rules of Section~\ref{sec:method}; commits and duplication are described only. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
 \end{table}
-
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}
-\begin{groupplot}[
-  group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.5cm},
-  scale only axis, width=4.6cm, height=2.9cm, effectplot,
-  xmin=-6.6, xmax=3.6, xtick={-6,-4,-2,0,2}, xlabel={Months from adoption},
-  extra x ticks={-0.5}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}},
-]
-\nextgroupplot[title={Commits}, ylabel={Change (\%)}]
-\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCC};
-\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCu};
-\nextgroupplot[title={Lines added},
-  legend style={at={(1.25,0.5)}, anchor=west, font=\footnotesize, draw=none, row sep=4pt}, legend cell align=left]
-\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCC}; \addlegendentry{Claude Code}
-\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCu}; \addlegendentry{Cursor (re-estimated on the authors' data)}
-\nextgroupplot[group/empty plot]
-\nextgroupplot[title={Warnings}, ylabel={Change (\%)}]
-\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneWarningsCC};
-\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneWarningsCu};
-\nextgroupplot[title={Complexity}]
-\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneComplexityCC};
-\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneComplexityCu};
-\nextgroupplot[title={Duplicated lines}]
-\addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCC};
-\addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCu};
-\end{groupplot}
-\end{tikzpicture}
-\caption{Change after adoption, month by month, with 95\% ranges: speed on the top row, quality on the bottom row. Month 0 is the adoption month; the month before it (dashed line) is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
-\label{fig:rq1}
-\end{figure*}
 
 \subsection{RQ2: Instruction Size}
 Larger instruction files do not come with smaller quality costs (\Cref{fig:rq2}, top row). The three groups split at 78 and 143 lines and hold 121, 115 and 118 adopters. Against the small group, the large group has higher warnings and higher complexity, so the label is \emph{not supported}, tagged \emph{not clear}. ``Not clear'' means the data cannot rule out no difference at all; it does not show that larger files are worse either. Warnings rise by 16.0\%, 28.5\% and 34.2\% in the small, medium and large groups, and complexity by 32.3\%, 64.9\% and 61.7\%. Neither step, small to medium or medium to large, is a clear difference on either outcome or on the golf total.
