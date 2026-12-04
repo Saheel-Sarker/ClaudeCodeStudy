@@ -34,4 +34,8 @@ b. Tighter windows: keep adopters whose months 0-2 all fall inside their window'
 c. Per-size outcomes for the RQ2 size groups (small, medium, large) and the RQ3 windows (W1, W2, W3).
 
 ## Changes after writing
-(none yet)
+- 2026-12-04, after E2: the extreme E2 scores were mostly projects whose code size jumped or fell by at least 1.5
+  times between month -1 and month 3 (65% of the top and bottom 10%, against 26% of the rest), i.e. bulk additions or
+  deletions rather than ordinary coding. Added E5: re-run the RQ1 per-size outcomes (as C-022) without adopters with
+  such a jump (ratio of largest to smallest non-zero lines of code over months -1 to 3 of at least 1.5). Lookalikes
+  are kept. Run once.
