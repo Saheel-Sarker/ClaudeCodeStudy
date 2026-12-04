@@ -103,6 +103,25 @@ Reading:
 - So for ongoing coding projects there is no sign that code quality per line gets worse. The large effects in the
   full sample come largely from small, dormant or non-code projects.
 
+### E7. E1, E4a and E4c on the ongoing coding projects (E6's 169 adopters)
+Output: `e7/explore.md`, `e7/groups.csv`. Per line = per 1,000 lines of code. The light/heavy split is recomputed in
+this group (median of non-zero shares: 8%). Groups under 50 adopters are description only.
+
+| Check | Groups | Complexity per line | Warnings per line |
+|---|---|---|---|
+| E1 how much Claude wrote | none 69 / light 50 / heavy 49 | -0% / -3% / **+15% [+0.0, +32]** | +3% / -4% / +1% |
+| E4a model used | 4.5 or earlier 17 (description only) / 4.6 or later 48 | +33% / -0% | +12% / -7% |
+| E4c RQ3 windows | W1 52 / W2 55 / W3 62 | +6% / +5% / +2% | +5% / -3% / -2% |
+| E4c RQ2 size groups | small 58 / medium 55 / large 56 | +2% / +4% / +6% | +1% / +4% / -6% |
+
+Reading:
+- Windows: flat and alike. For ongoing projects, adopting in a newer window shows no difference.
+- Model used: projects mostly on 4.6 or later show no change per line; the 17 on 4.5 or earlier show +33%. The
+  only hint in the whole exploration that newer models do better, but 17 projects is too few to rely on.
+- How much Claude wrote: only the heavy group (Claude signed over 8% of commits) shows a rise in complexity per line,
+  right at the edge of clear (lower end 0.0). A hint that the cost, where there is one, comes with heavy agent use.
+- Instruction-file size: still nothing.
+
 ## For the report (one paragraph is enough)
 Suggested: "Exploratory analyses added after seeing the results suggest that the quality cost is mostly a cost of
 growth and of bursts: warnings rise in step with code size (for Cursor as well), complexity per line rises modestly,

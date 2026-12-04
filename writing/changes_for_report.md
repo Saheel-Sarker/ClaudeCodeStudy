@@ -308,3 +308,13 @@ and tables: results/exploration/EXPLORATION.md, section E6 and point 6.
 Reading: for ongoing coding projects, no sign that quality per line gets worse; the big full-sample effects come largely
 from small, dormant or non-code projects. Exploration only; main verdicts unchanged.
 Affects: exploration paragraph (this is probably its strongest point), limitations.
+
+## C-026 · 2026-12-04 · Exploration E7: E1, E4a, E4c on ongoing coding projects (ADDED AFTER SEEING RESULTS)
+Asked by the author. Same 169 adopters as E6. Table and reading: results/exploration/EXPLORATION.md, section E7.
+- RQ3 windows per line: W1, W2, W3 flat and alike (complexity +6%, +5%, +2%). Newer windows: no difference.
+- Model used: 4.6 or later (48) no change per line; 4.5 or earlier (17, description only) complexity +33%. Only hint
+  anywhere that newer models do better; too few projects to rely on.
+- Heavy Claude use (over 8% of commits signed, 49 adopters): complexity per line +15% [+0.0, +32], at the edge of clear;
+  none and light about 0. A hint that the cost, where there is one, comes with heavy agent use.
+- RQ2 size groups: nothing.
+Affects: exploration paragraph (one sentence each on models and heavy use, as hints), limitations (many slices tried).
