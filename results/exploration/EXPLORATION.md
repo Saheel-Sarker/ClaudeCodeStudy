@@ -31,6 +31,10 @@ Scripts: `pipeline/explore_adopters.py`, `pipeline/r/explore.R`, `pipeline/r/exp
    complexity per line goes W1 +2%, W2 +11%, W3 +19%, while warnings per line go +3%, -10%, -16%. No step is clear.
    Grouping by the model actually named in commits (E4a) shows no difference (both about +21%).
 
+6. **For ongoing coding projects, quality per line does not change** (E6). Keeping only active projects with real
+   code (169 of 354): warnings per line -1%, complexity per line +3%, neither clear; the speed boost fades by months
+   2-3, as with Cursor. The large effects come largely from small, dormant or non-code projects.
+
 ## Details
 
 ### E1. How much Claude wrote
@@ -75,6 +79,29 @@ RQ2 per line: still no sign that longer instruction files help.
 | Complexity per line | +4.4% [-1.6, +10.8] |
 
 Jump rate over months -1 to 3: adopters 36.2% (of 334 with values), lookalikes 10.5% (of 932).
+
+### E6. Ongoing coding projects only (asked by the author: leave out projects that use GitHub like a drive)
+Kept adopters judged before adoption: a programming language, at least 1,000 lines of code at month -1, and commits in
+at least 3 of the 6 months before. 169 of 354 kept (left out: not a code language 20; under 1,000 lines 85; inactive
+121; a project can fail several). Lookalikes not filtered. Main model, weighted.
+
+| Outcome | Effect | Months before adoption |
+|---|---|---|
+| Lines added | +71% [+28, +130]; month 0 +274%, month 1 +63%, months 2-3 +44% (not clear) | 1 of 5 off zero |
+| Warnings, total | +18% [+4, +33] | 4 of 5 off zero, rising |
+| Complexity, total | +24% [+6, +44] | 5 of 5 off zero, rising |
+| Project size | +19% [+2, +38] | 4 of 5 off zero, rising |
+| Warnings per line | -1% [-7, +5] | flat |
+| Complexity per line | +3% [-3, +9] | flat |
+
+Reading:
+- For ongoing projects, the speed boost looks like Cursor's: big in the first month, fading by months 2-3.
+- Totals were already rising before adoption (complexity from -32% at month -6 to -6% at month -2): these active
+  projects were growing faster than their lookalikes anyway, so the total effects after adoption are not trustworthy here.
+- Per line, nothing changes: warnings -1%, complexity +3%, both flat before and after.
+- Size jumps still happen more often than among lookalikes (32.5% against 12.5%).
+- So for ongoing coding projects there is no sign that code quality per line gets worse. The large effects in the
+  full sample come largely from small, dormant or non-code projects.
 
 ## For the report (one paragraph is enough)
 Suggested: "Exploratory analyses added after seeing the results suggest that the quality cost is mostly a cost of

@@ -296,3 +296,15 @@ commits nor what CLAUDE.md asks for separates the best projects from the worst. 
 W1 +2%, W2 +11%, W3 +19%, not clear; grouping by the model actually used shows no difference.
 Affects: a short exploration section or discussion paragraph; limitations (added after seeing results, several
 groupings tried, jump rule chosen after seeing outliers).
+
+## C-025 · 2026-12-04 · Exploration E6: ongoing coding projects only (ADDED AFTER SEEING RESULTS)
+Asked by the author. Kept adopters that, before adoption, had a programming language, at least 1,000 lines of code and
+commits in 3 of 6 months: 169 of 354 (left out: not a code language 20, under 1,000 lines 85, inactive 121). Details
+and tables: results/exploration/EXPLORATION.md, section E6 and point 6.
+- Lines added +71%: month 0 +274%, fading to +44% (not clear) by months 2-3, like Cursor's pattern.
+- Totals (warnings +18%, complexity +24%, size +19%) were already rising before adoption (4-5 of 5 early months off
+  zero), so they are not trustworthy for this group.
+- Per line: warnings -1% [-7, +5], complexity +3% [-3, +9], flat before and after.
+Reading: for ongoing coding projects, no sign that quality per line gets worse; the big full-sample effects come largely
+from small, dormant or non-code projects. Exploration only; main verdicts unchanged.
+Affects: exploration paragraph (this is probably its strongest point), limitations.
