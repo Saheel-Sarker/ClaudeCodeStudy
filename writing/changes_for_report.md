@@ -318,3 +318,15 @@ Asked by the author. Same 169 adopters as E6. Table and reading: results/explora
   none and light about 0. A hint that the cost, where there is one, comes with heavy agent use.
 - RQ2 size groups: nothing.
 Affects: exploration paragraph (one sentence each on models and heavy use, as hints), limitations (many slices tried).
+
+## C-027 · 2026-12-04 · Exploration: the one place to write from (ALL ADDED AFTER SEEING RESULTS)
+results/exploration/EXPLORATION.md is now the single source for every analysis run after the locked results (C-022 to
+C-026). Its top lists everything tried, the story in five points (strongest first), possible explanations (reasoning
+only), a "For the report" section with what the text must and must not say, a suggested paragraph, future work, and limits.
+Write from that file rather than from C-022 to C-026 one by one. Earlier suggested sentences in C-022 and C-024 are
+superseded by its paragraph (E6, ongoing coding projects, is now the lead point).
+How to present it: its own clearly titled section (for example "Exploratory analyses, added after seeing the results"),
+about one page at most, after the locked results. Locked verdicts, tables and the abstract's findings stay unchanged; a
+one-clause mention in the conclusion as "exploratory analyses suggest ..." is fine. Name the instructor's approval and
+dated note 21. Limitations: many slices tried, rules chosen after seeing results.
+Affects: new exploration section; discussion; limitations; future work; possibly the conclusion (one clause).

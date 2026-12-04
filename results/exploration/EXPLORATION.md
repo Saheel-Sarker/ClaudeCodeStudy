@@ -1,39 +1,58 @@
-# Exploration: why, and who differs (ADDED AFTER SEEING RESULTS)
+# Exploration: why, and who differs (ALL ADDED AFTER SEEING RESULTS)
 
-Written 2026-12-04. Plan: dated note 21 (`prereg/addenda/2026-12-04_exploration_plan.md`), committed before any of
-this ran; E5 was added to it, with its reason, before E5 ran. Each item ran once. The locked results
-(`results/analysis/summary.md`) remain the main results; nothing here changes a verdict. The course instructor approved
-going past the locked rules. Everything below is exploration: patterns worth testing, not proven causes.
+> **Read this first.** Everything in this file was planned and run AFTER the locked analysis (C-018) had been seen.
+> None of it is a locked test, none of it changes a verdict, and the locked results stay the main results.
+> The course instructor approved exploring past the locked rules. Each item was listed in dated note 21
+> (`prereg/addenda/2026-12-04_exploration_plan.md`) before it ran, and each ran once; items E5 to E7 were added to that
+> note as the exploration went on, each with its reason. Many slices were tried (list below), so any single "clear"
+> result here may be chance. Treat everything as leads for future work, not findings.
 
-Raw outputs: `explore.md`, `groups.csv`, `scores.csv`, `scores_step.csv`, `e5_no_jumps.md` (this folder) and
-`results/analysis_posthoc/` (per-size checks, C-022 and C-023).
-Scripts: `pipeline/explore_adopters.py`, `pipeline/r/explore.R`, `pipeline/r/explore_e5.R`,
-`pipeline/r/posthoc_per_size.R`, `pipeline/r/posthoc_per_size_cursor.R`.
+Written 2026-12-04 (design session). Change-log entries: C-022 to C-027.
+"Per line" means per 1,000 lines of code. "Clear" means the 95% range excludes zero.
 
-"Per line" below means per 1,000 lines of code. "Clear" means the 95% range excludes zero.
+## Everything we tried (in order)
+| ID | What | Projects | Entry |
+|---|---|---|---|
+| P1 | Per-line measures, main RQ1 model | all 354 | C-022 |
+| P2 | Same on the authors' Cursor data | Cursor panel | C-023 |
+| E1 | By share of Claude-signed commits | all 354 | C-024 |
+| E2 | One score per adopter | 264 of 354 | C-024 |
+| E3 | Best and worst 10 compared | 20 | C-024 |
+| E4a | By model named in commits | 140 with a model named | C-024 |
+| E4b | Tighter RQ3 windows | 170 | C-024 |
+| E4c | RQ2 size groups and RQ3 windows, per line | all 354 | C-024 |
+| E5 | Without adopters whose code size jumped | 234 | C-024 |
+| E6 | Ongoing coding projects only | 169 | C-025 |
+| E7 | E1, E4a, E4c on the ongoing projects | 169 | C-026 |
 
-## The main story in five points
+Scripts: `pipeline/r/posthoc_per_size.R`, `posthoc_per_size_cursor.R`, `explore.R`, `explore_e5.R`, `explore_e6.R`,
+`explore_e7.R`, `pipeline/explore_adopters.py`. Raw outputs: this folder and `results/analysis_posthoc/`.
 
-1. **Warnings mostly track code size** (C-022, C-023). Per line, warnings do not clearly change, for Claude Code (-8%)
-   or for Cursor (+2%). The paper's warnings finding is largely about projects getting bigger.
-2. **Complexity per line does rise**: +15% for Claude Code, +9% for Cursor, both clear. The tools cannot be told apart.
-3. **The rise is concentrated in projects whose code size jumped** (E5). A third of adopters (36%) had their code
-   grow or shrink by at least 1.5 times within months -1 to 3 of adoption; only 10.5% of lookalikes did over the same
-   months. Without those adopters, size (+6%), warnings per line (-3%) and complexity per line (+4%) show no clear change.
-   Reading: adoption often comes with a burst of bulk change (large new modules, rewrites, imported code or deletions),
-   and that burst carries most of the measured cost. Projects that kept a steady size show little change.
-   Caution: the jump itself is partly caused by adoption, so leaving those projects out is not a fair test of
-   "the effect without jumps"; it only shows where the effect sits.
-4. **How much Claude wrote does not clearly predict the cost** (E1, E2). Groups by share of Claude-signed commits
-   overlap; the per-project score barely correlates with the share (0.10). Trailers can be turned off, so the share is
-   a rough measure.
-5. **Newer windows look more tangled per line, not less** (E4b, E4c). With the blur reduced (tighter windows),
-   complexity per line goes W1 +2%, W2 +11%, W3 +19%, while warnings per line go +3%, -10%, -16%. No step is clear.
-   Grouping by the model actually named in commits (E4a) shows no difference (both about +21%).
+## The story in five points (strongest first)
+1. **For ongoing coding projects, quality per line does not change** (E6). Keeping only adopters that, before
+   adoption, had real code, a programming language and steady activity (169 of 354): warnings per line -1%,
+   complexity per line +3%, neither clear, flat before and after. Their speed boost is large in month 0 and fades by
+   months 2-3, as with Cursor. The large effects in the full sample come largely from small, dormant or non-code
+   projects. (Their totals were already rising before adoption, so totals are not used for this group.)
+2. **Warnings mostly track code size** (P1, P2), for Claude Code (-8% per line, not clear) and for Cursor (+2%, not
+   clear). The paper's warnings finding is largely about projects getting bigger.
+3. **Complexity per line rises in the full sample** (+15% Claude Code, +9% Cursor, both clear; the tools cannot be told
+   apart), but it sits mainly in projects whose code size jumped around adoption (E5: 36% of adopters against 10.5% of
+   lookalikes) and mostly vanishes for ongoing projects (E6).
+4. **Newer models do not look better, in any slice** (E4a, E4b, E4c, E7). The only hint the other way rests on 17
+   projects (E7). The windows overlap in the models actually used, and groups are small.
+5. **Instruction-file size and content do not separate good from bad outcomes** (E3, E4c, E7). Where a cost appears in
+   ongoing projects, it is with heavy agent use (E7: complexity per line +15%, at the edge of clear).
 
-6. **For ongoing coding projects, quality per line does not change** (E6). Keeping only active projects with real
-   code (169 of 354): warnings per line -1%, complexity per line +3%, neither clear; the speed boost fades by months
-   2-3, as with Cursor. The large effects come largely from small, dormant or non-code projects.
+## Possible explanations (reasoning only, not tested)
+- For ongoing projects there was no per-line cost to reduce, so better models or instructions had nothing to improve.
+- Static analysis measures style and structure; newer models mainly improved at finishing harder tasks correctly.
+- Better tools let people attempt harder changes, which carry more logic per line.
+- A person reviews and accepts every change, so review habits shape the kept code more than the model does.
+- Instruction files mostly ask for tests and linting that projects already enforce, rarely for what SonarQube counts;
+  length measures effort, not usefulness.
+- The design only sees large differences (overlapping windows, 50-140 projects per group).
+
 
 ## Details
 
@@ -122,12 +141,24 @@ Reading:
   right at the edge of clear (lower end 0.0). A hint that the cost, where there is one, comes with heavy agent use.
 - Instruction-file size: still nothing.
 
-## For the report (one paragraph is enough)
-Suggested: "Exploratory analyses added after seeing the results suggest that the quality cost is mostly a cost of
-growth and of bursts: warnings rise in step with code size (for Cursor as well), complexity per line rises modestly,
-and most of the rise sits in the third of adopters whose code base jumped in size around adoption, three times the
-rate among lookalikes. What the instruction file asks for, and how much of the code Claude signed, did not separate
-projects that fared well from those that fared badly."
+## For the report
+Put this in its own section or subsection, titled so the status is obvious (for example "Exploratory analyses, added
+after seeing the results"), after the locked results and before the conclusion. About one page at most.
+Must say: added after seeing the results; approved by the instructor; planned in a dated note before running and run
+once; many slices tried, so single results may be chance; leads for future work, not findings.
+Must not: change or soften any locked verdict; put exploratory numbers in the main results tables or the abstract as
+findings; call a hint a result.
+Suggested core paragraph: "Exploratory analyses added after seeing the results suggest that much of the measured quality
+cost reflects growth and unusual projects. Warnings rose in step with code size, for Cursor as well. Among the 169
+adopters that were ongoing coding projects before adoption, warnings and complexity per line of code did not change, and
+the speed gain faded within three months, as with Cursor; the larger effects came mainly from small, dormant or non-code
+projects, many of which jumped in size around adoption. No slice showed newer models or longer instruction files doing
+clearly better. Because these analyses were chosen after seeing the results and several were tried, they are leads for
+future work rather than findings."
+Future work it points to: lock the "ongoing project" rule in advance and test it on new data; measure correctness
+(tests, reverts, reopened bugs) beside static analysis; compare model windows that do not overlap; score instruction
+files on what they ask for, not length.
+
 
 ## Limits of this exploration
 - All of it was added after seeing the results; several groupings were tried, so one clear result among them could be
@@ -135,3 +166,6 @@ projects that fared well from those that fared badly."
 - Per-project scores are noisy; they were used only to pick cases.
 - The trailer share undercounts Claude use (signatures can be turned off).
 - The jump rule (1.5 times) was chosen after seeing the outliers.
+- Only adopters were filtered in E6 and E7; their lookalikes were not, so the comparison is not fully like-for-like.
+- E6's rule (language, 1,000 lines, 3 active months) was set by the author after seeing the results, though it uses
+  only what projects looked like before adoption.
