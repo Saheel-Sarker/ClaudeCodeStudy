@@ -1,4 +1,4 @@
-# Progress (last updated 2026-12-02)
+# Progress (last updated 2026-12-04)
 
 Steps are grouped by research question. The SHARED block produces the data that all three RQs need.
 Old labels: "Phase 1" in commits and results/ = step R1.1 (Cursor replication). "Phase 3 enumeration"
@@ -105,7 +105,7 @@ Everything else follows the paper:
 Still to settle when the counting script is written: what counts as an adopter beyond "has a
 CLAUDE.md" (e.g. auto-generated files), and how many spare repos to draw for dropouts.
 
-## Where to start (2026-12-02, evening)
+## Where to start (2026-12-04)
 State: data work and the one analysis run are DONE (scans ended 2026-12-02 06:02; final sample C-017; results in
 results/analysis/summary.md, run 458475b, C-018; trailer table fixed in C-019; final-sample matching quality C-021).
 The report is fully drafted in report/report.tex by the report session. It compiles on Overleaf to 7 pages with no
@@ -113,9 +113,19 @@ TODOs: results for RQ1-RQ3, Figures 1-3 drawn in TeX (pgfplots; numbers copied f
 report/make_figdata.py), comparison, threats, abstract, conclusion and a rating appendix. C-001 to C-021 are all
 handled. The report session syncs Overleaf with hash-checked patches (it refuses if the Overleaf text was edited by
 hand since the last sync).
+Exploration (2026-12-04, ALL ADDED AFTER SEEING RESULTS, approved by the instructor; locked verdicts unchanged):
+dated note 21 (prereg/addenda/2026-12-04_exploration_plan.md) listed each item before it ran; each ran once. Single
+write-up: results/exploration/EXPLORATION.md (every slice tried, story, explanations, rules for the report). Change log
+C-022 to C-028. Main points: warnings track code size (for Cursor too); for ongoing coding projects (169 of 354, judged
+before adoption) quality per line does not change and the speed gain fades like Cursor's; the big full-sample effects
+come mainly from small, dormant or non-code projects, often with a size jump around adoption; no slice shows newer
+models or longer CLAUDE.md files doing clearly better. C-028: the author decided the exploration gets its own report
+section (about one page, after the locked results). The report session has not picked up C-022 to C-028 yet.
 Background jobs: the scanner and supervisor are finished. The memory watchdog (C:\scan-data\memory_watchdog.ps1)
 should be stopped if it is still running, and SonarQube can be shut down.
 Next:
+0. Report session: run writing/check_sync.py, add the exploration section (C-027, C-028) and the per-line
+   points; author reads EXPLORATION.md's suggested paragraph first.
 1. Author: read the full draft on Overleaf; list wording or content changes for the report session.
 2. Keep the length at 7-8 pages (now 7). New compiles take 4-7 s on the free Overleaf plan, so watch the time limit
    if large content is added.
@@ -123,6 +133,9 @@ Next:
    month-encoding flaw.
 
 ## Record
+- 2026-12-04, exploration (design session): per-line checks on Claude Code and Cursor data (C-022, C-023), E1-E7
+  (C-024 to C-026), write-up and handoff (C-027), own report section (C-028). Scripts in pipeline/r/posthoc_*.R and
+  pipeline/r/explore*.R; outputs in results/analysis_posthoc/ and results/exploration/.
 - 2026-12-02, report decisions (author): R1.4 dropped (the changes table lists it as not done); a "what this means
   for teams" paragraph added to the conclusion; no AI-use statement (the course says none is needed). Final-sample
   matching quality (C-021): AUC 0.62, largest balance difference 0.24 (limit 0.25); replaces the 243-adopter figures.
