@@ -330,3 +330,10 @@ about one page at most, after the locked results. Locked verdicts, tables and th
 one-clause mention in the conclusion as "exploratory analyses suggest ..." is fine. Name the instructor's approval and
 dated note 21. Limitations: many slices tried, rules chosen after seeing results.
 Affects: new exploration section; discussion; limitations; future work; possibly the conclusion (one clause).
+
+## C-028 · 2026-12-04 · Report layout decision by the author: exploration gets its own section
+The author decided: the exploration (C-027, results/exploration/EXPLORATION.md) gets its own section in the report, not a
+paragraph in the discussion. Place it after the locked results and before the discussion/conclusion, with a title that
+makes its status obvious (for example "Exploratory analyses (added after seeing the results)"). About one page; follow
+the "For the report" rules in EXPLORATION.md. Fit within the 7-8 page limit by trimming elsewhere if needed.
+Affects: report structure (new section), outline.
