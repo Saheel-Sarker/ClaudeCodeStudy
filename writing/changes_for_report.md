@@ -252,3 +252,20 @@ matching step itself.
 Suggested sentence: "The adopters' scoring model had an AUC of 0.62 (He et al.: 0.83-0.91); after matching, no
 covariate differed by more than 0.25 standard deviations (mean 0.14), though lookalikes were slightly less active."
 Affects: methods (matching), limitations (weak score; slightly less active lookalikes).
+
+## C-022 · 2026-12-04 · Per-size check: ADDED AFTER SEEING RESULTS (discussion only; no verdict changes)
+Asked by the author after reading RQ1: warnings and complexity are project totals, so do they rise only because the
+code grew? pipeline/r/posthoc_per_size.R re-runs the main RQ1 model (same 354 adopters, 1,032 lookalikes, weights,
+estimator, covariates) on project size and on warnings and complexity per 1,000 lines of code. Months with 0 lines of
+code (1,768 of 14,530) have no per-size value and are left out of those two outcomes. Output:
+results/analysis_posthoc/per_size.md and per_size.csv.
+- Project size: +40.1% [+22.2, +60.6], steady from month 0 to month 3.
+- Warnings per 1,000 lines: -7.8% [-16.7, +2.0], not clear (the range includes zero). The rise in warnings matches the
+  growth in code; there is no sign that each line got more warnings.
+- Complexity per 1,000 lines: +14.7% [+3.6, +27.1], clearly above zero and steady at months 0-3. The new code is more
+  tangled per line, not only larger.
+- No clear difference in the months before adoption for any of the three (0 of 5 each).
+Caution: lines of code is still an adjustment in the model, so size is accounted for twice in the per-size outcomes.
+He et al. do not run this check (they treat size as an adjustment only).
+Suggested wording: label it as a check added after seeing the results, in the discussion, not the results.
+Affects: discussion (RQ1), limitations (one line: added after seeing results).
