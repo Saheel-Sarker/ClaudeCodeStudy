@@ -286,3 +286,13 @@ Differences in setup, for the caution line: the Cursor run uses the authors' mon
 of 21,699 Cursor months have 0 lines of code, against 1,768 of 14,530 ours (our panel includes months before any
 code SonarQube could read).
 Affects: discussion (RQ1 and the comparison with Cursor), limitations (added after seeing results).
+
+## C-024 · 2026-12-04 · Exploration (dated note 21): ADDED AFTER SEEING RESULTS; no verdict changes
+Write-up for the report: results/exploration/EXPLORATION.md (story in five points, tables, a suggested paragraph, limits).
+Headline: the quality cost is mostly growth and bursts. Warnings track code size (C-022, C-023); complexity per line rises
+modestly; most of that sits in the 36% of adopters whose code size jumped at least 1.5 times around adoption (lookalikes:
+10.5%). Without them, nothing is clear (complexity per line +4.4% [-1.6, +10.8]). Neither the share of Claude-signed
+commits nor what CLAUDE.md asks for separates the best projects from the worst. Tighter RQ3 windows: complexity per line
+W1 +2%, W2 +11%, W3 +19%, not clear; grouping by the model actually used shows no difference.
+Affects: a short exploration section or discussion paragraph; limitations (added after seeing results, several
+groupings tried, jump rule chosen after seeing outliers).
