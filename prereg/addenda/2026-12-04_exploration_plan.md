@@ -39,3 +39,9 @@ c. Per-size outcomes for the RQ2 size groups (small, medium, large) and the RQ3 
   deletions rather than ordinary coding. Added E5: re-run the RQ1 per-size outcomes (as C-022) without adopters with
   such a jump (ratio of largest to smallest non-zero lines of code over months -1 to 3 of at least 1.5). Lookalikes
   are kept. Run once.
+- 2026-12-04, asked by the author (projects that use GitHub like a drive): added E6. Keep only adopters that look like
+  ongoing coding projects, judged before adoption: (1) main language is a programming language (not HTML, CSS, SCSS,
+  Markdown, MDX, TeX, Dockerfile, Makefile, Jupyter Notebook); (2) at least 1,000 lines of code at month -1; (3) commits
+  in at least 3 of months -6 to -1. Lookalikes are not filtered. Re-run the RQ1 outcomes of C-022 (size, warnings and
+  complexity per line) plus lines added, warnings and complexity totals (main model, weighted), and report the jump rate
+  (E5 rule) for kept adopters against their lookalikes. Run once.
