@@ -45,3 +45,6 @@ c. Per-size outcomes for the RQ2 size groups (small, medium, large) and the RQ3 
   in at least 3 of months -6 to -1. Lookalikes are not filtered. Re-run the RQ1 outcomes of C-022 (size, warnings and
   complexity per line) plus lines added, warnings and complexity totals (main model, weighted), and report the jump rate
   (E5 rule) for kept adopters against their lookalikes. Run once.
+- 2026-12-04, asked by the author: added E7. Re-run E1 (dose), E4a (model used) and E4c (RQ2 size groups and RQ3
+  windows, per-size outcomes) on the E6 adopters only (ongoing coding projects, 169), same setup as explore.R. E2, E3,
+  E4b and E5 are not repeated. Run once; groups under 50 adopters are description only.
