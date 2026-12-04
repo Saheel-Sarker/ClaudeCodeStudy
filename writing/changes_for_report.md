@@ -269,3 +269,20 @@ Caution: lines of code is still an adjustment in the model, so size is accounted
 He et al. do not run this check (they treat size as an adjustment only).
 Suggested wording: label it as a check added after seeing the results, in the discussion, not the results.
 Affects: discussion (RQ1), limitations (one line: added after seeing results).
+
+## C-023 · 2026-12-04 · Per-size check on the Cursor data: ADDED AFTER SEEING RESULTS (discussion only)
+pipeline/r/posthoc_per_size_cursor.R runs the C-022 check on the authors' Cursor panel with their own preparation and
+model (from check_native_cursor.R). Sanity check passes: the totals reproduce Table 2 exactly (warnings +30.3%,
+complexity +41.6%). Output: results/analysis_posthoc/per_size_cursor.md and .csv.
+| Measure | Cursor | Claude Code (C-022) |
+|---|---|---|
+| Project size | +34.5% [+21.5, +48.9] | +40.1% [+22.2, +60.6] |
+| Warnings per 1,000 lines | +1.6% [-5.0, +8.8], not clear | -7.8% [-16.7, +2.0], not clear |
+| Complexity per 1,000 lines | +9.2% [+1.2, +17.8], clear | +14.7% [+3.6, +27.1], clear |
+Reading: in both tools the rise in total warnings matches the growth in code, while complexity rises faster than the
+code (each line more tangled). The two tools' ranges overlap on every row, so they cannot be told apart. This suggests
+He et al.'s warnings finding is largely about projects getting bigger; their complexity finding survives the check.
+Differences in setup, for the caution line: the Cursor run uses the authors' month encoding and no window weights; 14
+of 21,699 Cursor months have 0 lines of code, against 1,768 of 14,530 ours (our panel includes months before any
+code SonarQube could read).
+Affects: discussion (RQ1 and the comparison with Cursor), limitations (added after seeing results).
