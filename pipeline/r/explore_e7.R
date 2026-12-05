@@ -78,7 +78,7 @@ ai <- unique(d[event > 0 & repo_name_str %in% ads_ok, .(repo = repo_name_str, wi
 s2 <- sz[repo %in% ads_ok & !is.na(lines)]
 c1 <- as.numeric(quantile(s2$lines, 1 / 3, type = 1)); c2 <- as.numeric(quantile(s2$lines, 2 / 3, type = 1))
 s2[, third := ifelse(lines <= c1, "small", ifelse(lines <= c2, "medium", "large"))]
-run_part("E4c_RQ2", sprintf("E4c. RQ2 size groups, per-size outcomes (cuts %g and %g lines, as in the main run)", c1, c2),
+run_part("E4c_RQ2", sprintf("E4c. RQ2 size groups, per-size outcomes (thirds recomputed within these adopters, same method as the main run: cuts %g and %g lines; main run 78 and 143)", c1, c2),
          list(small = s2[third == "small", repo], medium = s2[third == "medium", repo], large = s2[third == "large", repo]))
 run_part("E4c_RQ3", "E4c. RQ3 windows, per-size outcomes",
          setNames(lapply(c("W1", "W2", "W3"), function(x) ai[window == x, repo]), c("W1", "W2", "W3")))

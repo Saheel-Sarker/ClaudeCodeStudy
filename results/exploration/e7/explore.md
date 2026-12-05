@@ -18,7 +18,7 @@ Adopters with a commit list: 169 of 169.
 | 4.5 or earlier | 17 | +32.1% [-37.3, +178.4] | +11.5% [-6.6, +33.1] | +33.0% [+4.5, +69.3] |
 | 4.6 or later | 48 | +96.2% [+23.7, +211.3] | -7.1% [-15.0, +1.6] | -0.1% [-7.0, +7.2] |
 
-## E4c. RQ2 size groups, per-size outcomes (cuts 81 and 161 lines, as in the main run)
+## E4c. RQ2 size groups, per-size outcomes (thirds recomputed within these adopters, same method as the main run: cuts 81 and 161 lines; main run 78 and 143)
 
 | Group | Adopters | Lines added | Warnings per 1,000 lines | Complexity per 1,000 lines |
 |---|---|---|---|---|
