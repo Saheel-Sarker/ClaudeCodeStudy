@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-021 (2026-12-02)
+Last entry handled: C-029 (2026-12-04)
 Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
@@ -29,6 +29,14 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-019 | outline frozen | written: RQ3 trailer numbers, Comparison and Threats |
 | C-020 | outline frozen | written: checks table, RQ1 months before adoption, Comparison and Threats |
 | C-021 | outline frozen | written: final-sample AUC and balance in Matched repositories and Threats (replaces the 243-adopter figures) |
+| C-022 | outline frozen | written: per-size check in the new exploration section (Sec. exploratory analyses, Table explore) |
+| C-023 | outline frozen | written: Cursor per-size check in the exploration section and table |
+| C-024 | outline frozen | written: size-jump result (exploration section); limits line in Threats |
+| C-025 | outline frozen | written: ongoing coding projects as the lead point of the exploration section |
+| C-026 | outline frozen | written: hints paragraph (windows, model used, heavy use, instruction files) |
+| C-027 | outline frozen | written from EXPLORATION.md after checking its numbers against the output files; one clause in Conclusion, future work |
+| C-028 | outline frozen | done: own section after Checks, before Comparison; paper still 8 pages |
+| C-029 | outline frozen | done: 'appear to come mainly from' wording used |
 
 ## Writing the results (from 2026-12-02)
 The author asked me to write the report from the analysis run, one step at a time, each reviewed as a diff. Log entries

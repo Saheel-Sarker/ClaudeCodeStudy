@@ -333,6 +333,45 @@ Trend over adoption month (7 groups) & -- & -- & no clear trend in warnings, com
 \end{tabular}
 \end{table*}
 
+\section{Exploratory Analyses (Added After Seeing the Results)}
+\label{sec:exploration}
+Everything in this section was planned and run after I had seen the results above. None of it is a locked test, and none of it changes a verdict. The course instructor approved exploring past the locked rules; I listed each analysis in a dated note before running it, and ran each once. I tried eleven groupings in all, so any single clear result here may be chance. I treat these as leads for future work, not findings.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory: change after adoption with 95\% ranges, per 1,000 lines of code unless stated. Added after seeing the results.}
+\label{tab:explore}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & All & No size & Ongoing & Cursor \\
+ & (354) & jump (234) & (169) & \\
+\midrule
+Project size & +40 & +6 & +19$^{*}$ & +35 \\
+ & [+22, +61] & [$-$7, +21] & [+2, +38] & [+22, +49] \\
+Warnings & $-$8 & $-$3 & $-$1 & +2 \\
+ & [$-$17, +2] & [$-$8, +3] & [$-$7, +5] & [$-$5, +9] \\
+Complexity & +15 & +4 & +3 & +9 \\
+ & [+4, +27] & [$-$2, +11] & [$-$3, +9] & [+1, +18] \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize $^{*}$Already rising before adoption, so not trusted.
+\end{table}
+
+\paragraph{Growth or worse code?}
+Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so size is accounted for twice here.
+
+\paragraph{Where the cost sits}
+Around adoption, 36\% of adopters had their code size jump at least 1.5 times, against 10.5\% of matched repositories. Without those adopters, nothing is clear (\Cref{tab:explore}, second column). I chose the 1.5 rule after seeing the outliers.
+
+\paragraph{Ongoing coding projects}
+The strongest lead comes from keeping only adopters that were ongoing coding projects before they adopted: a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before. That leaves 169 of 354; most of the others were inactive or had little code. For these projects quality per line does not change: warnings $-$1\% and complexity +3\%, neither clear, and both flat before and after adoption. Their speed gain looks like Cursor's: lines added rise by 274\% in the adoption month and 63\% in month 1, and are no longer clearly up by months 2 and 3. The larger effects in the full sample therefore appear to come mainly from small, dormant or non-code projects, though I did not run the left-out projects on their own. I set this rule after seeing the results, though it uses only what projects looked like before adoption, and only adopters were filtered, not their matched repositories.
+
+\paragraph{Hints}
+No grouping showed later windows or longer instruction files doing clearly better; among ongoing projects, complexity per line moves by +6\%, +5\% and +2\% in W1 to W3. The only hint that newer models help rests on 17 ongoing projects whose commits mostly name models up to version 4.5 (+33\% against no change for the 48 on 4.6 or later). Among ongoing projects, only those where Claude Code co-signed more than 8\% of commits show a rise in complexity per line (+15\%, range from 0 to +32\%), at the edge of clear. A hint, then, that where a cost exists it comes with heavy agent use. The instruction files of the ten best and ten worst adopters look alike (tests mentioned in 8 and 7), so what a file asks for does not separate them.
+
 \section{Comparison of Results}
 \label{sec:comparison-results}
 \paragraph{What carries over}
@@ -359,15 +398,15 @@ The design compares adopters with similar repositories, so it supports cause and
 Instruction size is a rough stand-in for quality. I follow only one level of imports, many \texttt{CLAUDE.md} files just point to an \texttt{AGENTS.md} that other tools also read, and 54\% of the files used start with the opening line that Claude Code's \texttt{/init} command writes, so their length partly reflects the tool rather than the team. My rating rubric also misses project-specific rules and templates, documentation-only repositories and process rules. For about a third of projects SonarQube analyses mostly side files because the main language is not supported; a check keeps only analysed languages, and the gap probably affects the original study too. All scans ran on one Windows laptop, which skips files whose names Windows does not allow. This affected five projects; in four of them it left out under 1\% of files, and the fifth lost 4,140 of 10,280 generated documentation files. A pilot rescan of 10 projects on Linux, the original's platform, gave identical results for 5 and small differences for the other 5: Windows also analyses files in hidden folders such as \texttt{.github}, and two React rules fire only on Windows. Because every project, adopter or matched, was scanned on the same laptop, this shifts levels rather than the comparison, but it makes my numbers less directly comparable with the original's.
 
 \paragraph{Sample and scope}
-The sample is smaller than the original (354 against 806 adopters), and two adopters were left out because they have no GH Archive history under their current names. Only 56 of the 126 extra W3 adopters were reached before the cutoff; they are a random subset, but W3 is less precise than a full scan would make it. Four months of follow-up limit claims about long-term persistence. The model each repository used is not observed, and the trailers show that adopters moved to newer models during follow-up, so window results are associations. Adoptions run to June 2026, so the newest model releases (July and September 2026) are mostly outside the data, and the results describe the earlier part of the shift.
+The sample is smaller than the original (354 against 806 adopters), and two adopters were left out because they have no GH Archive history under their current names. Only 56 of the 126 extra W3 adopters were reached before the cutoff; they are a random subset, but W3 is less precise than a full scan would make it. Four months of follow-up limit claims about long-term persistence. The model each repository used is not observed, and the trailers show that adopters moved to newer models during follow-up, so window results are associations. Adoptions run to June 2026, so the newest model releases (July and September 2026) are mostly outside the data, and the results describe the earlier part of the shift. The exploratory analyses (Section~\ref{sec:exploration}) tried many groupings, with rules chosen after seeing the results, so they can only point to where to look next.
 
 \section{Conclusion}
 \label{sec:conclusion}
-I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest.
+I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest. Exploratory analyses added after seeing the results suggest that much of the cost reflects growth and unusual projects: warnings rise in step with code size, and for ongoing coding projects quality per line does not change (Section~\ref{sec:exploration}).
 
 For teams adopting an agent, the practical reading is that the quality cost should be planned for, not expected to wear off. Quality gates that already exist for human code, such as a warning budget or a complexity limit in continuous integration, apply directly. A longer instruction file is not enough on its own; the hint from RQ2 is that what the file asks for, such as running tests and following project conventions, may matter more, but that remains to be shown.
 
-Three steps would sharpen these answers. First, rerun the study once adopters of the newest models have enough follow-up, and follow all adopters for longer than four months. Second, test what a configuration file says, not how long it is, as the main measure for RQ2. Third, separate the agent's own commits from the team's using commit trailers. The proposal's stretch goal, a panel analysis of how velocity and quality debt affect each other over time, was not done.
+Three steps would sharpen these answers. First, rerun the study once adopters of the newest models have enough follow-up, and follow all adopters for longer than four months, with the ongoing-project rule locked in advance and quality measured per line of code. Second, test what a configuration file says, not how long it is, as the main measure for RQ2. Third, separate the agent's own commits from the team's using commit trailers. The proposal's stretch goal, a panel analysis of how velocity and quality debt affect each other over time, was not done.
 
 \appendix
 \section{The Quality-Instruction Rating}
