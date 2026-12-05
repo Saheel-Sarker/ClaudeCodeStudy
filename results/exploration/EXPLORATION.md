@@ -32,8 +32,8 @@ Scripts: `pipeline/r/posthoc_per_size.R`, `posthoc_per_size_cursor.R`, `explore.
 1. **For ongoing coding projects, quality per line does not change** (E6). Keeping only adopters that, before
    adoption, had real code, a programming language and steady activity (169 of 354): warnings per line -1%,
    complexity per line +3%, neither clear, flat before and after. Their speed boost is large in month 0 and fades by
-   months 2-3, as with Cursor. The large effects in the full sample come largely from small, dormant or non-code
-   projects. (Their totals were already rising before adoption, so totals are not used for this group.)
+   months 2-3, as with Cursor. The large effects in the full sample appear to come largely from small, dormant or
+   non-code projects (inferred: the left-out projects were not run on their own). (Their totals were already rising before adoption, so totals are not used for this group.)
 2. **Warnings mostly track code size** (P1, P2), for Claude Code (-8% per line, not clear) and for Cursor (+2%, not
    clear). The paper's warnings finding is largely about projects getting bigger.
 3. **Complexity per line rises in the full sample** (+15% Claude Code, +9% Cursor, both clear; the tools cannot be told
@@ -142,8 +142,10 @@ Reading:
 - Instruction-file size: still nothing.
 
 ## For the report
-Put this in its own section or subsection, titled so the status is obvious (for example "Exploratory analyses, added
-after seeing the results"), after the locked results and before the conclusion. About one page at most.
+The report session should review this whole file itself, check every number against the outputs listed above, and
+reword freely; the wording below is a starting point, not settled text.
+Placement (author's decision, C-028): its own section, titled so the status is obvious (for example "Exploratory
+analyses, added after seeing the results"), after the locked results and before the discussion. About one page at most.
 Must say: added after seeing the results; approved by the instructor; planned in a dated note before running and run
 once; many slices tried, so single results may be chance; leads for future work, not findings.
 Must not: change or soften any locked verdict; put exploratory numbers in the main results tables or the abstract as
@@ -151,7 +153,7 @@ findings; call a hint a result.
 Suggested core paragraph: "Exploratory analyses added after seeing the results suggest that much of the measured quality
 cost reflects growth and unusual projects. Warnings rose in step with code size, for Cursor as well. Among the 169
 adopters that were ongoing coding projects before adoption, warnings and complexity per line of code did not change, and
-the speed gain faded within three months, as with Cursor; the larger effects came mainly from small, dormant or non-code
+the speed gain faded within three months, as with Cursor; the larger effects appear to come mainly from small, dormant or non-code
 projects, many of which jumped in size around adoption. No slice showed newer models or longer instruction files doing
 clearly better. Because these analyses were chosen after seeing the results and several were tried, they are leads for
 future work rather than findings."

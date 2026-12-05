@@ -337,3 +337,10 @@ paragraph in the discussion. Place it after the locked results and before the di
 makes its status obvious (for example "Exploratory analyses (added after seeing the results)"). About one page; follow
 the "For the report" rules in EXPLORATION.md. Fit within the 7-8 page limit by trimming elsewhere if needed.
 Affects: report structure (new section), outline.
+
+## C-029 · 2026-12-04 · Exploration write-up: wording softened; report session to review it itself
+In results/exploration/EXPLORATION.md: "came mainly from small, dormant or non-code projects" is now "appear to come
+mainly from" (only the kept ongoing projects were run; the left-out ones were not run on their own), and the placement
+text matches C-028. The author asks the report session to review EXPLORATION.md itself, check its numbers against the
+output files, and reword as needed; its suggested paragraph is a starting point, not settled text.
+Affects: exploration section wording.
