@@ -89,7 +89,7 @@ Whether that speed comes at a cost is the question He et al.~\cite{he2026} asked
 
 That evidence is from adoptions between January 2024 and March 2025. Newer models have been released since then, and teams now guide their agents with configuration files such as \texttt{CLAUDE.md}. In my own experience, verbose and needlessly complex agent output has become less common with recent models. So the cost the original study measured may look different today.
 
-I therefore ask whether the pattern still holds for Claude Code adopters, whether it is smaller in repositories with larger instruction files, and whether it is smaller for adopters in later model-release windows (Section~\ref{sec:rqs}). Either answer is informative. I replicate the original pipeline on Claude Code adopters and extend it with the two further questions. My contributions are: (1) an exact reproduction of the original paper's main table on its own data; (2) a panel of Claude Code adopters and matched repositories; and (3) two extensions on configuration files and model-release windows. The adopters I study start no later than June 2026, so the newest model releases fall mostly outside the data (Section~\ref{sec:threats}). Section~\ref{sec:approach} describes the approach, Section~\ref{sec:results} the results, and Section~\ref{sec:comparison-results} compares them with the original.
+I therefore ask whether the pattern still holds for Claude Code adopters, whether it is smaller in repositories with larger instruction files, and whether it is smaller for adopters in later model-release windows (Section~\ref{sec:rqs}). Either answer is informative. I first reproduce the original paper's main table exactly on its own data, which checks that my pipeline matches theirs, and then apply it to Claude Code adopters, building a panel of 354 adopters and their matched repositories. My contributions are: (1) a test of whether the Cursor findings carry over to Claude Code adopters in 2025--26, with a direct comparison to the original; (2) a look at whether larger instruction files come with smaller costs; and (3) a comparison of adopters across model-release windows. The adopters I study start no later than June 2026, so the newest model releases fall mostly outside the data (Section~\ref{sec:threats}). Section~\ref{sec:approach} describes the approach, Section~\ref{sec:results} the results, and Section~\ref{sec:comparison-results} compares them with the original.
 
 \section{Research Questions}
 \label{sec:rqs}
@@ -112,26 +112,9 @@ Chatlatanagulchai et al.~\cite{chatlatanagulchai2025} analyze 253 \texttt{CLAUDE
 \label{sec:approach}
 
 \subsection{Reproducing the Original Study}
-I first reproduce the original analysis on the authors' Cursor data~\cite{zenodo}, using a pinned environment (R 4.3.3 and the authors' package versions) and the Borusyak et al.\ imputation estimator~\cite{borusyak2024}. Outcomes are log-transformed, so a percent change is $100(e^{\beta}-1)$. \Cref{tab:repro} shows that all five overall effects match the published Table~2 to the four decimals printed. Three of the paper's month-level figures differ slightly (for example lines added in the first month: +284.7\% against +281.3\%); I could not identify the cause, and no conclusion depends on it.
+I first reproduce the original analysis on the authors' Cursor data~\cite{zenodo}, using a pinned environment (R 4.3.3 and the authors' package versions) and the Borusyak et al.\ imputation estimator~\cite{borusyak2024}. Outcomes are log-transformed, so a percent change is $100(e^{\beta}-1)$. All five overall effects match the published Table~2 to the four decimals printed (the Cursor column of \Cref{tab:rq1} gives them to one decimal). Three of the paper's month-level figures differ slightly (for example lines added in the first month: +284.7\% against +281.3\%); I could not identify the cause, and no conclusion depends on it.
 
-\begin{table}[t]
-\centering
-\caption{Overall effects on the original Cursor data: paper and my reproduction.}
-\label{tab:repro}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Outcome & Estimate (SE) & Paper & Mine \\
-\midrule
-Commits & 0.0260 (0.0429) & +2.63\% & +2.63\% \\
-Lines added & 0.2514 (0.1063) & +28.58\% & +28.58\% \\
-Warnings & 0.2644 (0.0511) & +30.26\% & +30.27\% \\
-Duplication & 0.0679 (0.0448) & +7.03\% & +7.03\% \\
-Complexity & 0.3481 (0.0538) & +41.64\% & +41.63\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-One detail of the released analysis code needed a change for my data. It passes months to the estimator as YYYYMM numbers, so the gap between December 2024 and January 2025 is counted as 89 months, not 1. I compute event time with a true month counter instead. The five overall effects in \Cref{tab:repro} are identical under both encodings; the month-by-month estimates differ across year boundaries. With the authors' encoding I reproduce their printed months to within 1 to 3 points. The true month counter moves months 1 to 3 by at most about 5 points (month 0 does not move), and the conclusions stay the same. This matters here because my study window crosses two New Years.
+One detail of the released analysis code needed a change for my data. It passes months to the estimator as YYYYMM numbers, so the gap between December 2024 and January 2025 is counted as 89 months, not 1. I compute event time with a true month counter instead. The five overall effects in \Cref{tab:rq1} are identical under both encodings; the month-by-month estimates differ across year boundaries. With the authors' encoding I reproduce their printed months to within 1 to 3 points. The true month counter moves months 1 to 3 by at most about 5 points (month 0 does not move), and the conclusions stay the same. This matters here because my study window crosses two New Years.
 
 \subsection{Data}
 \label{sec:data}
@@ -225,7 +208,7 @@ The adopters used have 1,032 matched repositories: 343 adopters keep all three a
 \Cref{tab:rq1} gives the overall effects. In short, the quality costs look like Cursor's, but the speed gain is larger and lasts longer.
 
 \paragraph{Quality}
-After adoption, static analysis warnings rise by 24.7\% and cognitive complexity by 52.6\%. Both are still clearly above zero at months 2 and 3, so this part of the Cursor pattern holds. Neither can be told apart from Cursor's (+30.3\% and +41.6\%). Duplicated lines do not move.
+After adoption, static analysis warnings rise by 24.7\% and cognitive complexity by 52.6\%. Both are still clearly above zero at months 2 and 3, so this part of the Cursor pattern holds. Neither can be told apart from Cursor's (+30.3\% and +41.6\%), meaning the gap between the two studies is smaller than their combined uncertainty. Duplicated lines do not move.
 
 \paragraph{Speed}
 Commits rise by 32.3\% and lines added by 138.6\%, both clearly more than with Cursor (+2.6\% and +28.6\%). Month by month, lines added jump in the adoption month (about nine times the expected level, against about four times for Cursor) and then shrink (\Cref{fig:rq1}): +117\% at month 1, +83\% at month 2, +49\% at month 3 and +42\% at month 4. Cursor's gain, re-estimated on the authors' data, is gone by month 2 ($-$3\%) and month 3 (+0.3\%). The velocity part of the pattern asks for a gain that is no longer clear by months 2 and 3. Claude Code's gain is still clearly above zero then, so this part does not hold: the gain fades, but more slowly than with Cursor.
@@ -237,22 +220,23 @@ If adopters and their matched repositories were on the same path before adoption
 The verdicts barely change. Without the 88 matched repositories that use other AI tools (350 adopters left), warnings and complexity still hold, lines added still does not, and all three effects grow slightly (lines added +147\%, warnings +27\%, complexity +59\%). That is the direction expected if those tools had made the matched repositories more like the adopters. Keeping only projects in analysed languages (232 adopters) gives the same three verdicts. On the original sample without weights (147 adopters), warnings and complexity hold, and lines added is mixed: still clearly up at month 2 but not at month 3.
 \begin{table}[t]
 \centering
-\caption{Claude Code against Cursor: overall change after adoption, in percent, with the 95\% range in brackets.}
+\caption{Overall change after adoption, in percent, with the 95\% range in brackets: Cursor (from the paper) and Claude Code.}
 \label{tab:rq1}
 \footnotesize
-\begin{tabular}{@{}p{1.35cm}p{1.35cm}p{1.45cm}p{1.65cm}p{1.15cm}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.5cm}p{1.6cm}p{1.6cm}p{2.3cm}@{}}
 \toprule
-Outcome & Cursor (paper) & Claude Code & Gap & Pattern holds? \\
+Outcome & Cursor (paper) & Claude Code & Same as Cursor? \\
 \midrule
-Commits & +2.6 \newline [$-$6, 12] & +32.3 \newline [23, 42] & Claude Code higher & -- \\
-Lines added & +28.6 \newline [4, 58] & +138.6 \newline [96, 191] & Claude Code higher & does not hold \\
-Warnings & +30.3 \newline [18, 44] & +24.7 \newline [10, 41] & cannot be told apart & holds \\
-Duplication & +7.0 \newline [$-$2, 17] & $-$1.2 \newline [$-$10, 9] & cannot be told apart & -- \\
-Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & cannot be told apart & holds \\
+Commits & +2.6 \newline [$-$6, 12] & +32.3 \newline [23, 42] & No, Claude Code higher \\
+Lines added & +28.6 \newline [4, 58] & +138.6 \newline [96, 191] & No, higher and fades slower \\
+Warnings & +30.3 \newline [18, 44] & +24.7 \newline [10, 41] & Yes \\
+Duplication & +7.0 \newline [$-$2, 17] & $-$1.2 \newline [$-$10, 9] & Yes (no clear change in either) \\
+Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & Yes \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize ``Cannot be told apart'' means the gap between the two studies is smaller than their combined uncertainty. ``Pattern holds?'' applies the rules of Section~\ref{sec:method}; commits and duplication are described only. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
+\footnotesize My reproduction of the Cursor figures is within 0.01 percentage points of the paper on all five outcomes. ``Yes'' means the gap between the two studies is smaller than their combined uncertainty; the verdicts from the rules of Section~\ref{sec:method} are in the text. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
 \end{table}
 
 \subsection{RQ2: Instruction Size}
