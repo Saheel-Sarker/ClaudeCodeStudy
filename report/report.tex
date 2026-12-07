@@ -394,7 +394,13 @@ I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2
 
 For teams adopting an agent, the practical reading is to expect more code, and more warnings and complexity along with it. Keeping quality up remains the developers' job: neither adopting later, with newer models available, nor writing a longer instruction file came with smaller costs, so I would not count on the agent to do that work. The checks teams already use for human code, such as review, a warning budget or a complexity limit in continuous integration, apply directly. What an instruction file asks for, such as running tests and following project conventions, may still help, but that remains to be shown.
 
+\section{Future Work}
+\label{sec:future}
 Three steps would sharpen these answers. First, rerun the study once adopters of the newest models have enough follow-up, and follow all adopters for longer than four months, with the ongoing-project rule written down in advance and quality measured per line of code. Second, test what a configuration file says, not how long it is, as the main measure for RQ2. Third, separate the agent's own commits from the team's using the \texttt{Co-Authored-By} lines. The proposal's stretch goal, a longer-term analysis of how speed and code problems affect each other over time, was not done.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{report}
 
 \appendix
 \section{The Quality-Instruction Rating}
@@ -416,7 +422,4 @@ On 50 randomly chosen files, my ratings and the model's agree on Yes versus not-
 \paragraph{Size and rating}
 In my hand ratings, the share rated Yes rises from 41\% to 65\% and 88\% across thirds of instruction size, and size correlates with my rating at 0.47 (correlation of rankings). Size therefore tracks content, but loosely, which is why the rating is a separate check rather than the main measure. Of the 354 adopters used, the model rated 247 Yes and 107 not Yes.
 
-\balance
-\bibliographystyle{IEEEtran}
-\bibliography{report}
 \end{document}
