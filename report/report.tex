@@ -317,9 +317,29 @@ Trend over adoption month (7 groups) & -- & -- & no clear trend in warnings, com
 \end{tabular}
 \end{table*}
 
-\section{Exploratory Analyses (Added After Seeing the Results)}
+\section{Comparison of Results}
+\label{sec:comparison-results}
+\paragraph{What carries over}
+The quality cost carries over almost unchanged. With Claude Code, warnings rise by 24.7\% and complexity by 52.6\%; with Cursor, by 30.3\% and 41.6\%; and Agarwal et al.~\cite{agarwal2026} report about 18\% and 39\% for autonomous agents' pull requests. Three studies of different tools, periods and adoption signals agree in direction and roughly in size, and in mine the cost has not faded by month 4. This suggests the cost belongs to agentic coding in general rather than to one tool. Duplicated lines do not move in either study.
+
+\paragraph{What differs}
+The speed gain does not carry over: it is larger and fades more slowly. I see four possible reasons, each of which a further study could test.
+\begin{itemize}
+\item \emph{The tool commits for the user.} Commits rise by 32\% with Claude Code but not clearly with Cursor. Claude Code runs in the terminal and can commit on its own, and between 8\% and 14\% of adopters' commits in their first four months carry its \texttt{Co-Authored-By} line. Comparing commits with and without that line would show how much of the gain is the agent's own commits.
+\item \emph{A quiet spell before adoption.} Adopters wrote less than usual three and four months before adopting, so part of the jump is probably a rebound (Section~\ref{sec:results}). Matching on the recent trend in activity, not only its level, would test this.
+\item \emph{Newer models and longer tasks.} My adopters used models released up to a year after the Cursor study ended, which can take on larger tasks. RQ3 gives only weak support: the lasting gain is clear in W2 only, not in the latest window.
+\item \emph{Shorter follow-up.} My overall effect averages months 0 to 4, which weights the large early months more than a longer window would. This explains part of the gap in Table~\ref{tab:rq1} but not the monthly gap in \Cref{fig:rq1}, which compares the same months.
+\end{itemize}
+
+\paragraph{Do size or timing explain the differences?}
+Neither extension explains them. Larger instruction files do not come with smaller costs, and later windows do not show smaller costs either; if anything, the middle window has the largest. The analysed-languages check and the check without other AI tools give the same RQ1 verdicts, so neither SonarQube's language gap nor other tools in the matched repositories drives the comparison. The finding that persists is the simplest one: across three studies, adopting an AI agent comes with more warnings and more complex code that do not go away within the follow-up.
+
+\paragraph{Why the cost may persist}
+The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:exploration}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right. Testing them would need the projects' CI settings and the warnings present at each merge. The course instructor suggested the second reading.
+
+\subsection{Exploratory Analyses (Added After Seeing the Results)}
 \label{sec:exploration}
-Everything in this section was planned and run after I had seen the results above. None of it is a locked test, and none of it changes a verdict. The course instructor approved exploring past the locked rules; I listed each analysis in a dated note before running it, and ran each once. I tried eleven groupings in all, so any single clear result here may be chance. I treat these as leads for future work, not findings.
+Everything in this subsection was planned and run after I had seen the results above. None of it is a locked test, and none of it changes a verdict. The course instructor approved exploring past the locked rules; I listed each analysis in a dated note before running it, and ran each once. I tried eleven groupings in all, so any single clear result here may be chance. I treat these as leads for future work, not findings.
 
 \begin{table}[t]
 \centering
@@ -355,23 +375,6 @@ The strongest lead comes from keeping only adopters that were ongoing coding pro
 
 \paragraph{Hints}
 No grouping showed later windows or longer instruction files doing clearly better; among ongoing projects, complexity per line moves by +6\%, +5\% and +2\% in W1 to W3. Newer models show no sign of helping: the one split that points that way has only 17 ongoing projects (those whose commits mostly name models up to version 4.5), and splitting by how much of their commits Claude Code co-signed also gives a group of 49. Both are under my cutoff of 50 projects for reading anything into a result, so I read nothing into either. The instruction files of the ten best and ten worst adopters look alike (tests mentioned in 8 and 7), so what a file asks for does not separate them.
-
-\section{Comparison of Results}
-\label{sec:comparison-results}
-\paragraph{What carries over}
-The quality cost carries over almost unchanged. With Claude Code, warnings rise by 24.7\% and complexity by 52.6\%; with Cursor, by 30.3\% and 41.6\%; and Agarwal et al.~\cite{agarwal2026} report about 18\% and 39\% for autonomous agents' pull requests. Three studies of different tools, periods and adoption signals agree in direction and roughly in size, and in mine the cost has not faded by month 4. This suggests the cost belongs to agentic coding in general rather than to one tool. Duplicated lines do not move in either study.
-
-\paragraph{What differs}
-The speed gain does not carry over: it is larger and fades more slowly. I see four possible reasons, each of which a further study could test.
-\begin{itemize}
-\item \emph{The tool commits for the user.} Commits rise by 32\% with Claude Code but not clearly with Cursor. Claude Code runs in the terminal and can commit on its own, and between 8\% and 14\% of adopters' commits in their first four months carry its \texttt{Co-Authored-By} line. Comparing commits with and without that line would show how much of the gain is the agent's own commits.
-\item \emph{A quiet spell before adoption.} Adopters wrote less than usual three and four months before adopting, so part of the jump is probably a rebound (Section~\ref{sec:results}). Matching on the recent trend in activity, not only its level, would test this.
-\item \emph{Newer models and longer tasks.} My adopters used models released up to a year after the Cursor study ended, which can take on larger tasks. RQ3 gives only weak support: the lasting gain is clear in W2 only, not in the latest window.
-\item \emph{Shorter follow-up.} My overall effect averages months 0 to 4, which weights the large early months more than a longer window would. This explains part of the gap in Table~\ref{tab:rq1} but not the monthly gap in \Cref{fig:rq1}, which compares the same months.
-\end{itemize}
-
-\paragraph{Do size or timing explain the differences?}
-Neither extension explains them. Larger instruction files do not come with smaller costs, and later windows do not show smaller costs either; if anything, the middle window has the largest. The analysed-languages check and the check without other AI tools give the same RQ1 verdicts, so neither SonarQube's language gap nor other tools in the matched repositories drives the comparison. The finding that persists is the simplest one: across three studies, adopting an AI agent comes with more warnings and more complex code that do not go away within the follow-up.
 
 \section{Threats to Validity}
 \label{sec:threats}
