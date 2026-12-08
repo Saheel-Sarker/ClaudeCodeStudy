@@ -14,6 +14,10 @@ Nothing below is applied to report.tex until I say "do the pass".
    - Needs for the pass: either a dated outside source for "leading / top of benchmarks", or word it
      as my own view. Also give the practical reason: adoption is visible in a repository
      (CLAUDE.md, Co-Authored-By lines).
+   - Also say it is my take that Claude is better than Cursor.
+     Needs for the pass: word it as my view and the motivation, not a finding. The study does not
+     compare the two head to head (different years and models), and Cursor can itself run Claude
+     models, so say "Claude Code" (the agent) rather than "Claude".
 
 ## Raised by Claude, not decided yet
 - A. Related Work: "analyzed 253 ... files and find" should be "found".
