@@ -18,6 +18,12 @@ Nothing below is applied to report.tex until I say "do the pass".
      Needs for the pass: word it as my view and the motivation, not a finding. The study does not
      compare the two head to head (different years and models), and Cursor can itself run Claude
      models, so say "Claude Code" (the agent) rather than "Claude".
+5. Say that the CLAUDE.md size question is also a small window into how sophisticated people are at
+   building AI into their development: how well prepared they are to guide an agent may affect what
+   it produces. It cannot explain everything.
+   - Needs for the pass: keep it "a small window". Longer files did not come with smaller costs, and
+     54% start with the line /init writes, so length partly reflects the tool, not the person.
+     Settle together with C.
 
 ## Raised by Claude, not decided yet
 - A. Related Work: "analyzed 253 ... files and find" should be "found".
