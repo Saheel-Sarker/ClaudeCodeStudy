@@ -1,0 +1,24 @@
+# Edit list
+
+Collect changes here, then make them all in one pass so voice and message fit together.
+Nothing below is applied to report.tex until I say "do the pass".
+
+## My changes
+1. Voice: the report should sound like me and how I would put things.
+2. Introduction, first paragraph: agents promise more than speed (speed, baseline quality,
+   cognitive offloading and so on).
+3. Theme to carry through: models get better, but where does an engineer still fit and matter,
+   if they still do? (longevity, maintainability, scalability, quality)
+
+## Raised by Claude, not decided yet
+- A. Related Work: "analyzed 253 ... files and find" should be "found".
+- B. Research Questions: "an Agent" to "an agent"; "Claude Model(s)" to "Claude models".
+- C. RQ2 no longer says that "sophisticated" is measured by instruction file size.
+- D. "JIT group project" may be unclear to a reader outside the course.
+- E. Changes table: the look at adopters whose results diverge says "Not done", but the further
+     analyses partly did it.
+- F. Future Work: the stretch-goal sentence could move to the changes table.
+
+## Limits for the pass
+- 7 to 8 pages (it is at 8 now, so additions need matching trims).
+- Claims stay within what was measured: skill, effort and scalability were not.
