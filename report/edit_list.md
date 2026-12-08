@@ -9,6 +9,11 @@ Nothing below is applied to report.tex until I say "do the pass".
    cognitive offloading and so on).
 3. Theme to carry through: models get better, but where does an engineer still fit and matter,
    if they still do? (longevity, maintainability, scalability, quality)
+4. Introduction: add a short preamble on why Claude Code. My view: Anthropic is the leading company
+   in AI coding agents, with models that consistently land on top of benchmarks.
+   - Needs for the pass: either a dated outside source for "leading / top of benchmarks", or word it
+     as my own view. Also give the practical reason: adoption is visible in a repository
+     (CLAUDE.md, Co-Authored-By lines).
 
 ## Raised by Claude, not decided yet
 - A. Related Work: "analyzed 253 ... files and find" should be "found".
