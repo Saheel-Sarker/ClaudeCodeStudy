@@ -145,29 +145,7 @@ Each effect comes with a 95\% range: the span the true value most likely falls i
 The decision rules for each question were written down and committed before any Claude Code result existed (a practice called pre-registration); I call this the main analysis. Later changes are dated notes, each committed before the outcomes it affects. The analysis ran once, on the final sample. Anything I noticed only after seeing the results is labeled as such in the text.
 
 \paragraph{Reading the verdicts}
-Each question has a written rule that turns results into a verdict, and every result also gets a certainty label.
-
-\begin{center}\small
-\begin{tabular}{@{}l l p{8.2cm}@{}}
-\toprule
-Verdict & Used for & Plain meaning \\
-\midrule
-holds & RQ1 & The Cursor pattern shows up again \\
-mixed & RQ1 & It matches in some months or outcomes, not others \\
-does not hold & RQ1, speed & The gain is still clear at months 2 and 3, so it lasts \\
-not shown & RQ1 & No clear effect where the pattern needs one (not the same as no effect) \\
-supported & RQ2, RQ3 & The larger group (RQ2) or window 3 (RQ3) is lower on both warnings and complexity (lower is better) \\
-not supported & RQ2, RQ3 & Higher on both, or not lower on either \\
-leans supported & RQ2, RQ3 & Lower on one, higher on the other, and the combined score (below) is lower \\
-leans against & RQ2, RQ3 & Lower on one, higher on the other, and the combined score is higher \\
-\midrule
-clear & any result & The 95\% range stays above or below zero: too large to be luck \\
-not clear & any result & Chance could still explain it \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-So ``supported, not clear'' means the data point that way, but chance could explain it.
+Each question has a written rule that turns results into a verdict. For RQ1, \emph{holds} means the Cursor pattern shows up again, \emph{mixed} means it matches in some months or outcomes but not others, and \emph{not shown} means there is no effect. For RQ2 and RQ3, \emph{supported} means costs were smaller for larger files or later adopters, and \emph{not supported} means they were not; \emph{leans supported} or \emph{leans against} means warnings and complexity point different ways, so the combined score (below) decides. Separately, every result is \emph{clear} or \emph{not clear}, which says whether it could be luck: ``supported, not clear'' means the data point that way, but chance could explain it.
 
 \paragraph{RQ1}
 \emph{Does the Cursor pattern show up again?}
