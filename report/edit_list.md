@@ -74,6 +74,20 @@ Done by me on Overleaf: the opening now names speed, quality and handing off (it
 - E and F no longer apply while the changes table is commented out. Check whether the course
   expects changes from the proposal to be listed.
 
+## From the full read-through (2026-12-09)
+Still to apply from earlier: Approach RQ1/RQ2/RQ3 and Outcomes drafts (report/drafts_approach.md),
+Intro preamble (items 4 and 5), slips A, B, D, G, and C (link "sophisticated" to file length).
+New:
+- I. Spelling: pick American throughout (analyze, neighbor, labeled); currently mixed with analyse,
+     neighbouring, labelled.
+- J. Further Analyses, "Growth or worse code?": "size is accounted for twice here" is confusing;
+     explain in one plain sentence or drop.
+- K. Data, Adopters: "every window" is used before windows are defined (Method); add a pointer.
+- L. Abstract: add one sentence on the engineer question and one on why Claude Code.
+- M. Title: "Velocity" vs "speed" everywhere else.
+- N. Appendix A quotes 41/65/88% (hand ratings) while RQ2 quotes 52/71/86% (model ratings); label them.
+- O. Page budget: at 8 pages now; check after the pass and trim if it spills onto 9.
+
 ## Limits for the pass
 - 7 to 8 pages (it is at 8 now, so additions need matching trims).
 - Claims stay within what was measured: skill, effort and scalability were not.
