@@ -77,7 +77,7 @@
 \maketitle
 
 \begin{abstract}
-AI coding agents promise to speed up software work, but do they cost code quality? He et al.\ studied open-source projects that began using the Cursor coding agent. They measured how fast work landed and, with SonarQube, a code-checking tool, how many warnings it raised and how complex the code was. Compared with similar projects that did not adopt it, these projects sped up for a few months but saw a lasting drop in code quality. I repeated their study on 354 GitHub projects that adopted Claude Code in 2025--26, after first reproducing the original paper's main table exactly on its own data. I also asked two new questions: do projects with longer agent instruction files fare better, and do projects that adopted after newer model releases fare better? The quality cost remained largely the same: warnings were 24.7\% and complexity 52.6\% above what was expected without Claude Code, close to Cursor's results, and both stayed up through the four months I followed. The speed gain was larger than Cursor's (lines added +139\%) and lasted longer, though part of it is probably a rebound after a quiet spell before adoption. Neither longer instruction files nor newer model releases came with clearly smaller costs, although I could not see which model each project used. A closer look, chosen after seeing these results, suggests that much of the cost may come from projects growing and from unusual projects, and that in ongoing coding projects the speed gain fades as it did with Cursor. In short, Claude Code brings a bigger speed boost than Cursor with about the same cost to code quality, so keeping quality up remains the developers' job.
+AI coding agents promise to speed up software work, but do they cost code quality? He et al.\ studied open-source projects that began using the Cursor coding agent. They measured how fast work landed and, with SonarQube, a code-checking tool, how many warnings it raised and how complex the code was. Compared with similar projects that did not adopt it, these projects sped up for a few months but saw a lasting drop in code quality. I repeated their study on 354 GitHub projects that adopted Claude Code in 2025--26, after first reproducing the original paper's main table exactly on its own data. I also asked two new questions: do projects with longer agent instruction files fare better, and do projects that adopted after newer model releases fare better? The quality cost was about the same as with Cursor: warnings were 24.7\% and complexity 52.6\% above what was expected without Claude Code, and both stayed up through the four months I followed. The speed gain was larger than Cursor's (lines added +139\%) and lasted longer, though part of it is probably a rebound after a quiet spell before adoption. Neither longer instruction files nor newer model releases came with clearly smaller costs, although I could not see which model each project used. A closer look, chosen after seeing these results, suggests that much of the cost may come from projects growing and from unusual projects, and that in ongoing coding projects the speed gain fades as it did with Cursor. In short, Claude Code brings a bigger speed boost than Cursor with about the same cost to code quality, so keeping quality up remains the developers' job.
 \end{abstract}
 
 \section{Introduction}
@@ -128,7 +128,7 @@ Following~\cite{he2026}, adopters are non-fork repositories with at least 10 sta
 Each adopter gets up to three matched repositories: projects in the same primary language that looked most like it before it adopted. The match uses a propensity score, an estimate of how likely a repository was to adopt, based on its public GitHub activity (from GH Archive) in the months before adoption. As in the original, a repository is ruled out as a match only if it ever had a \texttt{CLAUDE.md}. Matched repositories may therefore use other AI coding tools, which would make the measured effect smaller, not larger. The score separates adopters from other projects only slightly better than a coin flip (an AUC of 0.62, where 0.5 is a coin flip; the original had 0.83 to 0.91), so the matched repositories are rougher look-alikes (Section~\ref{sec:threats}).
 
 \paragraph{Outcomes}
-I scan each project once a month, from six months before to four months after the adoption month, with SonarQube Community 25.4, the version the original used. For speed, \emph{commits} and \emph{lines added} measure how much work lands. For quality, where higher is worse:
+I scan each project once a month, from six months before to four months after the adoption month, with SonarQube Community 25.4, the version the original used. For speed, \emph{commits} (saved changes to the code) and \emph{lines added} measure how much work lands. For quality, where higher is worse:
 \begin{itemize}
 \item \emph{Warnings}: issues that SonarQube's default rules report, such as unused variables or overly long functions (possible mistakes or messy code).
 \item \emph{Complexity} (cognitive complexity): how hard the code is to follow: each choice (an if or a loop) adds a point, and choices inside other choices add more.
@@ -147,7 +147,11 @@ Each effect comes with a 95\% range: the span the true value most likely falls i
 The decision rules for each question were written down and committed before any Claude Code result existed (a practice called pre-registration); I call this the main analysis. Later changes are dated notes, each committed before the outcomes it affects. The analysis ran once, on the final sample. Anything I noticed only after seeing the results is labeled as such in the text.
 
 \paragraph{Reading the verdicts}
-Each question has a written rule that turns results into a verdict. For RQ1, \emph{holds} means the Cursor pattern shows up again, \emph{mixed} means it matches in some months or outcomes but not others, and \emph{not shown} means no clear effect where the pattern needs one (not the same as no effect). For speed only, \emph{does not hold} means the gain is still clear at months 2 and 3, so it lasts. For RQ2 and RQ3, \emph{supported} means the larger group (RQ2) or window 3 (RQ3) has lower costs on both warnings and complexity, and \emph{not supported} means costs are higher on both or not lower on either; \emph{leans supported} or \emph{leans against} means one is lower and the other higher, so the combined score (below) decides which way it leans. Separately, every result is \emph{clear} or \emph{not clear}, which says whether it could be luck: ``supported, not clear'' means the data point that way, but chance could explain it.
+Each question has a written rule that turns its results into two labels.
+\begin{itemize}
+\item \emph{Direction.} For RQ1: \emph{holds} (the Cursor pattern shows up again), \emph{mixed} (it matches in some months or outcomes but not others), \emph{does not hold} (speed only: the gain is still clear at months 2 and 3, so it lasts) or \emph{not shown} (no clear effect where the pattern needs one, which is not the same as no effect). For RQ2 and RQ3: \emph{supported} (the larger group, or window 3, has lower costs on both warnings and complexity; lower is better), \emph{not supported} (higher on both, or not lower on either), or \emph{leans supported} or \emph{leans against} (lower on one, higher on the other, so the combined score, below, decides).
+\item \emph{Certainty.} \emph{Clear} means the 95\% range stays above or below zero, too large to be luck; \emph{not clear} means chance could still explain it. So ``supported, not clear'' means the data point that way, but chance could explain it.
+\end{itemize}
 
 \paragraph{RQ1}
 \emph{Does the Cursor pattern show up again?}
@@ -246,17 +250,17 @@ The checks in \Cref{tab:checks} barely change the verdicts. Without the 88 match
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}p{1.45cm}p{2.25cm}p{2.4cm}p{2.0cm}@{}}
 \toprule
-Outcome & Cursor (paper) & Claude Code & Gap from Cursor \\
+Outcome & Cursor (paper) & Claude Code & Versus Cursor \\
 \midrule
 Commits & +2.6 [$-$6, 12] & +32.3 [23, 42] & Higher \\
 Lines added & +28.6 [4, 58] & +138.6 [96, 191] & Higher \\
-Warnings & +30.3 [18, 44] & +24.7 [10, 41] & Within chance \\
-Duplication & +7.0 [$-$2, 17] & $-$1.2 [$-$10, 9] & Within chance \\
-Complexity & +41.6 [28, 57] & +52.6 [31, 78] & Within chance \\
+Warnings & +30.3 [18, 44] & +24.7 [10, 41] & Cannot be told apart \\
+Duplication & +7.0 [$-$2, 17] & $-$1.2 [$-$10, 9] & Cannot be told apart \\
+Complexity & +41.6 [28, 57] & +52.6 [31, 78] & Cannot be told apart \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize ``Within chance'' means the gap from Cursor could be chance; the verdicts from the rules of Section~\ref{sec:method} are in the text. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
+\footnotesize ``Cannot be told apart'' means the gap from Cursor could be chance; the verdicts from the rules of Section~\ref{sec:method} are in the text. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
 \end{table}
 
 \subsection{RQ2: Instruction Size}
@@ -311,7 +315,7 @@ A window shows when a project adopted, not which model it used. Only 140 of the 
 \footnotesize
 \begin{tabular}{@{}lrrp{3.6cm}@{}}
 \toprule
-Window & Commits & Claude & Models named most \\
+Window & Commits & With line & Models named most \\
 \midrule
 Window 1 & 19,934 & 7.9\% & none (older versions named no model) \\
 Window 2 & 51,234 & 13.7\% & Opus 4.6, Opus 4.5, Opus 4.7 \\
@@ -319,7 +323,7 @@ Window 3 & 55,775 & 14.0\% & Opus 4.8, Fable 5, Opus 4.7 \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize Counted over all sampled adopters with a commit list (91, 125 and 215), not only those used in the analysis. Opus, Sonnet and Fable are Anthropic's Claude models.
+\footnotesize Counted over all sampled adopters with a commit list (91, 125 and 215), so they are larger than the 89, 122 and 143 used in the analysis. Opus, Sonnet and Fable are Anthropic's Claude models.
 \end{table}
 \subsection{Checks}
 Every check is one row of \Cref{tab:checks}; I discuss a check in the text only where it changes the story.
@@ -367,7 +371,7 @@ These analyses go beyond the main analysis. I planned and ran them after seeing 
 
 \begin{table}[t]
 \centering
-\caption{Further analysis: change after adoption with 95\% ranges, per 1,000 lines of code unless stated. Chosen after seeing the main results.}
+\caption{Further analysis: change after adoption in percent, with 95\% ranges. Project size is the change in total lines of code; warnings and complexity are per 1,000 lines. Chosen after seeing the main results.}
 \label{tab:explore}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -452,6 +456,6 @@ In my 50 hand ratings (not the model's ratings quoted for RQ2), the share rated 
 
 \section{Sample and Scan Details}
 \label{app:sample}
-The environment is pinned: R 4.3.3 and the authors' package versions. Of the 78 sampled adopters left out, 69 were late adopters the scan did not reach; of the other 9, 5 had a month that could not be scanned, 2 had no matched repository scanned in full, and 2 seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample. The model works on a log scale, so an estimated effect $\beta$ becomes a percent change as $100(e^{\beta}-1)$. The combined score used for RQ2 and RQ3 is $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. Windows skipped files whose names it does not allow in five projects (under 1\% of files in four; 4,140 of 10,280 generated documentation files in the fifth). The Linux rescan differed because Windows also analyzes hidden folders such as \texttt{.github}, and two React rules fire only on Windows.
+The environment is pinned: R 4.3.3 and the authors' package versions. Of the 78 sampled adopters left out, 69 were late adopters the scan did not reach; of the other 9, 5 had a month that could not be scanned, 2 had no matched repository scanned in full, and 2 seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample. The model works on a log scale, so an estimated effect $\beta$ becomes a percent change as $100(e^{\beta}-1)$. The combined score used for RQ2 and RQ3 is $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. The Windows operating system skipped files whose names it does not allow in five projects (under 1\% of files in four; 4,140 of 10,280 generated documentation files in the fifth). The Linux rescan differed because the Windows setup also analyzes hidden folders such as \texttt{.github}, and two React rules fire only on Windows.
 
 \end{document}
