@@ -201,9 +201,7 @@ Adoption dates fall into three windows set by two model releases whose dates I f
 
 \subsection{Sample}
 \label{sec:sample}
-Of the 432 adopters sampled, two have no GitHub activity record under their current names, probably because they were renamed, so their matching inputs cannot be computed. I leave them out of every test; He et al.\ do not say how they handled this case. Of the other 430, I use 354: 89 in window 1, 122 in window 2 and 143 in window 3. No window falls below 50, so none is merged. The 76 not used are 69 window 3 adopters that the scan did not reach before the cutoff, 5 with a month that could not be scanned, and 2 with no matched repository scanned in full. Those reached were taken in a fixed random order, so they are still a random subset.
-
-The adopters used have 1,032 matched repositories: 343 adopters keep all three and 11 keep two. Of these matched repositories, 88 hold another AI tool's configuration file. For RQ1, the weights that correct for the heavier sampling are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3 adopters. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample.
+I sampled 432 adopters and use 354: 89 in window 1, 122 in window 2 and 143 in window 3, so no window falls below 50 and none is merged. The other 78 were left out for four reasons: 69 late adopters that the scan did not reach before the cutoff (those reached were taken in a fixed random order, so the adopters used are still a random subset), 5 with a month that could not be scanned, 2 with no matched repository scanned in full, and 2 whose repositories seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). Each adopter has two or three matched repositories (1,032 in all), and 88 of them hold another AI tool's configuration file. Because early windows were sampled more heavily, the overall RQ1 effect weights adopters back to each window's true share (Appendix~\ref{app:sample}).
 
 \subsection{RQ1: Does the Cursor Pattern Hold?}
 \Cref{tab:rq1} gives the overall effects. In short, the quality costs look like Cursor's, but the speed gain is larger and lasts longer.
@@ -418,5 +416,9 @@ On 50 randomly chosen files, my ratings and the model's agree on Yes versus not-
 
 \paragraph{Size and rating}
 In my hand ratings, the share rated Yes rises from 41\% to 65\% and 88\% across thirds of instruction size, and size correlates with my rating at 0.47 (correlation of rankings). Size therefore tracks content, but loosely, which is why the rating is a separate check rather than the main measure. Of the 354 adopters used, the model rated 247 Yes and 107 not Yes.
+
+\section{Sample Details}
+\label{app:sample}
+The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample.
 
 \end{document}
