@@ -10,19 +10,22 @@ Agents only report. Nothing is changed until the author approves it and it goes 
 
 | Finding (short) | Report commit | Runs flagged | Max readers | Status |
 |---|---|---|---|---|
-| Verdict words overlap and read as contradictory | ccb4b33 | 1 | 3 | open, not yet fixed |
-| Combined score formula and "51% vs 183%" | ccb4b33 | 1 | 3 | open |
-| Lines-added numbers hard to reconcile | ccb4b33 | 1 | 3 | open |
-| Matching score / AUC jargon | ccb4b33 | 1 | 3 | open |
-| Sample counts and weights | ccb4b33 | 1 | 3 | open |
-| RQ2 opening sentence overlong | ccb4b33 | 1 | 3 | open |
-| Kappa / rank correlation jargon | ccb4b33 | 1 | 3 | open |
-| Further Analyses table and "corrects twice" | ccb4b33 | 1 | 3 | open |
-| Method paragraph overloaded | ccb4b33 | 1 | 3 | open |
-| Reproduction paragraph footnote and 89 months | ccb4b33 | 1 | 3 | open |
-| Windows named without dates | ccb4b33 | 1 | 2 | open |
-| Model names and Co-Authored-By unexplained | ccb4b33 | 1 | 2 | open |
-| Pre-registration / decision rules / main analysis names | ccb4b33 | 1 | 2 | open |
-| Warnings and complexity explained in programmer words | ccb4b33 | 1 | 2 | open |
+| Verdict words overlap and read as contradictory | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Combined score formula and "51% vs 183%" | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Lines-added numbers hard to reconcile | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Matching score / AUC jargon | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Sample counts and weights | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| RQ2 opening sentence overlong | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Kappa / rank correlation jargon | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Further Analyses table and "corrects twice" | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Method paragraph overloaded | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Reproduction paragraph footnote and 89 months | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Windows named without dates | ccb4b33 | 1 | 2 | fixed in next version, re-check |
+| Model names and Co-Authored-By unexplained | ccb4b33 | 1 | 2 | fixed in next version, re-check |
+| Pre-registration / decision rules / main analysis names | ccb4b33 | 1 | 2 | fixed in next version, re-check |
+| Warnings and complexity explained in programmer words | ccb4b33 | 1 | 2 | fixed in next version, re-check |
 
 Details: findings/2026-12-09_ccb4b33.md
+
+Run 2 should use the new report commit. A finding that shows up again there means the fix did not work.
+Not applied: RQ2 opening sentence (author's wording), windows-with-dates in figures, lines-added-by-month table.
