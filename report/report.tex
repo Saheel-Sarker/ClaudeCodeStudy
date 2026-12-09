@@ -374,18 +374,15 @@ These analyses go beyond the main analysis. I planned and ran them after seeing 
 \caption{Further analysis: change after adoption in percent, with 95\% ranges. Project size is the change in total lines of code; warnings and complexity are per 1,000 lines. Chosen after seeing the main results.}
 \label{tab:explore}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
  & All & Steady & Ongoing & Cursor \\
  & (354) & size (234) & (169) & \\
 \midrule
-Project size & +40 & +6 & +19$^{*}$ & +35 \\
- & [+22, +61] & [$-$7, +21] & [+2, +38] & [+22, +49] \\
-Warnings & $-$8 & $-$3 & $-$1 & +2 \\
- & [$-$17, +2] & [$-$8, +3] & [$-$7, +5] & [$-$5, +9] \\
-Complexity & +15 & +4 & +3 & +9 \\
- & [+4, +27] & [$-$2, +11] & [$-$3, +9] & [+1, +18] \\
+Project size & +40 [22, 61] & +6 [$-$7, 21] & +19$^{*}$ [2, 38] & +35 [22, 49] \\
+Warnings & $-$8 [$-$17, 2] & $-$3 [$-$8, 3] & $-$1 [$-$7, 5] & +2 [$-$5, 9] \\
+Complexity & +15 [4, 27] & +4 [$-$2, 11] & +3 [$-$3, 9] & +9 [1, 18] \\
 \bottomrule
 \end{tabular}
 \\[2pt]
