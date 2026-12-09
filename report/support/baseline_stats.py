@@ -1,5 +1,5 @@
 """Typical adopter activity in the six months before adoption (descriptive baseline for the report).
-Reads data/interim/panel_monthly.csv; writes nothing. Run: python -I report/support/baseline_stats.py"""
+NOT the source of the report numbers: this covers 424 adopters with all months, not the 354 sample (about 70 near-empty extra projects pull the median down). The report numbers (median 4 commits, 185 lines added; means 45 and about 45,000) were recomputed on the 354 by the main session. Reads data/interim/panel_monthly.csv; writes nothing. Run: python -I report/support/baseline_stats.py"""
 import csv, statistics as st
 rows = list(csv.DictReader(open('data/interim/panel_monthly.csv', encoding='utf8')))
 def rel(t, e):

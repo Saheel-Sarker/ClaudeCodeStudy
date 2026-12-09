@@ -140,7 +140,7 @@ The original scanned a fixed 20-month window; mine is shorter because scanning t
 \label{sec:method}
 All questions use the same design, known as difference-in-differences: each adopter is compared with its matched repositories, before and after the adoption month, so that changes that hit all repositories at once (such as a new tooling release) cancel out. As in the original, I use the method of Borusyak et al.~\cite{borusyak2024}.
 
-In plain terms, it learns from the matched repositories, and from each adopter's own months before adoption, how the adopter would most likely have developed without Claude Code, allowing for its size, age, contributors, stars and issues opened; the effect is the gap between what happened and that prediction. For example, if an adopter would be expected to have 100 warnings two months after adopting and has 125, the effect for that month is +25\%. Percentages are read this way throughout: +100\% means twice what was expected, and +815\% about nine times. Typical activity is small: in the six months before adoption, the median adopter makes 1 commit and adds 6 lines a month, and the means (43 commits, about 40,000 lines) are pulled up by a few large projects, so a large percentage can be a small amount of code. The overall effect averages these monthly gaps over the follow-up, and the monthly effects show whether a change fades.
+In plain terms, it learns from the matched repositories, and from each adopter's own months before adoption, how the adopter would most likely have developed without Claude Code, allowing for its size, age, contributors, stars and issues opened; the effect is the gap between what happened and that prediction. For example, if an adopter would be expected to have 100 warnings two months after adopting and has 125, the effect for that month is +25\%. Percentages are read this way throughout: +100\% means twice what was expected, and +815\% about nine times. Typical activity is small: in the six months before adoption, a typical adopter month has 4 commits and 185 lines added (the median), and the means (45 commits, about 45,000 lines) are pulled up by a few large projects, so a large percentage can be a small amount of code. The overall effect averages these monthly gaps over the follow-up, and the monthly effects show whether a change fades.
 
 Each effect comes with a 95\% range: the span the true value most likely falls in. When that range stays above (or below) zero, the effect is too large to be luck, and I call it \emph{clear}; otherwise it is \emph{not clear}.
 
@@ -306,7 +306,7 @@ The middle window stands out: window 2 has the largest costs (warnings +41.9\%, 
 
 For speed, lines added are still clearly up at months 2 and 3 only in window 2; in windows 1 and 3 the gain is clear at month 2 but not at month 3.
 
-A window shows when a project adopted, not which model it used. Only 140 of the 354 adopters have a commit with a \texttt{Co-Authored-By} line that names a model, and only 8\% to 14\% of commits carry such a line, so for most projects and commits I cannot tell the model and the windows blur into each other (\Cref{tab:trailers}).
+A window shows when a project adopted, not which model it used. Only 140 of the 354 adopters have a commit in their first four months after adoption whose \texttt{Co-Authored-By} line names a Claude model version, and only 8\% to 14\% of commits carry such a line, so for most projects and commits I cannot tell the model and the windows blur into each other (\Cref{tab:trailers}).
 
 \begin{table}[t]
 \centering
