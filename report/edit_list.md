@@ -37,7 +37,12 @@ Nothing below is applied to report.tex until I say "do the pass".
    d. RQ1: say up front that +138.6% lines added is probably too high (quiet spell before adoption).
    e. RQ3: shorten the Co-Authored-By discussion to about two sentences; the table carries the detail.
    f. Fewer numbers in the text where a table or figure already shows them.
-   Keep the "months before adoption" paragraph.
+   g. Split the "months before adoption" paragraph (replaces d's wording):
+      RQ1 keeps this: "One caution: adopters wrote less than expected three and four months before
+      adopting, so part of the jump may be a rebound, and +138.6% is probably too high. Warnings were
+      also already drifting up (Section~\ref{sec:threats})."
+      Move the month-by-month numbers and the note on how the test differs from the original's into
+      Threats, "Cause and effect", merged with the sentence about the dip that is already there.
 
 Done by me on Overleaf: the opening now names speed, quality and handing off (item 2).
 
