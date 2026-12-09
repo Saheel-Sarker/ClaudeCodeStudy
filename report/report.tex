@@ -254,13 +254,13 @@ Outcome & Cursor (paper) & Claude Code & Versus Cursor \\
 \midrule
 Commits & +2.6 [$-$6, 12] & +32.3 [23, 42] & Higher \\
 Lines added & +28.6 [4, 58] & +138.6 [96, 191] & Higher \\
-Warnings & +30.3 [18, 44] & +24.7 [10, 41] & Cannot be told apart \\
-Duplication & +7.0 [$-$2, 17] & $-$1.2 [$-$10, 9] & Cannot be told apart \\
-Complexity & +41.6 [28, 57] & +52.6 [31, 78] & Cannot be told apart \\
+Warnings & +30.3 [18, 44] & +24.7 [10, 41] & Similar \\
+Duplication & +7.0 [$-$2, 17] & $-$1.2 [$-$10, 9] & Similar \\
+Complexity & +41.6 [28, 57] & +52.6 [31, 78] & Similar \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize ``Cannot be told apart'' means the gap from Cursor could be chance; the verdicts from the rules of Section~\ref{sec:method} are in the text. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
+\footnotesize ``Similar'' means the two results cannot be told apart: the gap could be chance; the verdicts from the rules of Section~\ref{sec:method} are in the text. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
 \end{table}
 
 \subsection{RQ2: Instruction Size}
@@ -277,20 +277,20 @@ The checks mostly agree. Splitting adopters into just two halves, shorter and lo
 \begin{tikzpicture}
 \begin{groupplot}[
   group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.9cm},
-  scale only axis, width=4.6cm, height=2.7cm, effectplot,
+  scale only axis, width=4.6cm, height=2.7cm, effectplot, xticklabel style={align=center},
   xmin=0.5, xmax=3.5, xtick={1,2,3}, ymin=-25,
 ]
-\nextgroupplot[title={Warnings}, xticklabels={small,medium,large}, xlabel={File size}, ylabel={By size: change (\%)}]
+\nextgroupplot[title={Warnings}, xticklabels={small\\(121),medium\\(115),large\\(118)}, xlabel={File size}, ylabel={By size: change (\%)}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoWarnings};
-\nextgroupplot[title={Complexity}, xticklabels={small,medium,large}, xlabel={File size}]
+\nextgroupplot[title={Complexity}, xticklabels={small\\(121),medium\\(115),large\\(118)}, xlabel={File size}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoComplexity};
-\nextgroupplot[title={Combined score}, xticklabels={small,medium,large}, xlabel={File size}]
+\nextgroupplot[title={Combined score}, xticklabels={small\\(121),medium\\(115),large\\(118)}, xlabel={File size}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoGolf};
-\nextgroupplot[title={Warnings}, xticklabels={1,2,3}, xlabel={Window}, ylabel={By window: change (\%)}]
+\nextgroupplot[title={Warnings}, xticklabels={1\\(89),2\\(122),3\\(143)}, xlabel={Window}, ylabel={By window: change (\%)}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeWarnings};
-\nextgroupplot[title={Complexity}, xticklabels={1,2,3}, xlabel={Window}]
+\nextgroupplot[title={Complexity}, xticklabels={1\\(89),2\\(122),3\\(143)}, xlabel={Window}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeComplexity};
-\nextgroupplot[title={Combined score}, xticklabels={1,2,3}, xlabel={Window}]
+\nextgroupplot[title={Combined score}, xticklabels={1\\(89),2\\(122),3\\(143)}, xlabel={Window}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeGolf};
 \end{groupplot}
 \end{tikzpicture}
