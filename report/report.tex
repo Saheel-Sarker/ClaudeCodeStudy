@@ -122,10 +122,10 @@ The released code also miscounts time across a New Year: it counts December 2024
 \subsection{Data}
 \label{sec:data}
 \paragraph{Adopters}
-Following~\cite{he2026}, adopters are non-fork repositories with at least 10 stars that commit a \texttt{CLAUDE.md}, found through GitHub code search; the adoption date is the first commit of that file. I keep repositories that adopted between March 2025 and June 2026 with at least six months of history before and four months after adoption. Code search returns 983,963 \texttt{CLAUDE.md} files; after the filters, about 32 thousand repositories are eligible (an estimate; 95\% range 25 to 39 thousand). Scanning every project monthly is slow, so I scan a random sample: a first draw, plus extra adopters so that each of the three adoption-date windows (Section~\ref{sec:method}) has enough repositories. All three questions use every adopter that was fully scanned by a fixed cutoff, along with at least one matched repository.
+Following~\cite{he2026}, adopters are non-fork repositories with at least 10 stars that commit a \texttt{CLAUDE.md}, found through GitHub code search; the adoption date is the first commit of that file. I keep repositories that adopted between March 2025 and June 2026 with at least six months of history before and four months after adoption. Code search returns 983,963 \texttt{CLAUDE.md} files; after the filters, about 32 thousand repositories are eligible (an estimate; 95\% range 25 to 39 thousand), so my sample is a small slice of the pool. Scanning every project monthly is slow, so I scan a random sample: a first draw, plus extra adopters so that each of the three adoption-date windows (Section~\ref{sec:method}) has enough repositories. All three questions use every adopter that was fully scanned by a fixed cutoff, along with at least one matched repository.
 
 \paragraph{Matched repositories}
-Each adopter gets three matched repositories: projects in the same primary language that looked most like it before it adopted. The match uses a propensity score, an estimate of how likely a repository was to adopt, based on its public GitHub activity (from GH Archive) in the months before adoption. As in the original, a repository is ruled out as a match only if it ever had a \texttt{CLAUDE.md}. Matched repositories may therefore use other AI coding tools, which would make the measured effect smaller, not larger. As a check, I re-run the RQ1 tests without matched repositories whose default branch holds another AI tool's configuration file, such as \texttt{AGENTS.md}, \texttt{.cursorrules} or Copilot instructions. The score separates adopters from other projects only weakly, more weakly than in the original, so the matched repositories are rougher look-alikes (Section~\ref{sec:threats}).
+Each adopter gets up to three matched repositories: projects in the same primary language that looked most like it before it adopted. The match uses a propensity score, an estimate of how likely a repository was to adopt, based on its public GitHub activity (from GH Archive) in the months before adoption. As in the original, a repository is ruled out as a match only if it ever had a \texttt{CLAUDE.md}. Matched repositories may therefore use other AI coding tools, which would make the measured effect smaller, not larger. As a check, I re-run the RQ1 tests without matched repositories whose default branch holds another AI tool's configuration file, such as \texttt{AGENTS.md}, \texttt{.cursorrules} or Copilot instructions. The score separates adopters from other projects only slightly better than a coin flip (an AUC of 0.62, where 0.5 is a coin flip; the original had 0.83 to 0.91), so the matched repositories are rougher look-alikes (Section~\ref{sec:threats}).
 
 \paragraph{Outcomes}
 I scan each project once a month, from six months before to four months after the adoption month, with SonarQube Community 25.4, the version the original used. For speed, \emph{commits} and \emph{lines added} measure how much work lands. For quality, where higher is worse:
@@ -145,7 +145,27 @@ Each effect comes with a 95\% range: the span the true value most likely falls i
 The decision rules for each question were written down and committed before any Claude Code result existed (a practice called pre-registration); I call this the main analysis. Later changes are dated notes, each committed before the outcomes it affects. The analysis ran once, on the final sample. Anything I noticed only after seeing the results is labeled as such in the text.
 
 \paragraph{Reading the verdicts}
-Each question has a written rule that turns results into a verdict. For RQ1, \emph{holds} means the Cursor pattern shows up again, \emph{mixed} means it matches in some months or outcomes but not others, and \emph{not shown} means there is no effect. For RQ2 and RQ3, \emph{supported} means costs were smaller for larger files or later adopters, and \emph{not supported} means they were not; \emph{leans supported} or \emph{leans against} means warnings and complexity point different ways, so the combined score (below) decides. Separately, every result is \emph{clear} or \emph{not clear}, which says whether it could be luck: ``supported, not clear'' means the data point that way, but chance could explain it.
+Each question has a written rule that turns results into a verdict, and every result also gets a certainty label.
+
+\begin{center}\small
+\begin{tabular}{@{}l l p{8.2cm}@{}}
+\toprule
+Verdict & Used for & Plain meaning \\
+\midrule
+holds & RQ1 & The Cursor pattern shows up again \\
+mixed & RQ1 & It matches in some months or outcomes, not others \\
+not shown & RQ1 & There is no effect \\
+supported & RQ2, RQ3 & Costs were smaller for larger files or later adopters \\
+not supported & RQ2, RQ3 & They were not \\
+leans supported, leans against & RQ2, RQ3 & Warnings and complexity point different ways, so the combined score (below) decides \\
+\midrule
+clear & any result & The 95\% range stays above or below zero: too large to be luck \\
+not clear & any result & Chance could still explain it \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So ``supported, not clear'' means the data point that way, but chance could explain it.
 
 \paragraph{RQ1}
 \emph{Does the Cursor pattern show up again?}
@@ -156,7 +176,7 @@ Each question has a written rule that turns results into a verdict. For RQ1, \em
 Anything in between is ``mixed'', and no effect is ``not shown''. For each outcome I also say whether Claude Code and Cursor ``differ'' or ``cannot be told apart''. The two studies average different follow-up lengths, so I plot months 0 to 3 for both (Cursor re-estimated from the authors' data) and report a check on the months before adoption.
 
 \paragraph{RQ2}
-\emph{Do larger instruction files go with smaller costs?} Size is the number of lines in \texttt{CLAUDE.md}, plus any file it imports with \texttt{@} (one level deep), at the adoption commit; files that only point to another file are counted separately. I split adopters into three equal groups (small, medium, large) and compare the large group with the small one on warnings, complexity and a \emph{combined score}, $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$, which goes up if either outcome goes up. Each result gets one verdict from the key above, and is clear or not clear. I run two checks. One splits adopters at the median into two halves, shorter and longer files. The other compares by content instead of size: Claude Opus 5.5 rated, with a written rubric, whether each file gives the AI quality instructions (Yes or not Yes), before any outcome was estimated. My own ratings of 50 files, made without seeing the model's, agreed moderately (Appendix~\ref{app:rating}).
+\emph{Do larger instruction files go with smaller costs?} Size is the number of lines in \texttt{CLAUDE.md}, plus any file it imports with \texttt{@} (one level deep), at the adoption commit; files that only point to another file are counted separately. I split adopters into three equal groups (small, medium, large) and compare the large group with the small one on warnings, complexity and a \emph{combined score}, one number that goes up if either outcome goes up (formula in Appendix~\ref{app:sample}). Each result gets one verdict from the key above, and is clear or not clear. I run two checks. One splits adopters at the median into two halves, shorter and longer files. The other compares by content instead of size: Claude Opus 5.5 rated, with a written rubric, whether each file gives the AI quality instructions (Yes or not Yes), before any outcome was estimated. My own ratings of 50 files, made without seeing the model's, agreed moderately (Appendix~\ref{app:rating}).
 
 \paragraph{RQ3}
 \emph{Do later adopters pay a smaller cost?} I split adoption dates at two model releases whose dates I fixed in advance: Sonnet~4.5 (29 September 2025) and Opus~4.6 (5 February 2026). That gives window 1 (March 2025 to Sonnet~4.5), window 2 (then to Opus~4.6) and window 3 (then to June 2026). Sonnet and Opus are Claude model families, and a higher version number means a newer model. I compare window 3 with window 1 using the same verdicts and combined score, and check whether lines added are still clearly up at months 2 and 3 in each window. A window with fewer than 50 adopters is too small to compare, so it is merged with its neighbor. As a check, I also look for a trend across windows.
@@ -221,7 +241,7 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 
 \subsection{Sample}
 \label{sec:sample}
-I sampled 432 adopters and use 354: 89 in window 1, 122 in window 2 and 143 in window 3, so no window falls below 50 and none is merged. The other 78 were left out for four reasons: 69 late adopters that the scan did not reach before the cutoff (those reached were taken in a fixed random order, so the adopters used are still a random subset), 5 with a month that could not be scanned, 2 with no matched repository scanned in full, and 2 whose repositories seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). Each adopter has two or three matched repositories (1,032 in all), and 88 of them hold another AI tool's configuration file. Early windows were sampled more heavily, so the overall RQ1 effect counts each adopter in proportion to its window's true share, which keeps every window fairly represented (Appendix~\ref{app:sample}).
+I sampled 432 adopters and use 354: 89 in window 1, 122 in window 2 and 143 in window 3, so no window falls below 50 and none is merged. The other 78 were left out for four reasons: 69 late adopters that the scan did not reach before the cutoff (those reached were taken in a fixed random order, so the adopters used are still a random subset), 5 with a month that could not be scanned, 2 with no matched repository scanned in full, and 2 whose repositories seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). Each adopter has two or three matched repositories (1,032 in all), and 88 of them hold another AI tool's configuration file. Early windows were sampled more heavily, so I weight each adopter so that every window counts as much as its real share of adopters in the pool (Appendix~\ref{app:sample}).
 
 \subsection{RQ1: Does the Cursor Pattern Hold?}
 \Cref{tab:rq1} gives the overall effects. In short, the quality costs look like Cursor's, but the speed gain is larger and lasts longer.
@@ -230,7 +250,7 @@ I sampled 432 adopters and use 354: 89 in window 1, 122 in window 2 and 143 in w
 After adoption, SonarQube warnings rise by 24.7\% and cognitive complexity by 52.6\% (compared with what was expected without Claude Code), and both are still clearly up at months 2 and 3, so both \emph{hold}. This is similar to how warnings rose by +30.3\% and complexity rose +41.6\% for Cursor projects in the original study. The gap between the two studies is smaller than the uncertainty in either. Duplicated lines do not move.
 
 \paragraph{Speed}
-Commits rise by 32.3\% and lines added by 138.6\%, both clearly more than with Cursor (+2.6\% and +28.6\%). One caution: adopters wrote less than expected three and four months before adopting, so part of the jump may be a rebound, and the 138.6\% is probably too high. Warnings were also already drifting up (Section~\ref{sec:threats}). Month by month, lines added jump in the adoption month (+815\%, about nine times the expected level, against about four times for Cursor) and then shrink (\Cref{fig:rq1}): +117\%, +83\%, +49\% and +42\% in months 1 to 4. The overall +138.6\% is lower than the first-month peak because it averages in these smaller later months. Cursor's gain was gone by month 2, so for lines added the Cursor pattern does not hold: the gain fades, but more slowly.
+Commits rise by 32.3\% and lines added by 138.6\%, both clearly more than with Cursor (+2.6\% and +28.6\%). One caution: adopters wrote less than expected three and four months before adopting, so part of the jump may be a rebound, and the 138.6\% is probably too high. Warnings were also already drifting up (Section~\ref{sec:threats}). Month by month, lines added jump in the adoption month (+815\%, about nine times the expected level, against about four times for Cursor) and then shrink (\Cref{fig:rq1}): +117\%, +83\%, +49\% and +42\% in months 1 to 4 (\Cref{fig:rq1} stops at month 3, where Cursor's data stops). The overall +138.6\% is lower than the first-month peak because it averages in these smaller later months. Cursor's gain was gone by month 2, so for lines added the Cursor pattern does not hold: the gain fades, but more slowly.
 
 \paragraph{Checks}
 The checks in \Cref{tab:checks} barely change the verdicts. Without the 88 matched repositories that use other AI tools, all three effects grow slightly (lines added +147\%, warnings +27\%, complexity +59\%), the direction expected, since matched repositories that use agents too would shrink the gap. Using only the first random draw of adopters (147) changes one thing: lines added becomes \emph{mixed} (it matches the Cursor pattern in some months but not others), because it is still clearly up at month 2 but not at month 3.
@@ -311,7 +331,7 @@ Window 3 & 55,775 & 14.0\% & Opus 4.8, Fable 5, Opus 4.7 \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize Counted over all sampled adopters with a commit list (91, 125 and 215), not only those used in the analysis.
+\footnotesize Counted over all sampled adopters with a commit list (91, 125 and 215), not only those used in the analysis. Opus, Sonnet and Fable are Anthropic's Claude models.
 \end{table}
 \subsection{Checks}
 Every check is one row of \Cref{tab:checks}; I discuss a check in the text only where it changes the story.
@@ -345,7 +365,7 @@ The speed gain does not carry over: it is larger and fades more slowly. I see fo
 \begin{itemize}
 \item \emph{The tool commits for the user.} Commits rise by 32\% with Claude Code but not clearly with Cursor. Claude Code runs in the terminal and can commit on its own, and between 8\% and 14\% of adopters' commits in their first four months carry its \texttt{Co-Authored-By} line. Comparing commits with and without that line would show how much of the gain is the agent's own commits.
 \item \emph{A quiet spell before adoption.} Adopters wrote less than usual before adopting, so part of the jump is probably a rebound (Section~\ref{sec:results}). Matching on the recent trend in activity, not only its level, would test this.
-\item \emph{Newer models and longer tasks.} My adopters used models released up to a year after the Cursor study ended, which can take on larger tasks. RQ3 gives only weak support: the lasting gain is clear in window 2 only, not in the latest window.
+\item \emph{Newer models and longer tasks.} My adopters used models released up to a year after the Cursor study ended, which can take on larger tasks. RQ3 gives little support: the lasting gain is clear in window 2 only, not in the latest window.
 \item \emph{Shorter follow-up.} My overall effect averages months 0 to 4. The big jump in the first months counts for more in a short average than in a long one, which explains part of the gap in Table~\ref{tab:rq1} but not the monthly gap in \Cref{fig:rq1}, which compares the same months.
 \end{itemize}
 
@@ -353,11 +373,11 @@ The speed gain does not carry over: it is larger and fades more slowly. I see fo
 Neither does. Longer instruction files do not come with smaller costs (RQ2), and later adopters do not show smaller costs either; if anything, the middle window has the largest (RQ3). Keeping only languages SonarQube can fully analyze, or dropping matched repositories that use other AI tools, gives the same RQ1 verdicts, so neither SonarQube's language gap nor other AI tools drives the comparison. The finding that persists is the simplest one: across three studies, adopting an AI agent comes with more warnings and more complex code that do not go away within the follow-up.
 
 \paragraph{Why the cost may persist}
-The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:exploration}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right. Testing them would need the projects' CI settings and the warnings present at each merge. The course instructor suggested the second reading.
+The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review or skillful engineering direction). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:exploration}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right. Testing them would need the projects' CI settings and the warnings present at each merge.
 
 \subsection{Further Analyses}
 \label{sec:exploration}
-These analyses go beyond the main analysis. I planned and ran them after seeing its results, to look closer at what drives them. None of them changes a verdict. The course instructor approved going past the planned rules; I wrote each analysis down before running it and ran each once. I tried eleven groupings in all, and if you try that many ways of slicing the data, one may look clear by luck, so any single clear result here may be chance. I treat these as leads for future work, not findings.
+These analyses go beyond the main analysis. I planned and ran them after seeing its results, to look closer at what drives them. None of them changes a verdict. I tried eleven groupings in all (\Cref{tab:explore} shows the main ones), and if you try that many ways of slicing the data, one may look clear by luck, so any single clear result here may be chance.
 
 \begin{table}[t]
 \centering
@@ -379,11 +399,11 @@ Complexity & +15 & +4 & +3 & +9 \\
 \bottomrule
 \end{tabular}
 \\[2pt]
-\footnotesize $^{*}$Already rising before adoption, so not trusted. ``No size jump'': adopters whose code size did not jump 1.5 times around adoption. ``Ongoing'': coding projects active before adoption (defined below).
+\footnotesize $^{*}$Already rising before adoption, so not trusted. ``No size jump'': adopters whose code size did not jump 1.5 times around adoption. ``Ongoing'': coding projects with a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before adoption.
 \end{table}
 
 \paragraph{Growth or worse code?}
-Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so dividing by size as well corrects for it twice; read this result as a rough guide.
+Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so this adjusts for size twice; read it as a rough guide.
 
 \paragraph{Where the cost sits}
 Around adoption, 36\% of adopters had their code size jump at least 1.5 times, against 10.5\% of matched repositories (matching uses only activity before adoption). Without those adopters, nothing is clear (\Cref{tab:explore}, second column). I chose the 1.5 rule after seeing the outliers.
@@ -446,6 +466,6 @@ In my 50 hand ratings (not the model's ratings quoted for RQ2), the share rated 
 
 \section{Sample and Scan Details}
 \label{app:sample}
-The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample. The model works on a log scale, so an estimated effect $\beta$ becomes a percent change as $100(e^{\beta}-1)$. Windows skipped files whose names it does not allow in five projects (under 1\% of files in four; 4,140 of 10,280 generated documentation files in the fifth). The Linux rescan differed because Windows also analyzes hidden folders such as \texttt{.github}, and two React rules fire only on Windows.
+The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample. The model works on a log scale, so an estimated effect $\beta$ becomes a percent change as $100(e^{\beta}-1)$. The combined score used for RQ2 and RQ3 is $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. Windows skipped files whose names it does not allow in five projects (under 1\% of files in four; 4,140 of 10,280 generated documentation files in the fifth). The Linux rescan differed because Windows also analyzes hidden folders such as \texttt{.github}, and two React rules fire only on Windows.
 
 \end{document}
