@@ -50,7 +50,7 @@ Nothing below is applied to report.tex until I say "do the pass".
    Also for RQ2 Results: say "CLAUDE.md size" instead of explaining it is not project size; make
    "share rated Yes" clear; make "not supported" / "not clear" clear. Draft in
    report/drafts_results.md. Same labels in RQ3 (see 8c).
-   DONE 2026-12-09: the RQ2 Results text is now in report.tex RQ3 done too (also 8c and 8e); RQ1 still to do.
+   DONE 2026-12-09: the RQ2 Results text is now in report.tex RQ3 and RQ1 done too (also 8b, 8c, 8d, 8e, 8g). Still open: 8a, 8f and the checks table wording.
 10. Results RQ1, RQ2 and RQ3: one plain-language pass over all three. Where a check or label first
     appears, say in everyday words what it is, e.g. "median split" becomes "two halves, shorter and
     longer files". Watch for: median split, analysed-languages check, language-model label, window
