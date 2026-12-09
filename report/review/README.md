@@ -12,6 +12,15 @@ changes when we edit it.
 - `key.md`: the answer key, written from `results/` and the paper summary, NOT from the report.
   Owned by the main session's facts; this session only stores it. Do not edit it to fit the report.
 
+## Rules for the agents (author's instruction, 2026-12-09)
+- Readers and judges are read-only: they report, they never edit report.tex or any other file.
+  Every reader prompt says "do not edit anything"; keep it that way.
+- Their findings are stored, not acted on: write each run to `findings/<date>_<report commit>.md`.
+- Fixes happen only when the author approves them; they go to `report/edit_list.md` first.
+- Track repeats in `recurring.md`: a finding flagged by 2+ readers is "consistent"; flagged again in a
+  later run on the same report commit it is "recurring". Update the counts on every run.
+  Consistent or recurring findings are the first ones to raise with the author.
+
 ## How to read the results
 - Confusing spot flagged by 2+ readers: fix it. Flagged by 1: look, may be that persona's quirk.
 - Key item all three readers get right: the report communicates it. All three wrong or missing: gap.
