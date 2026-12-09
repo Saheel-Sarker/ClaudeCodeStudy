@@ -12,17 +12,17 @@ Agents only report. Nothing is changed until the author approves it and it goes 
 |---|---|---|---|---|
 | Verdict words overlap and read as contradictory | ccb4b33 | 1 | 3 | fixed in next version, re-check |
 | Combined score formula and "51% vs 183%" | ccb4b33 | 1 | 3 | fixed in next version, re-check |
-| Lines-added numbers hard to reconcile | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Lines-added numbers hard to reconcile | ccb4b33 | 1 | 3 | partly fixed (percent-reading rule added; no month table), re-check |
 | Matching score / AUC jargon | ccb4b33 | 1 | 3 | fixed in next version, re-check |
-| Sample counts and weights | ccb4b33 | 1 | 3 | fixed in next version, re-check |
-| RQ2 opening sentence overlong | ccb4b33 | 1 | 3 | fixed in next version, re-check |
-| Kappa / rank correlation jargon | ccb4b33 | 1 | 3 | fixed in next version, re-check |
+| Sample counts and weights | ccb4b33 | 1 | 3 | not applied, still open |
+| RQ2 opening sentence overlong | ccb4b33 | 1 | 3 | not applied (author's own wording) |
+| Kappa / rank correlation jargon | ccb4b33 | 1 | 3 | partly fixed (rank correlation plain; kappa unchanged), re-check |
 | Further Analyses table and "corrects twice" | ccb4b33 | 1 | 3 | fixed in next version, re-check |
 | Method paragraph overloaded | ccb4b33 | 1 | 3 | fixed in next version, re-check |
 | Reproduction paragraph footnote and 89 months | ccb4b33 | 1 | 3 | fixed in next version, re-check |
-| Windows named without dates | ccb4b33 | 1 | 2 | fixed in next version, re-check |
+| Windows named without dates | ccb4b33 | 1 | 2 | not applied (caption lists dates) |
 | Model names and Co-Authored-By unexplained | ccb4b33 | 1 | 2 | fixed in next version, re-check |
-| Pre-registration / decision rules / main analysis names | ccb4b33 | 1 | 2 | fixed in next version, re-check |
+| Pre-registration / decision rules / main analysis names | ccb4b33 | 1 | 2 | not applied, still open |
 | Warnings and complexity explained in programmer words | ccb4b33 | 1 | 2 | fixed in next version, re-check |
 
 Details: findings/2026-12-09_ccb4b33.md
