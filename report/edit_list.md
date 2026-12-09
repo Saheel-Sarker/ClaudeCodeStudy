@@ -88,6 +88,26 @@ New:
 - N. Appendix A quotes 41/65/88% (hand ratings) while RQ2 quotes 52/71/86% (model ratings); label them.
 - O. Page budget: at 8 pages now; check after the pass and trim if it spills onto 9.
 
+## Fresh-eyes read (2026-12-09): themes for the final pass
+A reader with no project knowledge summarised the study correctly but could not follow how projects
+were compared or how verdicts are decided. Eight themes (40 spots); fix in one pass with I to O above.
+- P1. Verdict words (holds, mixed, leans against, clear, not clear, similar to Cursor): add a short
+      plain-words key at the start of Method, one line per label ("clear" = too big to be luck;
+      "holds" = the Cursor pattern is found); reuse the same phrasing in Results. Labels unchanged.
+- P2. Method jargon (difference-in-differences, propensity score, 95% range, log formula, "varies one
+      factor"): plain version first, name second. Keep difference-in-differences named.
+- P3. Numbers need a baseline: "than expected without Claude Code"; explain "nine times the expected
+      level" vs the +138.6% average.
+- P4. One name per measure (warnings, complexity, duplicated lines); define SonarQube at first use in
+      the Introduction (also fixes the garbled "each determined by code checking tool").
+- P5. Split overloaded paragraphs: Outcomes, RQ2 opening (table for size groups), weighting, other-AI-tools check.
+- P6. Replication paragraph: lead with "five overall numbers match exactly", then the small monthly
+      differences and the 89-month bug in plain words; formula to a footnote.
+- P7. Abstract vs further analyses: add one sentence that much of the cost may be growth and unusual
+      projects, framed as a lead, not a finding (avoids looking self-contradictory).
+- P8. Small: "side files", "co-signed commits", why trying many groupings can look clear by chance,
+      kappa/"moderate", "month -6" notation, AUC wording.
+
 ## Limits for the pass
 - 7 to 8 pages (it is at 8 now, so additions need matching trims).
 - Claims stay within what was measured: skill, effort and scalability were not.
