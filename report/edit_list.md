@@ -25,6 +25,13 @@ Nothing below is applied to report.tex until I say "do the pass".
      54% start with the line /init writes, so length partly reflects the tool, not the person.
      Settle together with C.
 
+6. Approach, RQ1 / RQ2 / RQ3: write them more nicely and simply. (Draft shown in chat 2026-12-08:
+   open with the question in plain words, then short bullets for the rules.)
+7. Approach, B Data, Outcomes: organise better and italicise the key words (warnings, complexity,
+   lines added, ...). (Draft shown in chat: grouped into speed and quality, then limits.)
+
+Done by me on Overleaf: the opening now names speed, quality and handing off (item 2).
+
 ## Raised by Claude, not decided yet
 - A. Related Work: "analyzed 253 ... files and find" should be "found".
 - B. Research Questions: "an Agent" to "an agent"; "Claude Model(s)" to "Claude models".
@@ -33,6 +40,13 @@ Nothing below is applied to report.tex until I say "do the pass".
 - E. Changes table: the look at adopters whose results diverge says "Not done", but the further
      analyses partly did it.
 - F. Future Work: the stretch-goal sentence could move to the changes table.
+
+- G. Small slips in the new intro: "cognitive skill" (cognitive work?), "by code checking tool"
+     (by a ...), "accumulated complexity make" (makes), "Newer more advanced" (Newer, more advanced).
+- H. The sentence saying RQ1 weights adopters back to each window's share was removed, but Results
+     and the discussion still mention "weights".
+- E and F no longer apply while the changes table is commented out. Check whether the course
+  expects changes from the proposal to be listed.
 
 ## Limits for the pass
 - 7 to 8 pages (it is at 8 now, so additions need matching trims).
