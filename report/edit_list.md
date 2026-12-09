@@ -47,6 +47,9 @@ Nothing below is applied to report.tex until I say "do the pass".
 9. Results, RQ2: name each group beside its number. "In the small group warnings rise by 16.0%, in
    the medium group by 28.5% and in the large group by 34.2%. Complexity rises by 32.3%, 64.9% and
    61.7% in the same three groups." Check RQ3's numbers for the same problem.
+   Also for RQ2 Results: say "CLAUDE.md size" instead of explaining it is not project size; make
+   "share rated Yes" clear; make "not supported" / "not clear" clear. Draft in
+   report/drafts_results.md. Same labels in RQ3 (see 8c).
 
 Done by me on Overleaf: the opening now names speed, quality and handing off (item 2).
 
