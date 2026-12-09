@@ -30,6 +30,15 @@ Nothing below is applied to report.tex until I say "do the pass".
 7. Approach, B Data, Outcomes: organise better and italicise the key words (warnings, complexity,
    lines added, ...). (Draft shown in chat: grouped into speed and quality, then limits.)
 
+8. Results, make it lighter (agreed from Claude's review, 2026-12-08):
+   a. Move most of the second Sample paragraph (matched counts, weights, empty scans) to the appendix.
+   b. Say the checks once: keep the checks table; mention a check in the text only where it disagrees.
+   c. Say once what "supported" means in RQ2 and RQ3 (larger files / later adopters had smaller costs).
+   d. RQ1: say up front that +138.6% lines added is probably too high (quiet spell before adoption).
+   e. RQ3: shorten the Co-Authored-By discussion to about two sentences; the table carries the detail.
+   f. Fewer numbers in the text where a table or figure already shows them.
+   Keep the "months before adoption" paragraph.
+
 Done by me on Overleaf: the opening now names speed, quality and handing off (item 2).
 
 ## Raised by Claude, not decided yet
