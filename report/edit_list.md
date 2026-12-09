@@ -50,6 +50,10 @@ Nothing below is applied to report.tex until I say "do the pass".
    Also for RQ2 Results: say "CLAUDE.md size" instead of explaining it is not project size; make
    "share rated Yes" clear; make "not supported" / "not clear" clear. Draft in
    report/drafts_results.md. Same labels in RQ3 (see 8c).
+10. Results RQ1, RQ2 and RQ3: one plain-language pass over all three. Where a check or label first
+    appears, say in everyday words what it is, e.g. "median split" becomes "two halves, shorter and
+    longer files". Watch for: median split, analysed-languages check, language-model label, window
+    mix, trend check, "supported" / "not clear". Do not leave a term a reader must look up.
 
 Done by me on Overleaf: the opening now names speed, quality and handing off (item 2).
 

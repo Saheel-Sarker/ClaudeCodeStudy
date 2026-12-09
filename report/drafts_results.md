@@ -28,9 +28,10 @@ large group's extra cost may come from timing, not file length; this is a descri
 
 ## Paragraph 3
 
-The checks mostly agree. Splitting at the median, and keeping only analysed languages, give the same
-answer. One check points the other way. Instead of length, it compares files rated Yes (they give
-quality instructions) with the rest. Files rated Yes have lower warnings and lower complexity, and
+The checks mostly agree. Splitting adopters into just two halves, shorter and longer files, gives the
+same answer, and so does keeping only projects in languages SonarQube can fully analyse. One check
+points the other way. Instead of file length, it compares files that give quality instructions (rated
+Yes by the language model) with the rest. Files rated Yes have lower warnings and lower complexity, and
 their combined score rises by 51% against 183% for the others. This is *supported*, but still *not
 clear*, because my rule asks for both outcomes to be clear. The combined score alone is clear; I note
 that after seeing the results, as the rule did not ask for it. Neither the main test nor this check is
