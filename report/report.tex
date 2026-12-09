@@ -171,7 +171,7 @@ Adoption dates fall into three windows set by two model releases whose dates I f
   group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.5cm},
   scale only axis, width=4.6cm, height=2.9cm, effectplot,
   xmin=-6.6, xmax=3.6, xtick={-6,-4,-2,0,2}, xlabel={Months from adoption},
-  extra x ticks={-0.5}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}},
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}},
 ]
 \nextgroupplot[title={Commits}, ylabel={Change (\%)}]
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCC};
@@ -192,7 +192,7 @@ Adoption dates fall into three windows set by two model releases whose dates I f
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCu};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Change after adoption, month by month, with 95\% ranges: speed on the top row, quality on the bottom row. Month 0 is the adoption month; the month before it (dashed line) is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
+\caption{Change after adoption, month by month, with 95\% ranges: speed on the top row, quality on the bottom row. Month 0 is the adoption month (dashed line); the month before it is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
 \label{fig:rq1}
 \end{figure*}
 
@@ -225,15 +225,15 @@ The verdicts barely change. Without the 88 matched repositories that use other A
 \label{tab:rq1}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.5cm}p{1.6cm}p{1.6cm}p{2.3cm}@{}}
+\begin{tabular}{@{}p{1.45cm}p{2.25cm}p{2.4cm}p{2.0cm}@{}}
 \toprule
 Outcome & Cursor (paper) & Claude Code & Same as Cursor? \\
 \midrule
-Commits & +2.6 \newline [$-$6, 12] & +32.3 \newline [23, 42] & No, Claude Code higher \\
-Lines added & +28.6 \newline [4, 58] & +138.6 \newline [96, 191] & No, higher and fades slower \\
-Warnings & +30.3 \newline [18, 44] & +24.7 \newline [10, 41] & Yes \\
-Duplication & +7.0 \newline [$-$2, 17] & $-$1.2 \newline [$-$10, 9] & Yes (no clear change in either) \\
-Complexity & +41.6 \newline [28, 57] & +52.6 \newline [31, 78] & Yes \\
+Commits & +2.6 [$-$6, 12] & +32.3 [23, 42] & No, higher \\
+Lines added & +28.6 [4, 58] & +138.6 [96, 191] & No, higher \\
+Warnings & +30.3 [18, 44] & +24.7 [10, 41] & Yes \\
+Duplication & +7.0 [$-$2, 17] & $-$1.2 [$-$10, 9] & Yes \\
+Complexity & +41.6 [28, 57] & +52.6 [31, 78] & Yes \\
 \bottomrule
 \end{tabular}
 \\[2pt]
@@ -251,15 +251,15 @@ The checks mostly agree. The median split and the analysed-languages check give 
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
-  group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.3cm},
+  group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.9cm},
   scale only axis, width=4.6cm, height=2.7cm, effectplot,
   xmin=0.5, xmax=3.5, xtick={1,2,3}, ymin=-25,
 ]
-\nextgroupplot[title={Warnings}, xticklabels={small,medium,large}, ylabel={By size: change (\%)}]
+\nextgroupplot[title={Warnings}, xticklabels={small,medium,large}, xlabel={File size}, ylabel={By size: change (\%)}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoWarnings};
-\nextgroupplot[title={Complexity}, xticklabels={small,medium,large}]
+\nextgroupplot[title={Complexity}, xticklabels={small,medium,large}, xlabel={File size}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoComplexity};
-\nextgroupplot[title={Combined score}, xticklabels={small,medium,large}]
+\nextgroupplot[title={Combined score}, xticklabels={small,medium,large}, xlabel={File size}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figTwoGolf};
 \nextgroupplot[title={Warnings}, xticklabels={1,2,3}, xlabel={Window}, ylabel={By window: change (\%)}]
 \addplot[groupseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figThreeWarnings};
