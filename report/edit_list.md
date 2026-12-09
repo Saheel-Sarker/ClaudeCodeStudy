@@ -108,6 +108,13 @@ were compared or how verdicts are decided. Eight themes (40 spots); fix in one p
 - P8. Small: "side files", "co-signed commits", why trying many groupings can look clear by chance,
       kappa/"moderate", "month -6" notation, AUC wording.
 
+## Pass 1 applied (2026-12-09)
+Done: Approach drafts, why-Claude-Code paragraph, RQ2 window-into-sophistication sentence, A, B, C, D, G,
+I (American spelling), J, K, L, M, N, P1 to P8 (P8 partly). 8 pages, no broken references.
+Kept the author's own Overleaf wording in the RQ1 Quality line and the RQ2 opening (typos fixed only).
+Still open: 8f / checks-table wording, Table I row label "Duplication", abstract length check, one more
+fresh-eyes read after the author reviews the new text.
+
 ## Limits for the pass
 - 7 to 8 pages (it is at 8 now, so additions need matching trims).
 - Claims stay within what was measured: skill, effort and scalability were not.
