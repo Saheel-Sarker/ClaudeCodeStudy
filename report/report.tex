@@ -194,7 +194,7 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
-  group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.5cm},
+  group style={group size=3 by 2, horizontal sep=1.4cm, vertical sep=1.5cm, group name=fig1},
   scale only axis, width=4.6cm, height=2.9cm, effectplot,
   xmin=-6.6, xmax=3.6, xtick={-6,-4,-2,0,2}, xlabel={Months from adoption},
   extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}},
@@ -203,7 +203,7 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCC};
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCu};
 \nextgroupplot[title={Lines added},
-  legend style={at={(1.25,0.5)}, anchor=west, font=\footnotesize, draw=none, row sep=4pt}, legend cell align=left]
+  legend style={at={(1.25,0.0)}, anchor=south west, font=\footnotesize, draw=none, row sep=4pt}, legend cell align=left]
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCC}; \addlegendentry{Claude Code}
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCu}; \addlegendentry{Cursor (re-estimated on the authors' data)}
 \nextgroupplot[group/empty plot]
@@ -217,8 +217,18 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCC};
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCu};
 \end{groupplot}
+\begin{axis}[at={(fig1 c3r1.north west)}, anchor=north west, scale only axis, width=4.6cm, height=1.9cm,
+  effectplot, title={How to read the graphs}, xmin=-6.6, xmax=3.6, ymin=-5, ymax=8.5,
+  xtick=\empty, ytick=\empty, ymajorgrids=false,
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}}]
+\addplot[color=ccblue, mark=*, mark options={fill=ccblue}] coordinates {(-6,0.3) (-5,-0.4) (-4,0.2) (-3,-0.3) (-2,0.2) (0,6.5) (1,5.5) (2,5) (3,4.5)};
+\node[font=\scriptsize, text=ccblue, anchor=south west, inner sep=1pt] at (axis cs:-6.4,2.8) {what happened};
+\node[font=\scriptsize, text=black!70, anchor=north west, inner sep=1pt] at (axis cs:-6.4,-0.8) {expected};
+\draw[<->, line width=0.5pt] (axis cs:1.6,0.2) -- (axis cs:1.6,5.0);
+\node[font=\scriptsize, anchor=east, fill=white, inner sep=1pt] at (axis cs:1.4,2.6) {gap = effect};
+\end{axis}
 \end{tikzpicture}
-\caption{Change after adoption, month by month, with 95\% ranges: speed on the top row, quality on the bottom row. Month 0 is the adoption month (dashed line); the month before it is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
+\caption{Change after adoption, month by month, with 95\% ranges: speed on the top row, quality on the bottom row. In the sketch (top right), the zero line is what was expected without Claude Code and the gap to what happened is the effect each graph shows. Month 0 is the adoption month (dashed line); the month before it is the baseline and has no estimate of its own. Months before adoption should sit near zero if adopters and their matched repositories were on the same path. Each graph has its own scale.}
 \label{fig:rq1}
 \end{figure*}
 
