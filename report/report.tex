@@ -203,7 +203,7 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCC};
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneCommitsCu};
 \nextgroupplot[title={Lines added},
-  legend style={at={(1.25,0.0)}, anchor=south west, font=\footnotesize, draw=none, row sep=4pt}, legend cell align=left]
+  legend style={at={(1.25,-0.04)}, anchor=south west, font=\footnotesize, draw=none, row sep=4pt}, legend cell align=left]
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCC}; \addlegendentry{Claude Code}
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneLinesCu}; \addlegendentry{Cursor (re-estimated on the authors' data)}
 \nextgroupplot[group/empty plot]
@@ -217,7 +217,7 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 \addplot[ccseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCC};
 \addplot[cuseries] table[x=x, y=pct, y error plus=ep, y error minus=em] {\figOneDuplicationCu};
 \end{groupplot}
-\begin{axis}[at={(fig1 c3r1.north west)}, anchor=north west, scale only axis, width=4.6cm, height=1.9cm,
+\begin{axis}[at={(fig1 c3r1.north west)}, anchor=north west, scale only axis, width=4.6cm, height=1.7cm,
   effectplot, title={How to read the graphs}, xmin=-6.6, xmax=3.6, ymin=-5, ymax=8.5,
   xtick=\empty, ytick=\empty, ymajorgrids=false,
   extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={dashed, gray}}]
