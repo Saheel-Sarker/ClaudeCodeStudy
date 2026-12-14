@@ -344,3 +344,20 @@ mainly from" (only the kept ongoing projects were run; the left-out ones were no
 text matches C-028. The author asks the report session to review EXPLORATION.md itself, check its numbers against the
 output files, and reword as needed; its suggested paragraph is a starting point, not settled text.
 Affects: exploration section wording.
+
+## C-030 · 2026-12-14 · Show the averaging math as formulas (instructor's request at the talk)
+The instructor asked that the report state how the "average" effect is computed, as a formula. The appendix already has
+100(e^b - 1) and the combined score; add the averaging step, which makes every reported percent a geometric average.
+Suggested block (method section or the appendix next to the existing formulas):
+  gap for adopter i in month t:   tau_it = log(Y_it + 1) - log(Yhat_it(0) + 1)
+      (actual minus the model's prediction without Claude Code, both on the log(x+1) scale)
+  overall effect:                 b = sum_it w_it * tau_it,  with sum w_it = 1
+      (equal weights over adopter-months after adoption; for RQ1 the window weights 0.68 / 0.63 / 1.52)
+  percent change:                 100(e^b - 1) = 100( prod_it ((Y_it + 1) / (Yhat_it(0) + 1))^w_it - 1 )
+      (the weighted geometric average of "actual / expected")
+  gap between two groups (RQ2, RQ3): g = b_A - b_B, range g +- 1.96 * sqrt(SE_A^2 + SE_B^2); clear if the range excludes 0
+      (pipeline/r/run_analysis.R:104-105; approximate, since groups can share lookalikes)
+Plain-words example for the text: months at 2x and 0.5x expected average to 1x (no change) geometrically; a plain average
+would say +25%. The +1 handles months with 0 warnings or lines (as in the original). 1.96 gives a 95% range.
+The author says not to worry about the page limit for now; trim later.
+Affects: method section and/or appendix (formulas).
