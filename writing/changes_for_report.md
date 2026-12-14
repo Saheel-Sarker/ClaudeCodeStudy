@@ -361,3 +361,27 @@ Plain-words example for the text: months at 2x and 0.5x expected average to 1x (
 would say +25%. The +1 handles months with 0 warnings or lines (as in the original). 1.96 gives a 95% range.
 The author says not to worry about the page limit for now; trim later.
 Affects: method section and/or appendix (formulas).
+
+## C-031 · 2026-12-14 · Combined model: window, file size and content together (ADDED AFTER SEEING RESULTS)
+The instructor suggested testing window and CLAUDE.md size together because they may be tangled. They are: window 2 has
+the longest files (50% large, median 144 lines, against 27%/97 in W1 and 23%/82 in W3), and W2 also had the largest
+quality rise. Dated note 22 was written before running. Script pipeline/r/combined_model.R; results
+results/analysis/combined/summary.md (and combined_estimates.csv).
+Method (one paragraph): one effect per adopter from the same imputation (average gap between actual and predicted after
+adoption), then one model on those effects with window, size third and LLM label together, so each factor is measured
+with the other two held fixed. Ranges: 499 bootstrap redraws of repositories, refitting everything each time. Check: the
+hand imputation matches didimputation exactly on the full sample (+32.65% / +60.38% / +112.75%).
+Results (difference from W1, small, not Yes; lower is better; none clear except where noted):
+  Large vs small:    warnings +28 [-16, +80]; complexity +38 [-10, +103]; combined +77 [-24, +266]
+  Rated Yes vs not:  warnings -11 [-35, +20]; complexity -23 [-45, +8];   combined -32 [-63, +27]
+  W2 vs W1:          warnings +10 [-24, +55]; complexity +38 [-9, +111];  combined +51 [-28, +216]
+  W3 vs W1:          warnings -18 [-36, +9];  complexity +3 [-21, +41];   combined -15 [-50, +46]
+  Medium vs small complexity +39 [+2, +97] is the only clear number of 15; treat as likely chance.
+What the text should say: (1) holding window and content fixed, longer files still point to more warnings and
+complexity, not less; the tangle with W2 does not explain the RQ2 result. (2) Files rated as giving quality instructions
+point better on all three measures with size and window fixed: the same hint as the LLM check, still not clear. (3) W3 vs
+W1 is roughly even once size is fixed; W2's extra cost shrinks only a little; later adopters still do not clearly do
+better. (4) The window + size model alone (the instructor's version) tells the same story.
+Must not say: that any factor clearly matters, or that the locked RQ2/RQ3 verdicts changed (they stand).
+Placement: the further analyses section, or a short subsection after RQ3; page limit relaxed for now.
+Affects: further analyses (or new subsection), method (one paragraph), possibly the conclusion (one clause).

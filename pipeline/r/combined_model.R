@@ -42,7 +42,7 @@ win <- unique(P[event_n > 0, .(repo = repo_name, window = factor(window, levels 
 G <- merge(merge(win, sz[, .(repo, size)], by = "repo"), lb, by = "repo")
 say("- size cuts: ", c1, " and ", c2, " lines; adopters with window, size and label: ", nrow(G))
 tab <- dcast(G[, .N, by = .(window, size)], window ~ size, value.var = "N", fill = 0)
-say("", "Window x size (adopters):", "", "| window | small | medium | large |", "|---|---|---|---|")
+say("", "Window x size (adopters):", "", "| window | small | medium | large |", "", "|---|---|---|---|")
 for (i in seq_len(nrow(tab))) say("| ", tab$window[i], " | ", tab$small[i], " | ", tab$medium[i], " | ", tab$large[i], " |")
 if (any(as.matrix(tab[, -1]) < 20)) say("- NOTE: a window x size cell has fewer than 20 adopters")
 
@@ -112,7 +112,7 @@ fwrite(res, file.path(out_dir, "combined_estimates.csv")); fwrite(S0, file.path(
 say("", "## Results: difference from the reference group, holding the other factors fixed", "",
     "Reference groups: W1, small, not Yes. Lower is better.", "")
 for (mo in unique(res$model)) {
-  say("### Model ", mo, "", "", "| term | warnings | complexity | combined |", "|---|---|---|---|")
+  say("### Model ", mo, "", "", "| term | warnings | complexity | combined |", "", "|---|---|---|---|")
   for (tm in unique(res[model == mo, term])) {
     cell <- function(nm) { r <- res[model == mo & term == tm & outcome == nm]
       sprintf("%+.1f%% [%+.1f, %+.1f]%s", r$pct, r$pct_lo, r$pct_hi, if (r$clear) " clear" else "") }
