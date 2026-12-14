@@ -142,7 +142,20 @@ All questions use the same design, known as difference-in-differences: each adop
 
 In plain terms, it learns from the matched repositories, and from each adopter's own months before adoption, how the adopter would most likely have developed without Claude Code, allowing for its size, age, contributors, stars and issues opened; the effect is the gap between what happened and that prediction. For example, if an adopter would be expected to have 100 warnings two months after adopting and has 125, the effect for that month is +25\%. Percentages are read this way throughout: +100\% means twice what was expected, and +815\% about nine times. Typical activity is small: in the six months before adoption, a typical adopter month has 4 commits and 185 lines added (the median), and the means (45 commits, about 45,000 lines) are pulled up by a few large projects, so a large percentage can be a small amount of code. The overall effect averages these monthly gaps over the follow-up, and the monthly effects show whether a change fades.
 
-Each effect comes with a 95\% range: the span the true value most likely falls in. When that range stays above (or below) zero, the effect is too large to be luck, and I call it \emph{clear}; otherwise it is \emph{not clear}.
+As a formula, the gap for adopter $i$ in month $t$ compares what happened, $Y_{it}$, with the prediction without Claude Code, $\widehat{Y}_{it}$, on a log scale, and the overall effect $b$ is a weighted average of these gaps:
+\[
+\tau_{it} = \log(Y_{it}+1) - \log(\widehat{Y}_{it}+1),
+\]
+\[
+b = \sum_{i,t} w_{it}\,\tau_{it}, \qquad \mathrm{percent\ change} = 100\,(e^{b}-1),
+\]
+where the weights $w_{it}$ add up to 1. All adopter months after adoption count equally, except in RQ1, where each is also weighted by its adoption window (Appendix~\ref{app:sample}). Because the averaging is done on logs, a month at twice the expected level and a month at half of it cancel out to no change, where a plain average would say +25\%. The +1 allows for months with zero warnings or lines.
+
+Each effect comes with a 95\% range: the span the true value most likely falls in. When that range stays above (or below) zero, the effect is too large to be luck, and I call it \emph{clear}; otherwise it is \emph{not clear}. For a comparison between two groups, A and B, the gap and its range are
+\[
+(b_A - b_B) \pm 1.96\,\sqrt{\mathrm{SE}_A^2 + \mathrm{SE}_B^2},
+\]
+where the standard error (SE) measures how far an estimate could move by chance. This range is approximate, because the two groups can share matched repositories.
 
 The decision rules for each question were written down and committed before any Claude Code result existed (a practice called pre-registration); I call this the main analysis. Later changes are dated notes, each committed before the outcomes it affects. The analysis ran once, on the final sample. Anything I noticed only after seeing the results is labeled as such in the text.
 
@@ -458,6 +471,6 @@ In my 50 hand ratings (not the model's ratings quoted for RQ2), the share rated 
 
 \section{Sample and Scan Details}
 \label{app:sample}
-The environment is pinned: R 4.3.3 and the authors' package versions. Of the 78 sampled adopters left out, 69 were late adopters the scan did not reach; of the other 9, 5 had a month that could not be scanned, 2 had no matched repository scanned in full, and 2 seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample. The model works on a log scale, so an estimated effect $\beta$ becomes a percent change as $100(e^{\beta}-1)$. The combined score used for RQ2 and RQ3 is $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. The Windows operating system skipped files whose names it does not allow in five projects (under 1\% of files in four; 4,140 of 10,280 generated documentation files in the fifth). The Linux rescan differed because the Windows setup also analyzes hidden folders such as \texttt{.github}, and two React rules fire only on Windows.
+The environment is pinned: R 4.3.3 and the authors' package versions. Of the 78 sampled adopters left out, 69 were late adopters the scan did not reach; of the other 9, 5 had a month that could not be scanned, 2 had no matched repository scanned in full, and 2 seem to have been renamed, so they have no GitHub activity record to match on (He et al.\ do not say how they handled this case). The 354 adopters used have 1,032 distinct matched repositories: 343 adopters keep all three and 11 keep two. For RQ1, the weights that correct for the heavier sampling of early windows are 0.68 for window 1, 0.63 for window 2 and 1.52 for window 3. Across all snapshots, 849 scans found no code to count and 1,304 found nothing to measure for complexity; these are recorded as 0 and keep their projects in the sample. The combined score used for RQ2 and RQ3 is $\log(\mathrm{warnings}+1)+\log(\mathrm{complexity}+1)$. The Windows operating system skipped files whose names it does not allow in five projects (under 1\% of files in four; 4,140 of 10,280 generated documentation files in the fifth). The Linux rescan differed because the Windows setup also analyzes hidden folders such as \texttt{.github}, and two React rules fire only on Windows.
 
 \end{document}
