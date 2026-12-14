@@ -253,6 +253,7 @@ Anything in between is ``mixed'', and no effect is ``not shown''. For each outco
 I sampled 432 adopters and use 354: 89 in window 1, 122 in window 2 and 143 in window 3, so no window falls below 50 and none is merged. Of the 78 left out, 69 were late adopters that the scan did not reach before the cutoff (those reached were taken in a fixed random order, so the adopters used are still a random subset); the other 9 are listed in Appendix~\ref{app:sample}. Each adopter has two or three matched repositories (1,032 in all), and 88 of them hold another AI tool's configuration file, such as \texttt{AGENTS.md}, \texttt{.cursorrules} or Copilot instructions, so I also re-run RQ1 without them. Early windows were sampled more heavily, so I weight each adopter so that every window counts as much as its real share of adopters in the pool (Appendix~\ref{app:sample}).
 
 \subsection{RQ1: Does the Cursor Pattern Hold?}
+\label{sec:rq1}
 \Cref{tab:rq1} gives the overall effects. In short, the quality costs look like Cursor's, but the speed gain is larger and lasts longer.
 
 \paragraph{Quality}
@@ -286,14 +287,46 @@ Complexity & +41.6 [28, 57] & +52.6 [31, 78] & Similar \\
 \footnotesize ``Similar'' means the two results cannot be told apart: the gap could be chance; the verdicts from the rules of Section~\ref{sec:method} are in the text. The two studies average different follow-up lengths, so \Cref{fig:rq1} is the like-for-like view.
 \end{table}
 
-\subsection{RQ2: Instruction Size}
-Longer \texttt{CLAUDE.md} files do not come with smaller quality costs (\Cref{fig:rq2}, top row). I group adopters into three groups of similar size by the length of their \texttt{CLAUDE.md} (plus files it imports one level deep): small (up to 78 lines), medium (up to 143 lines) and large (over 143 lines), with 121, 115 and 118 adopters. If longer files helped, the large group would have the smaller costs. In the small group warnings rise by 16.0\%, in the medium group by 28.5\% and in the large group by 34.2\%. Complexity rises by 32.3\%, 64.9\% and 61.7\% in the same three groups. The large group therefore has higher costs, not smaller, so the answer is \emph{not supported}. The gap is also \emph{not clear}: with about 120 projects per group it could be chance, so it does not show that longer files make things worse either. None of the steps between neighboring groups is clear, on either outcome or on the combined score (warnings and complexity together).
+\paragraph{Looking closer (added after seeing the results)}
+\label{sec:exploration}
+The analyses in the rest of this section go beyond the main analysis. I planned and ran them after seeing its results, to look closer at what drives them, and none of them changes a verdict. I tried eleven groupings in all (\Cref{tab:explore} shows the main ones), and none showed later windows or longer instruction files doing clearly better. Like flipping a coin eleven times, that many groupings give a real chance that one looks clear by luck, so any single clear result here may be chance.
 
-Longer files also tend to say more about how to work. A language model rated whether each file gives quality instructions, such as running tests or following project conventions. It rated 52\% of the small files as giving them, against 71\% of the medium files and 86\% of the large files.
+\begin{table}[t]
+\centering
+\caption{Further analysis: change after adoption in percent, with 95\% ranges. Project size is the change in total lines of code; warnings and complexity are per 1,000 lines. ``Steady size'': adopters whose code size did not jump 1.5 times around adoption. ``Ongoing'': coding projects with a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before adoption. $^{*}$Already rising before adoption, so not trusted.}
+\label{tab:explore}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & All & Steady & Ongoing & Cursor \\
+ & (354) & size (234) & (169) & \\
+\midrule
+Project size & +40 [22, 61] & +6 [$-$7, 21] & +19$^{*}$ [2, 38] & +35 [22, 49] \\
+Warnings & $-$8 [$-$17, 2] & $-$3 [$-$8, 3] & $-$1 [$-$7, 5] & +2 [$-$5, 9] \\
+Complexity & +15 [4, 27] & +4 [$-$2, 11] & +3 [$-$3, 9] & +9 [1, 18] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Growth or worse code?}
+Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so this adjusts for size twice; read it as a rough guide. More code with the same warnings per line is still more warnings to deal with.
+
+\paragraph{Where the cost sits}
+Around adoption, 36\% of adopters had their code size jump at least 1.5 times, against 10.5\% of matched repositories (matching uses only activity before adoption). Without those adopters, the per-line results are still not clear (\Cref{tab:explore}, second column), and project size grows by only 6\%. I chose the 1.5 rule after seeing the outliers.
+
+\paragraph{Ongoing coding projects}
+The strongest lead comes from keeping only adopters that were ongoing coding projects before they adopted: a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before. That leaves 169 of 354; most of the others were inactive or had little code. For these projects quality per line does not clearly change: warnings $-$1\% and complexity +3\%, neither clear, and neither shows a clear trend before or after adoption. Their speed gain looks like Cursor's: lines added rise by 274\% in the adoption month and 63\% in month 1, and are no longer clearly up by months 2 and 3. The larger effects in the full sample therefore appear to come mainly from small, dormant or non-code projects, though I did not run the left-out projects on their own. I set this rule after seeing the results, though it uses only what projects looked like before adoption, and only adopters were filtered, not their matched repositories.
+
+\subsection{RQ2: Instruction Size and Content}
+Longer \texttt{CLAUDE.md} files do not come with smaller quality costs (\Cref{fig:rq2}, top row), but files that ask for quality may. I group adopters into three groups of similar size by the length of their \texttt{CLAUDE.md} (plus files it imports one level deep): small (up to 78 lines), medium (up to 143 lines) and large (over 143 lines), with 121, 115 and 118 adopters. If longer files helped, the large group would have the smaller costs. In the small group warnings rise by 16.0\%, in the medium group by 28.5\% and in the large group by 34.2\%. Complexity rises by 32.3\%, 64.9\% and 61.7\% in the same three groups. The large group therefore has higher costs, not smaller, so the answer is \emph{not supported}. The gap is also \emph{not clear}: with about 120 projects per group it could be chance, so it does not show that longer files make things worse either. None of the steps between neighboring groups is clear, on either outcome or on the combined score (warnings and complexity together).
+
+\paragraph{What a file says, not how long it is}
+A language model rated whether each file gives quality instructions, such as running tests or following project conventions. Files that do (rated Yes) show smaller rises in both warnings and complexity than the rest, and their combined score rises by 51\% against 183\% for the others (a smaller rise is better). Under my rule this is \emph{supported} but \emph{not clear}, because both outcomes need to be clear. The combined score alone is clear, which I noticed only after seeing the results. This was a check and not the main test, so it is a lead rather than a finding. Longer files also tend to include such instructions: the model rated 52\% of the small files as giving them, against 71\% of the medium files and 86\% of the large files.
 
 The groups also differ in when their projects adopted. Most large-file projects adopted in window 2 (61 of 118), while most small-file projects adopted in window 3 (65 of 121). Window 2 has the largest costs of the three windows (Section~\ref{sec:rq3}), so timing could explain part of the large group's higher cost. I tested this afterwards with window held fixed, and longer files still point to higher costs (Section~\ref{sec:combined}).
 
-The checks mostly agree. Splitting adopters into just two halves, shorter and longer files, gives the same answer, and so does keeping only projects in languages SonarQube can fully analyze. One check points the other way: instead of length, it compares files that give quality instructions (rated Yes by the language model) with the rest. Those files show smaller rises in both warnings and complexity, and their combined score rises by 51\% against 183\% for the others (a smaller rise is better). This is \emph{supported}, but \emph{not clear} under my rule, which needs both outcomes to be clear; the combined score alone is clear, which I noticed only after seeing the results. Neither the main test nor this check is a finding, but together they hint that what a file says may matter more than how long it is.
+The other checks agree with the size result: splitting adopters into just two halves, shorter and longer files, gives the same answer, and so does keeping only projects in languages SonarQube can fully analyze.
 
 \begin{figure*}[t]
 \centering
@@ -412,38 +445,7 @@ The speed gain does not carry over: it is larger and fades more slowly. I see fo
 Neither does. Longer instruction files do not come with smaller costs (RQ2), and later adopters do not show smaller costs either. Keeping only languages SonarQube can fully analyze, or dropping matched repositories that use other AI tools, gives the same RQ1 verdicts. The finding that persists is the simplest one: across three studies, adopting an AI agent comes with more warnings and more complex code that do not go away within the follow-up.
 
 \paragraph{Why the cost may persist}
-The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review or skillful engineering direction). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:exploration}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right. Testing them would need the projects' CI settings and the warnings present at each merge.
-
-\subsection{Further Analyses}
-\label{sec:exploration}
-These analyses go beyond the main analysis. I planned and ran them after seeing its results, to look closer at what drives them. None of them changes a verdict, and no grouping showed later windows or longer instruction files doing clearly better. I tried eleven groupings in all (\Cref{tab:explore} shows the main ones). Like flipping a coin eleven times, that many groupings give a real chance that one looks clear by luck, so any single clear result here may be chance.
-
-\begin{table}[t]
-\centering
-\caption{Further analysis: change after adoption in percent, with 95\% ranges. Project size is the change in total lines of code; warnings and complexity are per 1,000 lines. ``Steady size'': adopters whose code size did not jump 1.5 times around adoption. ``Ongoing'': coding projects with a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before adoption. $^{*}$Already rising before adoption, so not trusted.}
-\label{tab:explore}
-\footnotesize
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & All & Steady & Ongoing & Cursor \\
- & (354) & size (234) & (169) & \\
-\midrule
-Project size & +40 [22, 61] & +6 [$-$7, 21] & +19$^{*}$ [2, 38] & +35 [22, 49] \\
-Warnings & $-$8 [$-$17, 2] & $-$3 [$-$8, 3] & $-$1 [$-$7, 5] & +2 [$-$5, 9] \\
-Complexity & +15 [4, 27] & +4 [$-$2, 11] & +3 [$-$3, 9] & +9 [1, 18] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Growth or worse code?}
-Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so this adjusts for size twice; read it as a rough guide. More code with the same warnings per line is still more warnings to deal with.
-
-\paragraph{Where the cost sits}
-Around adoption, 36\% of adopters had their code size jump at least 1.5 times, against 10.5\% of matched repositories (matching uses only activity before adoption). Without those adopters, the per-line results are still not clear (\Cref{tab:explore}, second column), and project size grows by only 6\%. I chose the 1.5 rule after seeing the outliers.
-
-\paragraph{Ongoing coding projects}
-The strongest lead comes from keeping only adopters that were ongoing coding projects before they adopted: a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before. That leaves 169 of 354; most of the others were inactive or had little code. For these projects quality per line does not clearly change: warnings $-$1\% and complexity +3\%, neither clear, and neither shows a clear trend before or after adoption. Their speed gain looks like Cursor's: lines added rise by 274\% in the adoption month and 63\% in month 1, and are no longer clearly up by months 2 and 3. The larger effects in the full sample therefore appear to come mainly from small, dormant or non-code projects, though I did not run the left-out projects on their own. I set this rule after seeing the results, though it uses only what projects looked like before adoption, and only adopters were filtered, not their matched repositories.
+The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review or skillful engineering direction). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:rq1}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right. Testing them would need the projects' CI settings and the warnings present at each merge.
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -463,7 +465,7 @@ The sample is smaller than the original (354 against 806 adopters), and two adop
 
 \section{Conclusion}
 \label{sec:conclusion}
-I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest; testing window, size and rating together did not change this picture. Further analyses, chosen after seeing the main results, suggest that much of the cost reflects growth and unusual projects: warnings rise in step with code size, and for ongoing coding projects quality per line does not clearly change and the speed gain fades as it did with Cursor (Section~\ref{sec:exploration}).
+I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest; testing window, size and rating together did not change this picture. A closer look, chosen after seeing the main results, suggests that much of the cost reflects growth and unusual projects: warnings rise in step with code size, and for ongoing coding projects quality per line does not clearly change and the speed gain fades as it did with Cursor (Section~\ref{sec:rq1}).
 
 For teams adopting an agent, the practical reading is to expect more code, and more warnings and complexity along with it. Keeping quality up remains the developers' job: neither adopting later, with newer models available, nor writing a longer instruction file came with smaller costs, so I would not count on the agent to do that work. The checks teams already use for human code, such as review, a warning budget or a complexity limit in continuous integration, apply directly. What an instruction file asks for, such as running tests and following project conventions, may still help, but that remains to be shown.
 
