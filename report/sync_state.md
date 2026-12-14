@@ -3,7 +3,7 @@
 Log: `writing/changes_for_report.md` (written by the design session, append-only).
 Rule: handle new entries in one batch; update the outline on my own; change report prose only when the author asks.
 
-Last entry handled: C-030 (2026-12-14)
+Last entry handled: C-031 (2026-12-14)
 Last full check of the outline against `prereg/` (all rule files and dated notes 1 to 16): 2026-11-28
 
 | Entry | Handled in outline | Report prose (`report.tex`) |
@@ -38,6 +38,7 @@ Last full check of the outline against `prereg/` (all rule files and dated notes
 | C-028 | outline frozen | done: own section after Checks, before Comparison; paper still 8 pages |
 | C-029 | outline frozen | done: 'appear to come mainly from' wording used |
 | C-030 | outline frozen | written (author asked): averaging formulas in Method, group-gap formula after the 95% range; still 8 pages |
+| C-031 | outline frozen | written (author asked): subsection and table after RQ3, one clause in Conclusion, one RQ2 sentence corrected; 9 pages |
 
 ## Writing the results (from 2026-12-02)
 The author asked me to write the report from the analysis run, one step at a time, each reviewed as a diff. Log entries

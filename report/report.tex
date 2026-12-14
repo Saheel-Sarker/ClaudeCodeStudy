@@ -291,7 +291,7 @@ Longer \texttt{CLAUDE.md} files do not come with smaller quality costs (\Cref{fi
 
 Longer files also tend to say more about how to work. A language model rated whether each file gives quality instructions, such as running tests or following project conventions. It rated 52\% of the small files as giving them, against 71\% of the medium files and 86\% of the large files.
 
-The groups also differ in when their projects adopted. Most large-file projects adopted in window 2 (61 of 118), while most small-file projects adopted in window 3 (65 of 121). Window 2 has the largest costs of the three windows (Section~\ref{sec:rq3}), so part of the large group's higher cost may come from when they adopted, not from file length. I did not test this; it is only what the numbers suggest.
+The groups also differ in when their projects adopted. Most large-file projects adopted in window 2 (61 of 118), while most small-file projects adopted in window 3 (65 of 121). Window 2 has the largest costs of the three windows (Section~\ref{sec:rq3}), so timing could explain part of the large group's higher cost. I tested this afterwards with window held fixed, and longer files still point to higher costs (Section~\ref{sec:combined}).
 
 The checks mostly agree. Splitting adopters into just two halves, shorter and longer files, gives the same answer, and so does keeping only projects in languages SonarQube can fully analyze. One check points the other way: instead of length, it compares files that give quality instructions (rated Yes by the language model) with the rest. Those files show smaller rises in both warnings and complexity, and their combined score rises by 51\% against 183\% for the others (a smaller rise is better). This is \emph{supported}, but \emph{not clear} under my rule, which needs both outcomes to be clear; the combined score alone is clear, which I noticed only after seeing the results. Neither the main test nor this check is a finding, but together they hint that what a file says may matter more than how long it is.
 
@@ -348,6 +348,32 @@ Window 3 & 55,775 & 14.0\% & Opus 4.8, Fable 5, Opus 4.7 \\
 \\[2pt]
 \footnotesize Counted over all sampled adopters with a commit list (91, 125 and 215), so they are larger than the 89, 122 and 143 used in the analysis. Opus, Sonnet and Fable are Anthropic's Claude models.
 \end{table}
+
+\subsection{RQ2 and RQ3 Together (Added After Seeing Results)}
+\label{sec:combined}
+File size and adoption window overlap: half of window 2's files are in the large group, against 27\% in window 1 and 23\% in window 3. To separate them, I estimated one effect for each adopter, then fitted one model to these effects with window, size group and quality rating together, so each is measured with the other two held fixed. Ranges come from re-running the whole procedure on 499 random resamples of repositories. I wrote this plan down before running it.
+
+Longer files still point to more warnings and complexity, not less (\Cref{tab:combined}). Files rated as giving quality instructions point to less on all three measures. Windows 3 and 1 are roughly even, and window 2's extra cost shrinks only a little. None of these is clear, except medium against small files on complexity, which is one of 15 numbers and may well be chance. A model with only window and size gives the same picture. The RQ2 and RQ3 verdicts stand.
+
+\begin{table}[t]
+\centering
+\caption{Window, size and rating in one model: difference between the two groups in percent, with 95\% ranges; lower is better for the first group.}
+\label{tab:combined}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & Warnings & Complexity & Combined \\
+\midrule
+Large vs small & +28 [$-$16, 80] & +38 [$-$10, 103] & +77 [$-$24, 266] \\
+Medium vs small & +17 [$-$8, 50] & +39 [2, 97] & +63 [$-$5, 183] \\
+Yes vs not Yes & $-$11 [$-$35, 20] & $-$23 [$-$45, 8] & $-$32 [$-$63, 27] \\
+Window 2 vs 1 & +10 [$-$24, 55] & +38 [$-$9, 111] & +51 [$-$28, 216] \\
+Window 3 vs 1 & $-$18 [$-$36, 9] & +3 [$-$21, 41] & $-$15 [$-$50, 46] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Checks}
 Every check is one row of \Cref{tab:checks}; I discuss a check in the text only where it changes the story.
 \begin{table*}[t]
@@ -437,7 +463,7 @@ The sample is smaller than the original (354 against 806 adopters), and two adop
 
 \section{Conclusion}
 \label{sec:conclusion}
-I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest. Further analyses, chosen after seeing the main results, suggest that much of the cost reflects growth and unusual projects: warnings rise in step with code size, and for ongoing coding projects quality per line does not clearly change and the speed gain fades as it did with Cursor (Section~\ref{sec:exploration}).
+I replicated He et al.'s study of Cursor adopters on Claude Code adopters from 2025 and 2026, after reproducing their main table exactly. \emph{RQ1:} the quality cost holds; warnings and complexity rise by about as much as with Cursor and stay up, while the speed gain is larger and lasts longer than the original found. \emph{RQ2:} larger instruction files do not come with smaller quality costs, although files rated as giving quality instructions hint at smaller ones. \emph{RQ3:} adopters in the latest model-release window do not show smaller costs than the first, and the middle window shows the largest; testing window, size and rating together did not change this picture. Further analyses, chosen after seeing the main results, suggest that much of the cost reflects growth and unusual projects: warnings rise in step with code size, and for ongoing coding projects quality per line does not clearly change and the speed gain fades as it did with Cursor (Section~\ref{sec:exploration}).
 
 For teams adopting an agent, the practical reading is to expect more code, and more warnings and complexity along with it. Keeping quality up remains the developers' job: neither adopting later, with newer models available, nor writing a longer instruction file came with smaller costs, so I would not count on the agent to do that work. The checks teams already use for human code, such as review, a warning budget or a complexity limit in continuous integration, apply directly. What an instruction file asks for, such as running tests and following project conventions, may still help, but that remains to be shown.
 
