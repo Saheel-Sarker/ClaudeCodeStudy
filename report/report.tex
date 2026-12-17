@@ -160,10 +160,10 @@ where the standard error (SE) measures how far an estimate could move by chance.
 The decision rules for each question were written down and committed before any Claude Code result existed (a practice called pre-registration); I call this the main analysis. Later changes are dated notes, each committed before the outcomes it affects. The analysis ran once, on the final sample. Anything I noticed only after seeing the results is labeled as such in the text.
 
 \paragraph{Reading the verdicts}
-Each question has a written rule that turns its results into two labels.
+Each question has a written rule that turns its results into two labels: a \emph{direction} (which way the numbers point) and a \emph{certainty} (could it be luck?).
 \begin{itemize}
-\item \emph{Direction, RQ1.} \emph{Holds}: the Cursor pattern shows up again. \emph{Mixed}: it matches in some months or outcomes but not others. \emph{Does not hold} (speed only): the gain is still clear at months 2 and 3, so it lasts. \emph{Not shown}: no clear effect where the pattern needs one, which is not the same as no effect.
-\item \emph{Direction, RQ2 and RQ3.} \emph{Supported}: the larger group, or window 3, has lower costs on both warnings and complexity (lower is better). \emph{Not supported}: higher on both, or not lower on either. \emph{Leans supported} or \emph{leans against}: lower on one, higher on the other, so the combined score (defined under RQ2) decides.
+\item \emph{RQ1} asks a yes-or-no question for each outcome: does the Cursor pattern show up again? Yes is called \emph{holds}. No is called \emph{does not hold}; for speed it means the gain lasts longer than Cursor's, still clear at months 2 and 3. \emph{Mixed} means it repeats in some months or outcomes but not others, and \emph{not shown} means no clear effect, which is not the same as no effect. These words already include certainty.
+\item \emph{RQ2 and RQ3} ask whether larger files (RQ2) or later adopters (RQ3) have smaller costs. Yes is called \emph{supported}: lower warnings and complexity (lower is better). No is called \emph{not supported}: higher on both. \emph{Leans supported} or \emph{leans against} means lower on one and higher on the other, so the combined score (defined under RQ2) decides.
 \item \emph{Certainty.} \emph{Clear} means the 95\% range stays above or below zero, too large to be luck; \emph{not clear} means chance could still explain it. So ``supported, not clear'' means the data point that way, but chance could explain it.
 \end{itemize}
 
