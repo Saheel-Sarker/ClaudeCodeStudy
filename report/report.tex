@@ -359,7 +359,7 @@ Later adopters do not have smaller quality costs (\Cref{fig:rq3}, bottom row). I
 
 The middle window stands out: window 2 has the largest costs (warnings +41.9\%, complexity +87.4\%), and complexity rises clearly from window 1 to window 2 before leveling off.
 
-A window shows when a project adopted, not which model it used. Only 140 of the 354 adopters have a commit in their first four months after adoption whose \texttt{Co-Authored-By} line names a Claude model version, and only 8\% to 14\% of commits carry such a line, so for most projects and commits I cannot tell the model and the windows blur into each other.
+A window shows when a project adopted, not which model it used, and for most projects I cannot tell the model (Section~\ref{sec:threats}).
 
 \subsection{RQ2 and RQ3 Together (Added After Seeing Results)}
 \label{sec:combined}
@@ -440,7 +440,7 @@ The design compares adopters with similar repositories, so it supports cause and
 Instruction size is a rough stand-in for quality. I follow only one level of imports, many \texttt{CLAUDE.md} files just point to an \texttt{AGENTS.md} that other tools also read, and 54\% of the files used start with the opening line that Claude Code's \texttt{/init} command writes, so their length partly reflects the tool rather than the team. My reproduction of the original also differs in three month-by-month figures: lines added in the first month (+284.7\% against +281.3\%) and second month (+49.1\% against +48.4\%), and commits in the second month (+13.8\% against +14.5\%). I could not identify the cause; the largest gap is far inside the uncertainty of the estimate. The model that rated the files comes from the same family as the tool studied, so it may judge such files differently from a human.
 
 \paragraph{Sample and scope}
-The sample is smaller than the original (354 against 806 adopters). Window 3 is less precise because not all its adopters were scanned before the cutoff: the one laptop I used for all scans was slow and had limited memory, which limited how many projects I could scan. Four months of follow-up limit claims about long-term persistence. The sample is open-source repositories with at least 10 stars, and warnings and complexity are only some measures of quality: they do not show bugs, or whether code stays maintainable and scalable over time. The model each repository used is not observed, and the \texttt{Co-Authored-By} lines show that adopters moved to newer models during follow-up, so window results show a link, not cause and effect.
+The sample is smaller than the original (354 against 806 adopters). Window 3 is less precise because not all its adopters were scanned before the cutoff: the one laptop I used for all scans was slow and had limited memory, which limited how many projects I could scan. Four months of follow-up limit claims about long-term persistence. The sample is open-source repositories with at least 10 stars, and warnings and complexity are only some measures of quality: they do not show bugs, or whether code stays maintainable and scalable over time. The model each repository used is mostly not observed: only 140 of the 354 adopters have a commit in their first four months whose \texttt{Co-Authored-By} line names a Claude model version, and only 8\% to 14\% of commits carry such a line. Those lines show that adopters moved to newer models during follow-up, so the windows blur into each other and their results show a link, not cause and effect.
 
 \section{Conclusion}
 \label{sec:conclusion}
