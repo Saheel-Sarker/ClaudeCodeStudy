@@ -313,10 +313,7 @@ Complexity & +15 [4, 27] & +4 [$-$2, 11] & +3 [$-$3, 9] & +9 [1, 18] \\
 \end{table}
 
 \paragraph{Growth or worse code?}
-Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so this adjusts for size twice; read it as a rough guide. More code with the same warnings per line is still more warnings to deal with.
-
-\paragraph{Where the cost sits}
-Around adoption, 36\% of adopters had their code size jump at least 1.5 times, against 10.5\% of matched repositories (matching uses only activity before adoption). Without those adopters, the per-line results are still not clear (\Cref{tab:explore}, second column), and project size grows by only 6\%. I chose the 1.5 rule after seeing the outliers.
+Warnings and complexity are project totals, so they rise whenever a project grows. I re-ran the RQ1 model on warnings and complexity per 1,000 lines of code (\Cref{tab:explore}). Adopters' projects grew by 40\%. Warnings per line did not clearly change, with Claude Code or, on the authors' data, with Cursor: the rise in warnings matches the growth in code. Complexity per line did rise clearly, by 15\% with Claude Code and 9\% with Cursor, and the two cannot be told apart. So the warnings finding, in the original study too, is largely about projects getting bigger, while the new code is also somewhat more tangled per line. The model already adjusts for lines of code, so this adjusts for size twice; read it as a rough guide. More code with the same warnings per line is still more warnings to deal with. Without the 36\% of adopters whose code size jumped at least 1.5 times around adoption (10.5\% of matched repositories; a rule I chose after seeing the outliers), the per-line results are still not clear and project size grows by only 6\% (\Cref{tab:explore}, second column).
 
 \paragraph{Ongoing coding projects}
 The strongest lead comes from keeping only adopters that were ongoing coding projects before they adopted: a programming language, at least 1,000 lines of code and commits in at least 3 of the 6 months before. That leaves 169 of 354; most of the others were inactive or had little code. For these projects quality per line does not clearly change: warnings $-$1\% and complexity +3\%, neither clear, and neither shows a clear trend before or after adoption. Their speed gain looks like Cursor's: lines added rise by 274\% in the adoption month and 63\% in month 1, and are no longer clearly up by months 2 and 3. The larger effects in the full sample therefore appear to come mainly from small, dormant or non-code projects, though I did not run the left-out projects on their own. I set this rule after seeing the results, though it uses only what projects looked like before adoption, and only adopters were filtered, not their matched repositories.
@@ -365,25 +362,7 @@ The middle window stands out: window 2 has the largest costs (warnings +41.9\%, 
 
 For speed, lines added are still clearly up at months 2 and 3 only in window 2; in windows 1 and 3 the gain is clear at month 2 but not at month 3.
 
-A window shows when a project adopted, not which model it used. Only 140 of the 354 adopters have a commit in their first four months after adoption whose \texttt{Co-Authored-By} line names a Claude model version, and only 8\% to 14\% of commits carry such a line, so for most projects and commits I cannot tell the model and the windows blur into each other (\Cref{tab:trailers}).
-
-\begin{table}[t]
-\centering
-\caption{Commits in the first four months after adoption that carry Claude Code's \texttt{Co-Authored-By} line, and the models those lines name most often.}
-\label{tab:trailers}
-\footnotesize
-\begin{tabular}{@{}lrrp{3.6cm}@{}}
-\toprule
-Window & Commits & With line & Models named most \\
-\midrule
-Window 1 & 19,934 & 7.9\% & none (older versions named no model) \\
-Window 2 & 51,234 & 13.7\% & Opus 4.6, Opus 4.5, Opus 4.7 \\
-Window 3 & 55,775 & 14.0\% & Opus 4.8, Fable 5, Opus 4.7 \\
-\bottomrule
-\end{tabular}
-\\[2pt]
-\footnotesize Counted over all sampled adopters with a commit list (91, 125 and 215), so they are larger than the 89, 122 and 143 used in the analysis. Opus, Sonnet and Fable are Anthropic's Claude models.
-\end{table}
+A window shows when a project adopted, not which model it used. Only 140 of the 354 adopters have a commit in their first four months after adoption whose \texttt{Co-Authored-By} line names a Claude model version, and only 8\% to 14\% of commits carry such a line, so for most projects and commits I cannot tell the model and the windows blur into each other.
 
 \subsection{RQ2 and RQ3 Together (Added After Seeing Results)}
 \label{sec:combined}
@@ -438,17 +417,17 @@ The quality cost carries over almost unchanged. With Claude Code, warnings rise 
 \paragraph{What differs}
 The speed gain does not carry over: it is larger and fades more slowly. I see four possible reasons, each of which a further study could test.
 \begin{itemize}
-\item \emph{The tool commits for the user.} Commits rise by 32\% with Claude Code but not clearly with Cursor. Claude Code runs in the terminal and can commit on its own, and between 8\% and 14\% of adopters' commits in their first four months carry its \texttt{Co-Authored-By} line. Comparing commits with and without that line would show how much of the gain is the agent's own commits.
-\item \emph{A quiet spell before adoption.} Adopters wrote less than usual before adopting, so part of the jump is probably a rebound (Section~\ref{sec:results}). Matching on the recent trend in activity, not only its level, would test this.
+\item \emph{The tool commits for the user.} Commits rise by 32\% with Claude Code but not clearly with Cursor. Claude Code runs in the terminal and can commit on its own, and 8\% to 14\% of adopters' commits carry its \texttt{Co-Authored-By} line. Comparing commits with and without that line would show how much of the gain is the agent's own.
+\item \emph{A quiet spell before adoption.} Adopters wrote less than usual before adopting, so part of the jump is probably a rebound (Section~\ref{sec:results}); matching on the recent trend in activity would test this.
 \item \emph{Newer models and longer tasks.} My adopters used models released up to a year after the Cursor study ended, which can take on larger tasks. RQ3 gives little support: the lasting gain is clear in window 2 only, not in the latest window.
-\item \emph{Shorter follow-up.} My overall effect averages months 0 to 4. The big jump in the first months counts for more in a short average than in a long one, which explains part of the gap in Table~\ref{tab:rq1} but not the monthly gap in \Cref{fig:rq1}, which compares the same months.
+\item \emph{Shorter follow-up.} My overall effect averages months 0 to 4, so the big early jump counts for more than in a longer average. This explains part of the gap in Table~\ref{tab:rq1} but not the monthly gap in \Cref{fig:rq1}, which compares the same months.
 \end{itemize}
 
 \paragraph{Do file size or model timing explain the differences?}
-Neither does. Longer instruction files do not come with smaller costs (RQ2), and later adopters do not show smaller costs either. Keeping only languages SonarQube can fully analyze, or dropping matched repositories that use other AI tools, gives the same RQ1 verdicts. The finding that persists is the simplest one: across three studies, adopting an AI agent comes with more warnings and more complex code that do not go away within the follow-up.
+Neither does: longer instruction files (RQ2) and later adopters (RQ3) do not show smaller costs, and the checks leave the RQ1 verdicts unchanged. What persists is the simplest finding: across three studies, adopting an AI agent comes with more warnings and more complex code that do not go away within the follow-up.
 
 \paragraph{Why the cost may persist}
-The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review or skillful engineering direction). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:rq1}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right. Testing them would need the projects' CI settings and the warnings present at each merge.
+The quality cost remains even with models released more than a year after the Cursor study ended. Two readings fit this, and my data cannot separate them. Either newer models still write code that triggers the same warnings, or teams' automated checks do not catch these problems before they land, so quality control has not grown with the extra commits and code, a risk often raised about ``vibe coding'' (building software by prompting an agent with little review or skillful engineering direction). The per-line results fit both: warnings per 1,000 lines do not clearly change, so the extra warnings arrive in step with the extra code (Section~\ref{sec:rq1}). I did not observe which model each project used or what checks it ran, so I cannot say which reading is right.
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -464,7 +443,7 @@ The design compares adopters with similar repositories, so it supports cause and
 Instruction size is a rough stand-in for quality. I follow only one level of imports, many \texttt{CLAUDE.md} files just point to an \texttt{AGENTS.md} that other tools also read, and 54\% of the files used start with the opening line that Claude Code's \texttt{/init} command writes, so their length partly reflects the tool rather than the team. The model that rated the files comes from the same family as the tool studied, so it may judge such files differently from a human. All scans ran on one Windows laptop, which differs slightly from the original's Linux setup (Appendix~\ref{app:sample}); every project was scanned the same way, so this shifts levels more than the comparison, but my numbers are less directly comparable with the original's.
 
 \paragraph{Sample and scope}
-The sample is smaller than the original (354 against 806 adopters), and two adopters were left out because they have no GitHub activity record under their current names. Window 3 is less precise because not all its adopters were scanned before the cutoff. Four months of follow-up limit claims about long-term persistence. The sample is open-source repositories with at least 10 stars, and warnings and complexity are only some measures of quality: they do not show bugs, or whether code stays maintainable and scalable over time. The model each repository used is not observed, and the \texttt{Co-Authored-By} lines show that adopters moved to newer models during follow-up, so window results show a link, not cause and effect.
+The sample is smaller than the original (354 against 806 adopters), and two adopters were left out because they have no GitHub activity record under their current names. Window 3 is less precise because not all its adopters were scanned before the cutoff: the one laptop I used for all scans was slow and had limited memory, which limited how many projects I could scan. Four months of follow-up limit claims about long-term persistence. The sample is open-source repositories with at least 10 stars, and warnings and complexity are only some measures of quality: they do not show bugs, or whether code stays maintainable and scalable over time. The model each repository used is not observed, and the \texttt{Co-Authored-By} lines show that adopters moved to newer models during follow-up, so window results show a link, not cause and effect.
 
 \section{Conclusion}
 \label{sec:conclusion}
