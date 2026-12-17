@@ -33,3 +33,6 @@ Not applied: RQ2 opening sentence (author's wording), windows-with-dates in figu
 Run 2 (2a73246): items above with 2 were flagged again on the NEW version, so the fix did not work or was not applied. Cleared: warnings and complexity in programmer words, Co-Authored-By. New in run 2: eleven-groupings explanation, 91/125/215 counts, course-instructor sentence, RQ3 'weak support' wording, Fable 5 / Opus 4.8. Details: findings/2026-12-09_2a73246.md
 
 Run 3 (af13296): flagged again by 2+ readers: verdict words, combined score, AUC, Further Analyses table, month numbering, Table 2 counts, 95% range wording, abstract 'same cost' wording, size-twice, pre-registration, kappa, weights. New: 'Windows' as operating system vs windows, three phrases for 'cannot tell apart'. Cleared: group boundaries, 'does not hold' missing, rebound, tool definitions, model names. Details: findings/2026-12-09_af13296.md
+
+## Run 4 (2026-12-16, commit 038ba1e)
+All flagged by 3 readers on this new version: verdict words; combined score and 51 vs 183; averaging formula; eleven groupings; adjusts for size twice; AUC; sample counts (147/432/354); cross-references; lines-added numbers; Borusyak not described. Earlier fixes for verdict words, combined score, AUC and sample counts did not hold. Status: open, awaiting author approval.
