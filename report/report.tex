@@ -181,9 +181,6 @@ For each outcome I also say whether Claude Code and Cursor ``differ'' or ``canno
 \paragraph{RQ3}
 \emph{Do later adopters pay a smaller cost?} I split adoption dates at two model releases whose dates I fixed in advance: Sonnet~4.5 (29 September 2025) and Opus~4.6 (5 February 2026). That gives window 1 (March 2025 to Sonnet~4.5), window 2 (then to Opus~4.6) and window 3 (then to June 2026). Sonnet and Opus are Claude model families, and a higher version number means a newer model. I compare window 3 with window 1 using the same verdicts and combined score, and check whether lines added are still clearly up at months 2 and 3 in each window. A window with fewer than 50 adopters is too small to compare, so it is merged with its neighbor. As a check, I also look for a trend across windows.
 
-\paragraph{Code and results}
-The scripts, written rules, file ratings and results are in the project repository.\footnote{\url{https://github.com/Saheel-Sarker/ClaudeCodeStudy}}
-
 % \subsection{Changes from the Proposal}
 % \label{sec:changes}
 % \Cref{tab:changes} lists where the study differs from my proposal, with the reason.
@@ -451,6 +448,9 @@ For teams adopting an agent, the practical reading is to expect more code, and m
 \section{Future Work}
 \label{sec:future}
 Three steps would sharpen these answers. First, rerun the study once adopters of the newest models have enough follow-up, and follow all adopters for longer than four months, with the ongoing-project rule written down in advance and quality measured per line of code. Second, test what a configuration file says, not how long it is, as the main measure for RQ2. Third, separate the agent's own commits from the team's using the \texttt{Co-Authored-By} lines.
+
+\paragraph{Code and results}
+To reproduce this study, the scripts, written rules, file ratings and results are in this GitHub repository: \url{https://github.com/Saheel-Sarker/ClaudeCodeStudy}.
 
 \balance
 \bibliographystyle{IEEEtran}
